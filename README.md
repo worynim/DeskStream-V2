@@ -27,14 +27,20 @@ and moves the projects to the V2 hardware one by one.
 | [ENG_Clock](./ENG_Clock/) — English word clock with high-quality fonts | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Chinese_Clock](./Chinese_Clock/) — Chinese word clock with high-quality fonts | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [World_Clock](./World_Clock/) — four-city world clock | v0.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [Smart_Info_Station](./Smart_Info_Station/) — smart info station | v2.11.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Smart_Info_Station](./Smart_Info_Station/) — smart info station | v2.12.0 | Uses DeskStreamV2Core · V1 2.14.1 applied, hardware check pending (2.11.0 checked 2026-11-17) |
 | [Stats_Monitor](./Stats_Monitor/) — PC system stats monitor (BLE) | v1.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Screen_To_OLEDs](./Screen_To_OLEDs/) — live screen streamer (WiFi UDP) | firmware v2.4.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [Agent_Monitor](./Agent_Monitor/) — AI coding agent monitor (USB·BLE) | firmware v0.8.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Agent_Monitor](./Agent_Monitor/) — AI coding agent monitor (USB·BLE) | firmware v0.8.0 · PC v0.8.2 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [DS_DECK](./DS_DECK/) — programmable macro pad (BLE HID) | v1.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Sound_Visualizer_4_OLEDs](./Sound_Visualizer_4_OLEDs/) — audio spectrum visualizer (MIC) | v3.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Wireless_Analyzer](./Wireless_Analyzer/) — 2.4GHz wireless environment analyzer | v0.6.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Page_Turner](./Page_Turner/) — BLE page turner (web novels, webtoons, Shorts) | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-20) |
+| [Tune_Tempo](./Tune_Tempo/) — tuner & metronome (MIC) | v0.2.0 | Uses DeskStreamV2Core · hardware check pending |
+| [Desk_Runner](./Desk_Runner/) — one-button runner game (chiptune) | v0.6.0 | Uses DeskStreamV2Core · hardware check pending |
+| [Tilt_Fluid](./Tilt_Fluid/) — tilt-driven particle fluid (MPU-6050 on the GPS port) | v0.2.0 | Uses DeskStreamV2Core · hardware check pending |
+| [Morse_Trainer](./Morse_Trainer/) — Morse code practice key | v0.3.0 | Uses DeskStreamV2Core · hardware check pending |
+
+"Hardware check pending" will be checked once the V2 PCB arrives. Builds and host tests pass.
 
 Still to move from V1: GPS_DASH (needs a design for sharing GPS TX with BTN3 — after the hardware is ready).
 
@@ -51,7 +57,7 @@ bash scripts/v1-sync.sh apply <app-folder> # 3-way apply that app's V1 changes (
 
 ## 🌐 Web Flasher
 
-**https://worynim.github.io/DeskStream-V2/** — flash 15 projects to a V2 board from desktop Chrome/Edge or Android Chrome 148+ (USB OTG).
+**https://worynim.github.io/DeskStream-V2/** — flash 19 projects to a V2 board from desktop Chrome/Edge or Android Chrome 148+ (USB OTG).
 It is the V1 web flasher with only the V2 apps and address changed — usage is the same as the V1 [README web flasher section](https://github.com/worynim/DeskStream#readme).
 The numbers on the project cards and in the launcher list (`01`~) are the same as V1 (`order` in `firmware/projects.json`, launcher `00`). Numbers of projects that V2 does not have are left empty.
 

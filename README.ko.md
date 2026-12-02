@@ -27,14 +27,20 @@ DeskStream(V1) 저장소의 구조(공통 라이브러리 + 프로젝트별 스�
 | [ENG_Clock](./ENG_Clock/) — 고화질 폰트 영어 시계 | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Chinese_Clock](./Chinese_Clock/) — 고화질 폰트 중국어 시계 | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [World_Clock](./World_Clock/) — 세계 4곳 시계 | v0.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Smart_Info_Station](./Smart_Info_Station/) — 스마트 정보 스테이션 | v2.11.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
+| [Smart_Info_Station](./Smart_Info_Station/) — 스마트 정보 스테이션 | v2.12.0 | DeskStreamV2Core 사용 · V1 2.14.1 반영, 실기 확인 대기 (2.11.0은 2026-11-17 확인) |
 | [Stats_Monitor](./Stats_Monitor/) — PC 시스템 상태 모니터 (BLE) | v1.7.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Screen_To_OLEDs](./Screen_To_OLEDs/) — 실시간 화면 스트리머 (WiFi UDP) | 펌웨어 v2.4.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Agent_Monitor](./Agent_Monitor/) — AI 개발 에이전트 모니터 (USB·BLE) | 펌웨어 v0.8.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
+| [Agent_Monitor](./Agent_Monitor/) — AI 개발 에이전트 모니터 (USB·BLE) | 펌웨어 v0.8.0 · PC v0.8.2 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [DS_DECK](./DS_DECK/) — 프로그래머블 매크로 패드 (BLE HID) | v1.7.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Sound_Visualizer_4_OLEDs](./Sound_Visualizer_4_OLEDs/) — 오디오 스펙트럼 비주얼라이저 (MIC) | v3.7.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Wireless_Analyzer](./Wireless_Analyzer/) — 2.4GHz 무선 환경 분석기 | v0.6.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Page_Turner](./Page_Turner/) — BLE 페이지 터너 (웹소설·웹툰·쇼츠 넘기기) | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-20) |
+| [Tune_Tempo](./Tune_Tempo/) — 튜너 & 메트로놈 (MIC) | v0.2.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
+| [Desk_Runner](./Desk_Runner/) — 원버튼 러너 게임 (칩튠) | v0.6.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
+| [Tilt_Fluid](./Tilt_Fluid/) — 기울기 알갱이 유체 (MPU-6050, GPS 포트) | v0.2.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
+| [Morse_Trainer](./Morse_Trainer/) — 모스 부호 연습기 | v0.3.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
+
+"실기 확인 대기"는 V2 PCB가 도착한 뒤 확인합니다. 빌드·호스트 테스트까지 확인했습니다.
 
 V1에서 옮겨 올 프로젝트: GPS_DASH (GPS TX와 BTN3 공유 처리 설계 필요 — 하드웨어 준비 후 진행).
 
@@ -51,7 +57,7 @@ bash scripts/v1-sync.sh apply <앱 폴더>    # 그 앱의 V1 변경을 3-way로
 
 ## 🌐 웹 플래셔 (Web Flasher)
 
-**https://worynim.github.io/DeskStream-V2/** — Chrome/Edge 데스크톱 또는 Android Chrome 148+(USB OTG)에서 V2 보드에 15개 프로젝트를 바로 플래시합니다.
+**https://worynim.github.io/DeskStream-V2/** — Chrome/Edge 데스크톱 또는 Android Chrome 148+(USB OTG)에서 V2 보드에 19개 프로젝트를 바로 플래시합니다.
 V1 웹 플래셔를 가져와 V2 앱·주소만 바꿨습니다 — 사용법은 V1 [README 웹 플래셔](https://github.com/worynim/DeskStream/blob/main/README.ko.md)와 같습니다.
 프로젝트 카드와 런처 목록의 번호(`01`~)는 V1과 같습니다 (`firmware/projects.json`의 `order`, 런처 `00`). V2에 없는 프로젝트의 번호는 비어 있습니다.
 

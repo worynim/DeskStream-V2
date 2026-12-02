@@ -1,6 +1,6 @@
 **English** | [한국어](README.ko.md)
 
-# Tune & Tempo — Tuner & Metronome (v0.1.4)
+# Tune & Tempo — Tuner & Metronome (v0.2.0)
 
 An **instrument tuner** that measures pitch from a microphone, combined with a **metronome**.
 The tuner shows the target note, octave and **which string** for the chosen instrument; the metronome has accents and a silent mode.
@@ -29,7 +29,7 @@ The strip at the bottom of each screen names what its button does. **BTN4 = next
 ## 🚀 Install
 
 1. Uses the V2 board microphone on GPIO 4 (same wiring as Sound Visualizer).
-2. Build it yourself (needs U8g2 · DeskStreamV2Core). It is not yet in the V2 web flasher or launcher.
+2. Flash it from the [web flasher](https://worynim.github.io/DeskStream-V2/) (number 15) or install it from the launcher list on the device. To build it yourself you need U8g2 · DeskStreamV2Core.
 
 ## 📖 More
 

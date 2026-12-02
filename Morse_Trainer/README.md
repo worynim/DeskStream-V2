@@ -1,69 +1,71 @@
-# Morse_Trainer — 모스 부호 연습기
+**English** | [한국어](README.ko.md)
 
-DeskStream의 화면 하나를 전신 키처럼 눌러 모스 부호를 친다. 누르는 동안 부저가 울리고(사이드톤),
-친 점·선을 글자로 풀어 화면에 보여 준다. 연습 모드는 글자를 문제로 내고 맞게 쳤는지 채점한다.
+# Morse_Trainer — Morse code practice key
 
-- 속도 **AUTO**: 최근 누름 길이를 짧은 무리(점)와 긴 무리(선)로 나눠 점·선 길이를 스스로 맞춘다. 점과 선을 한 번씩 치면 바로 그 속도를 따라간다. 고정 속도(5~40 WPM)도 고를 수 있다.
-- 글자 끝은 점 길이의 2.5배, 단어 띄어쓰기는 5배 쉬면 정해진다 (정석 3배·7배보다 조금 여유).
-- 점을 8번 이상 이어 치면 정정 부호 — 한 글자 지운다.
-- 연습은 **Koch 순서**(`KMURESNAPTLWI.JZ=FOY,VG5/Q92H38B?47C1D60X`)의 앞 n글자(레벨). 자주 틀린 글자가 더 자주 나온다.
-- AUTO LV(기본 켬): 지금 레벨에서 최근 20개 답 중 90% 이상(18개) 맞히면 레벨이 1 오르고, 새로 들어온 글자가 바로 다음 문제로 나온다. 화면 2에 `LEVEL UP! +글자`가 잠깐 뜨고 소리가 켜져 있으면 상승음 뒤 새 글자 부호를 들려준다.
-- OLED 밝기는 대비 10으로 낮게 둔다 (번인 감소).
+Press one DeskStream screen like a telegraph key to send Morse code. The buzzer sounds while the key is down
+(sidetone) and the dots and dashes are decoded into letters on the screens. Practice mode shows a letter and grades what you send.
 
-## V2 하드웨어
+- **AUTO** speed: recent press lengths are split into a short group (dots) and a long group (dashes), so the keyer learns your speed. One dot and one dash are enough to lock on. Fixed speed (5–40 WPM) is also available.
+- A letter ends after 2.5 dot lengths of silence, a word space after 5 (a little looser than the textbook 3 and 7).
+- Eight or more dots in a row is the error prosign — it deletes one letter.
+- Practice uses the first n letters (level) of the **Koch order** (`KMURESNAPTLWI.JZ=FOY,VG5/Q92H38B?47C1D60X`). Letters you miss come up more often.
+- AUTO LV (on by default): when you get at least 90% (18) of your last 20 answers right at the current level, the level goes up by one and the new letter comes up as the next question. Screen 2 briefly shows `LEVEL UP! +letter`; with sound on you hear a rising chime and then the new letter's code.
+- OLED contrast is kept low (10) to reduce burn-in.
 
-- 화면: 1.3" SH1106 128x64 × 4 (4버스 BitBang I2C, DeskStreamV2Core가 처리).
-- 키: 바깥 끝 화면의 버튼 — 오른손 BTN4(GPIO 9), 왼손(HAND LEFT) BTN1(GPIO 3). 1ms 태스크가 핀을 직접 읽는다.
-  GPS RX와 선을 공유하는 BTN3(GPIO 21)은 키가 되지 않고 "+"/다시 듣기(왼손이면 "−"/지우기) 버튼으로만 쓴다.
-- BTN4(GPIO 9)는 BOOT 스트래핑 핀이다. 키를 누른 채 리셋하면 다운로드 모드로 들어가니 리셋할 때는 키에서 손을 뗀다.
-- 부저: GPIO 6.
+## V2 hardware
 
-## 화면 배치 (오른손 기본)
+- Screens: 1.3" SH1106 128x64 × 4 (4-bus BitBang I2C, handled by DeskStreamV2Core).
+- Key: the button under the outer screen — right hand BTN4 (GPIO 9), left hand (HAND LEFT) BTN1 (GPIO 3). A 1 ms task reads the pin directly.
+  BTN3 (GPIO 21), which shares its line with GPS RX, never becomes the key; it is only used as the "+"/replay button ("−"/delete in left-hand mode).
+- BTN4 (GPIO 9) is the BOOT strapping pin. Resetting while holding the key enters download mode, so let go of the key when you reset.
+- Buzzer: GPIO 6.
 
-| 화면 | 내용 |
+## Screens (right hand, default)
+
+| Screen | Content |
 |:--|:--|
-| 1 | FREE: 풀이 글 앞부분 · PRACTICE: 문제 글자(+ 부호 힌트) · SETUP: 항목 목록 |
-| 2 | FREE: 풀이 글 뒷부분 · PRACTICE: 점수·연속·레벨·최근 20개 중 맞은 수(`LAST20 n/20`) · SETUP: 항목 설명 |
-| 3 | 지금 치는 점·선과 예상 글자, 누른 길이 막대(세로 눈금 = 점/선 경계), 속도 · SETUP: 값 |
-| 4 | **키** — 누르는 동안 화면이 뒤집혀 손가락 둘레로 눌림이 보인다 |
+| 1 | FREE: decoded text (first half) · PRACTICE: question letter (+ code hint) · SETUP: item list |
+| 2 | FREE: decoded text (second half) · PRACTICE: score, streak, level, right answers out of the last 20 (`LAST20 n/20`) · SETUP: item help |
+| 3 | Dots and dashes being sent, the likely letter, a press-length bar (tick = dot/dash boundary), speed · SETUP: value |
+| 4 | **Key** — the screen inverts while pressed so you can see it around your finger |
 
-설정 HAND를 LEFT로 바꾸면 좌우가 뒤집혀 화면 1이 키가 된다. 화면 1~3 아래 띠에 그 화면(=버튼)의 역할이 적혀 있다.
+Set HAND to LEFT to mirror the layout (screen 1 becomes the key). The band at the bottom of screens 1–3 names that button's role.
 
-## 조작
+## Controls
 
-| 버튼 | FREE | PRACTICE | SETUP |
+| Button | FREE | PRACTICE | SETUP |
 |:--|:--|:--|:--|
-| 화면 4 (키) | 치기 | 치기 | 다음 항목 |
-| 화면 3 | 친 글 다시 듣기 | 문제 소리 듣기 | + (누르고 있으면 반복) |
-| 화면 2 | 한 글자 지우기 · 길게 = 모두 지우기 | 건너뛰기 | − (누르고 있으면 반복) |
-| 화면 1 | 다음 모드 | 다음 모드 | 다음 모드 |
+| Screen 4 (key) | send | send | next item |
+| Screen 3 | play back the text | play the question | + (repeats while held) |
+| Screen 2 | delete a letter · hold = clear all | skip | − (repeats while held) |
+| Screen 1 | next mode | next mode | next mode |
 
-런처로 가는 법: USB를 뺐다가 BTN1을 누른 채 연결하거나 리셋하고, BTN1을 2초 더 누르고 있기 (앱 안에서는 런처로 가지 않는다).
+To open the launcher: unplug USB, then plug it back in (or reset) while holding BTN1, and keep holding BTN1 for 2 more seconds (the app itself never jumps to the launcher).
 
-설정 항목: SPEED(AUTO / 5~40 WPM) · TONE(400~1200Hz) · SOUND · LEVEL(2~41) · AUTO LV(레벨 자동 올리기) · HINT(문제 위 부호 표시) · HAND.
-설정과 AUTO가 배운 속도는 NVS `morse`에 저장된다.
+Settings: SPEED (AUTO / 5–40 WPM) · TONE (400–1200 Hz) · SOUND · LEVEL (2–41) · AUTO LV (raise the level automatically) · HINT (show the code above the question) · HAND.
+Settings and the speed AUTO learned are saved in NVS `morse`.
 
-## 파일
+## Files
 
-| 파일 | 내용 |
+| File | Content |
 |:--|:--|
-| `Morse_Trainer.ino` | 키 읽기(1ms 태스크)·입력·그리기·소리·저장 |
-| `keyer.h/.cpp` | 점·선·글자 끝·띄어쓰기 판정, 속도 자동 맞춤 (순수 C++) |
-| `morse_code.h/.cpp` | 국제 모스 부호표, 글 → 소리 목록 |
-| `practice.h/.cpp` | 연습 문제 뽑기·채점 (Koch 순서, 가중치, 레벨 자동 올리기 판단) |
-| `text_log.h/.cpp` | 풀이 글 기록·줄 나누기 |
-| `config.h` | 속도·판정·소리·연습 상수 |
-| `test/` | 호스트 테스트 (`bash test/run_all.sh`) |
+| `Morse_Trainer.ino` | key reading (1 ms task), input, drawing, sound, storage |
+| `keyer.h/.cpp` | dot/dash/letter/space decisions, adaptive speed (pure C++) |
+| `morse_code.h/.cpp` | international Morse table, text → tone list |
+| `practice.h/.cpp` | question picking and grading (Koch order, weights, auto level-up check) |
+| `text_log.h/.cpp` | decoded text buffer and line wrapping |
+| `config.h` | speed, timing, sound and practice constants |
+| `test/` | host tests (`bash test/run_all.sh`) |
 
-## 설치·빌드
+## Install and build
 
-웹 플래셔·런처 등록은 V2 통합 작업에서 한다. 직접 빌드하려면:
+Flash it from the [web flasher](https://worynim.github.io/DeskStream-V2/) (number 19) or install it from the launcher list on the device. To build it yourself:
 
-- 라이브러리: DeskStreamV2Core(저장소 루트에서 `bash scripts/link-arduino-lib.sh` 1회), U8g2
-- 보드: `esp32:esp32:nologo_esp32c3_super_mini`, CPU 160MHz, 기본 파티션
+- Libraries: DeskStreamV2Core (run `bash scripts/link-arduino-lib.sh` once from the repository root), U8g2
+- Board: `esp32:esp32:nologo_esp32c3_super_mini`, CPU 160 MHz, default partition
 
 ```bash
 arduino-cli compile --fqbn "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=default,CPUFreq=160,PartitionScheme=default" Morse_Trainer
 ```
 
-시리얼(115200)에 글자마다 `C <글자> <부호> dot <ms> dash <ms> thr <ms> wpm <n>`을 출력한다 — 판정 경계를 조정할 때 쓴다.
+Serial (115200) prints `C <letter> <code> dot <ms> dash <ms> thr <ms> wpm <n>` for each letter — useful when tuning the thresholds.

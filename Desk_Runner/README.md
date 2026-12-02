@@ -38,7 +38,7 @@ DeskStream buttons are pressed by pushing the screens, so a finger covers the sc
 
 ## 🚀 Setup
 
-The V2 web flasher and launcher entries are not added yet. To build it yourself (needs U8g2 and DeskStreamV2Core):
+Flash it from the [web flasher](https://worynim.github.io/DeskStream-V2/) (number 17) or install it from the launcher list on the device. To build it yourself (needs U8g2 and DeskStreamV2Core):
 
 ```bash
 bash scripts/link-arduino-lib.sh   # once per PC

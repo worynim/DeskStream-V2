@@ -80,7 +80,7 @@ The linker drops the code of modules you don't use.
 | `src/util/ds_logger.*` | Boot log (serial + 4 lines on one OLED) | Hangeul_Clock v2.10.0 |
 | `src/util/ds_utf8.h` | UTF-8 leading byte length (pure) | Hangeul_Clock v2.10.0 |
 
-Sketches using it: OLED_Wide_test (v1.4.0+), Game_Of_Life (v1.2.0+), Universal_Timer (v1.3.0+), Hangeul_Clock (v2.12.0+), ENG_Clock (v1.2.0+), Chinese_Clock (v1.2.0+), World_Clock (v0.2.0+), Smart_Info_Station (v2.11.0+), Stats_Monitor (v1.7.0+), Screen_To_OLEDs (firmware v2.4.0+), Agent_Monitor (firmware v0.8.0+), DS_DECK (v1.7.0+), Sound_Visualizer_4_OLEDs (v3.7.0+, uses the v0.8.0 microphone constants), Wireless_Analyzer (v0.6.0+), Page_Turner (v1.2.0+).
+Sketches using it: OLED_Wide_test (v1.4.0+), Game_Of_Life (v1.2.0+), Universal_Timer (v1.3.0+), Hangeul_Clock (v2.12.0+), ENG_Clock (v1.2.0+), Chinese_Clock (v1.2.0+), World_Clock (v0.2.0+), Smart_Info_Station (v2.11.0+), Stats_Monitor (v1.7.0+), Screen_To_OLEDs (firmware v2.4.0+), Agent_Monitor (firmware v0.8.0+), DS_DECK (v1.7.0+), Sound_Visualizer_4_OLEDs (v3.7.0+, uses the v0.8.0 microphone constants), Wireless_Analyzer (v0.6.0+), Page_Turner (v1.2.0+), Tune_Tempo (v0.2.0+, uses the microphone constants), Desk_Runner (v0.6.0+, own synthesizer for the buzzer), Tilt_Fluid (v0.2.0+), Morse_Trainer (v0.3.0+).
 
 ## Tests
 
