@@ -1,0 +1,60 @@
+**English** | [한국어](README.ko.md)
+
+# Tilt_Fluid — tilt-driven particle fluid
+
+Uses DeskStream's four screens as one long tank and reads the board's tilt from an MPU-6050 to pour about 1000 particles around.
+
+- Tank 584x64 = four 128x64 screens + three 24px gaps between them (about 4mm). Gaps are invisible cells, so a particle disappears for the real distance while crossing.
+- Only the gravity component in the screen plane is used. Stand the board up and particles sink; tilt it left or right and they flow that way. Lying flat, they move only as much as you tilt.
+- Three modes: **WATER** (FLIP pressure solve, sloshes as one body) · **SAND** (piles on a slope) · **HONEY** (slow and sticky).
+- Integer (Q8 fixed-point) math only — the ESP32-C3 has no FPU. Targets 40fps with 4 physics steps per frame (2 for water).
+- Water uses FLIP/PIC (Matthias Müller's Ten Minute Physics): particle velocities go to a 4px grid, pressure is solved, and the change comes back.
+- OLED contrast is kept low at 10 (less burn-in).
+
+## Controls (pressing a screen presses its button)
+
+| Screen | Action |
+|:--|:--|
+| 1 | Cycle mode WATER → SAND → HONEY |
+| 2 | Cycle particle count 500 → 1000 → 2000 → 3000 |
+| 2 hold | Shake (random velocity to every particle) |
+| 3 | Not used (BTN3 shares the MPU SCL line) |
+| 4 | Pour again (scatter over the whole tank) |
+| 4 hold | Tilt calibration — save the current pose as level (`LEVEL SET`) |
+
+Mode, count and the tilt calibration are saved in NVS `tiltfluid`. If particles drift to one side on a flat surface, hold screen 4 to calibrate.
+
+## Wiring
+
+The V2 board has no free GPIO, so the MPU-6050 (address 0x68) goes on the **GPS port** over HW I2C at 400kHz (`kMpuI2cHz`).
+Remove the GPS module and wire: MPU SDA → GPIO 20 (the GPS TX → ESP RX line), MPU SCL → GPIO 21 (the ESP TX → GPS RX line), VCC 3.3V, GND.
+GPIO 21 is also BTN3 (through 1kΩ), so **BTN3 (screen 3) is not used in this app**; shake moved to holding screen 2.
+Pressing BTN3 anyway only holds SCL low, so that read fails and the bus is reset. Pins are `kMpuSdaPin`/`kMpuSclPin` in `config.h`.
+
+At boot the MPU is read 200 times each at 400k/800k/1M/1.1MHz and the failures are reported on serial (115200).
+While running, fps, physics/draw time, raw sensor values and read failures are printed every 5 seconds.
+If the sensor axes don't match the tank, change `kWorldXAxis/Sign` and `kWorldYAxis/Sign` in `config.h`.
+
+## Files
+
+| File | Contents |
+|:--|:--|
+| `Tilt_Fluid.ino` | Sensor, input, drawing, settings |
+| `fluid.h/.cpp` | Simulation (pure C++, no Arduino dependency) |
+| `flip.h/.cpp` | Water-mode pressure grid (FLIP) |
+| `mpu6050.h/.cpp` | MPU-6050 accelerometer reads (HW I2C on the GPS port) |
+| `config.h` | Tank size, counts, per-mode physics, sensor constants |
+| `test/` | Host tests (`bash test/run_all.sh`) |
+
+## Build
+
+- Libraries: DeskStreamV2Core (`bash scripts/link-arduino-lib.sh`), U8g2
+- Board: `esp32:esp32:nologo_esp32c3_super_mini`, CPU 160MHz, default partition
+
+```bash
+arduino-cli compile --fqbn "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=default,CPUFreq=160,PartitionScheme=default" Tilt_Fluid
+```
+
+```bash
+bash Tilt_Fluid/test/run_all.sh
+```
