@@ -1,6 +1,6 @@
 # ESP32-C3 4-OLED 스마트 정보 스테이션 (Smart_Info_Station)
 
-이 프로젝트는 **ESP32 C3 SuperMini** 보드를 사용하여 4개의 OLED 디스플레이를 독립적으로 제어하고, **시각, 날씨, 미세먼지, 유튜브 구독자 수, 증시(코스피, 코스닥, S&P 500), 비트코인(BTC), 원/달러 환율** 등 다양한 정보를 실시간 모니터링하는 데스크탑 정보 표시기입니다. 
+이 프로젝트는 **ESP32 C3 SuperMini** 보드를 사용하여 4개의 OLED 디스플레이를 독립적으로 제어하고, **한국·세계 시각, 동네·해외 날씨, 미세먼지, 유튜브 구독자 수, 증시(코스피, 코스닥, S&P 500), 비트코인·이더리움, 환율(달러·엔·유로·위안), D-day, 일출·일몰과 달 모양, 주간 날씨, 기온 그래프, 관심 종목** 등 다양한 정보를 실시간 모니터링하는 데스크탑 정보 표시기입니다. 
 
 https://www.youtube.com/playlist?list=PL2He47zwR3XjQv_0kjdzW76SOO_vlLyVU
 
@@ -40,6 +40,13 @@ https://www.youtube.com/playlist?list=PL2He47zwR3XjQv_0kjdzW76SOO_vlLyVU
 7.  **공통 화면 엔진 (DeskStreamV2Core)**
     - 화면 전송·버튼·부저·WiFi·NTP 감독은 공통 라이브러리 [DeskStreamV2Core](../libraries/DeskStreamV2Core/) — 빌드 전 저장소 루트에서 `bash scripts/link-arduino-lib.sh` 1회를 씁니다.
     - SCL 1개(GPIO 0)를 공유하는 4버스 BitBang I2C로 바뀐 타일만 4화면에 동시 전송합니다.
+8.  **새 위젯과 웹 설정 (v2.12.0, V1 2.14.1 반영)**
+    - **새 위젯 9종** (모두 API 키 불필요): 해외 날씨·세계 시계·환율(엔·유로·위안)·이더리움·D-day (V1 2.11.0),
+      일출·일몰(달 모양)·주간 날씨 (V1 2.13.0), 기온 그래프·관심 종목 (V1 2.14.0).
+    - **화면별 도시·D-day·종목**: 세계 시계·일출일몰·주간 날씨·기온 그래프는 칸마다 도시를, D-day는 칸마다 이름·날짜를, 관심 종목은 칸마다 종목을 따로 정합니다.
+    - **웹 설정 페이지**: 배치된 위젯의 설정 칸만 보이고, 동네·도시·종목을 이름으로 검색해 고릅니다. 오른쪽 위 `한국어 | EN`으로 영문 페이지 전환, 자동 페이지 전환 간격 선택(3~60초), 한국·세계 시계 12/24시간제.
+    - **수집**: 응답을 고정 크기 창으로 훑는 `stream_scanner.h`(YouTube는 youtubei 내부 요청), 수집·그리기 사이 데이터 잠금(`DataLock`), 실패 시 60초 뒤 재시도.
+    - **한글 글꼴**: 갈무리7·갈무리11(SIL OFL 1.1, KS X 1001 상용 한글 2,350자). 2,350자에 없는 음절(예: 똠·햏·뷁)은 그려지지 않습니다.
 
 ## 🛠 하드웨어 구성 요소
 
@@ -52,7 +59,7 @@ https://www.youtube.com/playlist?list=PL2He47zwR3XjQv_0kjdzW76SOO_vlLyVU
 
 ## ⚙️ 아두이노 IDE 소프트웨어 설정 주의사항
 
-1. **Partition Scheme**: `Huge APP (3MB No OTA / 1MB SPIFFS)` 를 **반드시** 선택해야 합니다. 프로젝트에 포함된 한글 글꼴(`u8g2_font_unifont_t_korean2`)이 기본 제공 파티션 용량(~1.25MB)을 초과하기 때문입니다!
+1. **Partition Scheme**: `Huge APP (3MB No OTA / 1MB SPIFFS)` 를 **반드시** 선택해야 합니다. 앱 크기(약 1.44MB, 한글 글꼴 포함)가 기본 제공 파티션 용량(~1.25MB)을 초과하기 때문입니다! 런처의 앱 칸(ota_0 1.5MB)에는 들어갑니다.
    - 단, 스케치 폴더의 `partitions.csv`가 항상 우선 적용되므로(`platform.txt`의 prebuild 훅), 실제로는 이 파일의 **DeskStream 공통 레이아웃**(app0 2.5MB / spiffs `0x290000` 1.375MB)이 사용됩니다.
    - spiffs 시작 주소를 `default` 스킴과 동일한 `0x290000`에 맞춰, 다른 프로젝트(한글 시계 등)와 펌웨어를 바꿔 올려도 **파일시스템 영역이 겹치지 않습니다**.
    - 이 프로젝트는 파일시스템(LittleFS/SPIFFS)을 사용하지 않으므로, 설정은 모두 NVS(`0x9000`)에 저장되어 어느 스킴에서도 보존됩니다.
@@ -71,6 +78,9 @@ https://www.youtube.com/playlist?list=PL2He47zwR3XjQv_0kjdzW76SOO_vlLyVU
 - `data_manager.h / .cpp` : 날씨, 미세먼지, 주식, 코인 등의 네트워크 파싱 함수를 담은 헤더를 관리하며, 백그라운드 `dataTask`를 통해 데이터를 수집하고 상태(`update_flag`)를 관장하는 메인 수집 엔진.
 - `web_handlers.h / .cpp` : 와이파이 접속 후 접근 가능한 내부 설정 웹 서버 페이지 UI 생성 및 입력받은 환경 변수(채널, 지역 등) 플래시 저장(`handleRoot`, `handleSet`) 전담 유닛.
 - `weather.h`, `dust.h`, `youtube.h`, `market.h`, `btc.h`, `usdkrw.h` : 각각의 단일 소스 데이터 파싱 함수 선언부. (자체 인클루드 가드 및 외부 변수 선언 포함)
+- `slot_city.h` : 화면 칸별 도시를 쓰는 위젯(세계 시계·일출일몰·주간 날씨·기온 그래프) 수집, `stock.h` : 관심 종목 시세(네이버 증권).
+- `stream_scanner.h` : HTTP 응답을 512바이트씩 읽어 최근 창에서 키를 찾는 고정 메모리 스캐너.
+- `u8g2_font_galmuri7_kr.h`, `u8g2_font_galmuri11_kr.h` : 갈무리 한글 글꼴(상용 2,350자).
 
 ## 📝 최초 시작 방법 (Quick Start)
 

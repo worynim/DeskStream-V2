@@ -1,5 +1,18 @@
 # DeskStream V2 Release Notes
 
+## [v0.19.0] - 2026-12-02
+### 📝 V1 문서·웹 플래셔·런처 규칙 반영 (V1 `9c96d88`..`2061593` 중 공통 부분)
+- **문서 두 벌 + 상세 가이드** (V1 `4ba8384`·`a608f6d`): 앱 13개의 README를 영문 `README.md`·한국어 `README.ko.md`(짧게: 기능·조작·설치)와
+  `GUIDE.md`·`GUIDE.ko.md`(하드웨어·파일 구성·빌드·테스트)로 나눴다. V1 문서를 바탕으로 V2 핀·SH1106·4버스 BitBang·빌드 보드·웹 플래셔 주소를 맞췄고,
+  V2에 없는 `PLAN.md` 링크는 V1 저장소를 가리킨다. Smart_Info_Station·Agent_Monitor는 각 동기화가 끝난 뒤 나눈다.
+- 루트 `README.md`(영문)·`README.ko.md`, `libraries/DeskStreamV2Core/README.md`(영문)·`README.ko.md`로 나눴다. 라이선스(소프트웨어 MIT · 하드웨어 CERN-OHL-S-2.0, V1 `4c191a2`) 파일과 README 절 추가.
+- **웹 플래셔 1.11.0** (V1 1.9.1·1.10.0, `90a1d51`): 프로젝트 번호(**V1과 같은 번호**, 런처 00)·런처 묶음 분리·README 링크 언어 연동.
+  `firmware/projects.json` 의 `order` 를 V1 번호로 바꾸고 `manifest.json`·`manifest.launcher.json` 을 다시 만들었다 (바이너리는 그대로, `--check` 통과).
+- **런처 복귀 규칙** (V1 `a092106`·`2061593`): 런처로 가는 길은 USB를 뺐다가 BTN1을 누른 채 연결(또는 리셋)하고 2초 유지뿐이다.
+  앱에서 버튼으로 `ds::returnToLauncher()`를 부르지 않는다 — 루트 README·AI_GUIDE §5.8·런처 설명 반영.
+- `AI_GUIDE.md`: 앱 크기 상한 1.5MB(런처 ota_0), §3.1 하드웨어 설계 메모(화면 = 버튼, 화면 틈, 밝기, 빈 핀 없음), 문서 두 벌·번호 규칙·수집 스크립트 주의 (V1 `33e35e5`를 V2에 맞춤).
+- 코드 변경 없음 — 펌웨어 재빌드·실기 확인 불필요. 웹 플래셔는 `npm run build` 확인.
+
 ## [v0.18.0] - 2026-11-24
 ### 🖥️ SSD1306 OLED 지원 — BTN2+RESET으로 종류 전환
 - `DeskStreamV2Core` v0.10.0: OLED 종류(SH1106 / SSD1306)를 NVS `ds_board`/`oled`에 저장하고 열 보정(2 / 0)을 정한다.

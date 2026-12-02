@@ -9,16 +9,28 @@
 
 #include <Arduino.h>
 #include <WiFi.h>
+#include <freertos/FreeRTOS.h>
+#include <freertos/semphr.h>
 #include "config.h"
 #include "widgets_display.h"
 
+// --- 수집 데이터 잠금 ---
+// dataTask가 쓰고 loop()가 그리는 전역 데이터(시세·구독자·날씨·미세먼지)와
+// 웹에서 바꾸는 수집 설정(채널·지역·날씨 코드)은 이 잠금 안에서만 읽고 쓴다 (String 해제 중 읽기 방지).
+extern SemaphoreHandle_t dataMutex;
+
+struct DataLock {
+  DataLock() { xSemaphoreTake(dataMutex, portMAX_DELAY); }
+  ~DataLock() { xSemaphoreGive(dataMutex); }
+};
+
 // --- 데이터 업데이트 관리 구조체 ---
-typedef void (*FetchFn)();
+typedef bool (*FetchFn)();   // 수집 성공 시 true
 
 struct WidgetUpdateInfo {
   WidgetType type;
   volatile bool *is_updating;
-  uint16_t flag_mask;
+  uint32_t flag_mask;
   const char *update_msg;
   void (*render)(U8G2 &); // RenderFn
   FetchFn fetch;
@@ -31,7 +43,7 @@ extern const WidgetUpdateInfo widgets_info[];
 extern const int WIDGET_COUNT;
 
 // --- 전역 상태 변수 (extern) ---
-extern volatile uint16_t update_flag;
+extern volatile uint32_t update_flag;
 extern portMUX_TYPE updateMux;
 extern volatile bool force_update;
 extern volatile bool is_waiting;
@@ -53,15 +65,23 @@ extern volatile bool is_updating_usdkrw;
 extern volatile bool is_updating_nasdaq;
 extern volatile bool is_updating_futures;
 extern volatile bool is_updating_kpi200;
+extern volatile bool is_updating_intl;
+extern volatile bool is_updating_fx;
+extern volatile bool is_updating_eth;
+extern volatile bool is_updating_wc;
+extern volatile bool is_updating_sun;
+extern volatile bool is_updating_weekly;
+extern volatile bool is_updating_tgraph;
+extern volatile bool is_updating_stock;
 
 // --- 함수 프로토타입 ---
 bool isWidgetActive(WidgetType type);
-bool isWidgetVisible(WidgetType type);
 bool isDomesticMarketOpen();
 bool isUsMarketOpen();
+bool isFxMarketOpen();
 
 void dataTask(void *pvParameters);
 
-#define MAX_WIDGET_RECORDS 16
+#define MAX_WIDGET_RECORDS 24   // widgets_info 항목 수 상한 (data_manager.cpp에서 static_assert로 확인)
 
 #endif

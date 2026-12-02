@@ -1,7 +1,7 @@
 {
   "name": "deskstream-v2-web-flasher",
   "private": true,
-  "version": "1.10.0",
+  "version": "1.11.0",
   "type": "module",
   "description": "DeskStream V2 ESP32-C3 web flasher (Web Serial + esptool-js)",
   "scripts": {
