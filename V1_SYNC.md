@@ -37,7 +37,7 @@ V2 각 앱이 V1의 어느 버전에서 이식·동기화됐는지 기록한다.
 | Smart_Info_Station | 2.10.1 | 2.11.0 |
 | Stats_Monitor 펌웨어 / PC 클라이언트 | 1.6.1 / 2.4.2 | 1.7.0 / 2.4.2 |
 | Screen_To_OLEDs 펌웨어 / PC 스트리머 | 2.3.1 / 2.3.4 | 2.4.0 / 2.3.4 |
-| Agent_Monitor 펌웨어 / PC 데몬 | 0.7.1 / 0.8.0 | 0.8.0 / 0.8.0 |
+| Agent_Monitor 펌웨어 / PC 데몬 | 0.7.1 / 0.8.2 | 0.8.0 / 0.8.2 |
 | DS_DECK | 1.6.1 | 1.7.0 |
 | Sound_Visualizer_4_OLEDs | 3.6.0 | 3.7.0 |
 | Wireless_Analyzer | 0.5.1 | 0.6.0 |
