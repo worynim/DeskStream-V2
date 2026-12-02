@@ -18,6 +18,8 @@
 #include "market.h"
 #include "btc.h"
 #include "usdkrw.h"
+#include "slot_city.h"
+#include "stock.h"
 #include "web_handlers.h"
 #include "config.h"         // 전역 설정 및 핀 정의
 #include "display_utils.h"  // 그리기 관련 헬퍼 함수 분리
@@ -33,7 +35,6 @@ static ds::Buzzer buzzer;
 static ds::WifiService wifi;
 ds::TimeSync timeSync;               // web_handlers.cpp도 쓴다 (시간대 변경 시 재적용)
 
-// 물리적 GPIO 핀 번호 설정
 // 루프 상태 저장용 정적 변수
 static bool prev_updating_states[MAX_WIDGET_RECORDS] = {false};
 static unsigned long last_animation_tick[MAX_WIDGET_RECORDS] = {0};
@@ -49,7 +50,7 @@ int currentFlipMode = 2; // 0:Normal, 1:Mirror H, 2:180(HV), 3:Mirror V
 int currentBrightnessLevel = 0; // (디폴트 1단계 설정)
 bool isLoopingMode = false;     // 자동 페이지 전환 모드
 unsigned long lastPageCycleTime = 0;
-const unsigned long CYCLE_INTERVAL = 5000; 
+int loopIntervalSec = 5;        // 자동 페이지 전환 간격(초) — 웹에서 설정 (LOOP_SECONDS)
 int current_page = 1;
 
 /**
@@ -82,6 +83,21 @@ void updateDisplayFlip() {
     display.screen(i).sendF("c", seg);
     display.screen(i).sendF("c", com);
   }
+}
+
+// 개발 중 버전이 쓰던 키를 지운다 — 남아 있으면 저장 공간(NVS 20KB, 다른 펌웨어와 공유)을 채워 새 설정 저장이 실패한다
+//   wc_city·wc_lat·wc_lon·dday_label·dday_date (칸 하나), wcN_n/a/o·ctN_n/a/o·ddN_l/d (칸마다 여러 키)
+void removeOldSettingKeys() {
+  preferences.begin("settings", false);
+  for (const char* key : {"wc_city", "wc_lat", "wc_lon", "dday_label", "dday_date"}) preferences.remove(key);
+  for (int i = 0; i < SCREEN_SLOTS; i++) {
+    for (const char* fmt : {"wc%d_n", "wc%d_a", "wc%d_o", "ct%d_n", "ct%d_a", "ct%d_o", "dd%d_l", "dd%d_d"}) {
+      char key[12];
+      snprintf(key, sizeof(key), fmt, i);
+      preferences.remove(key);
+    }
+  }
+  preferences.end();
 }
 
 void saveGeneralSettings() {
@@ -232,7 +248,7 @@ static void l1() { buzzer.beep(200, 2000); btn2_long(); }
 static void l2() { buzzer.beep(200, 2000); btn3_long(); }
 static void l3() { buzzer.beep(200, 2000); btn4_long(); }
 
-// 4번째 페이지: 버튼 기능 안내 (Short/Long Press 설명)
+// 5번째 페이지: 버튼 기능 안내 (Short/Long Press 설명)
 void display_button_help_page() {
   for (int i = 1; i <= 4; i++) {
     // Flip Mode(역방향 매핑) 속성을 무시하고, 버튼 설정 가이드는 항상 기존 물리 순서(1,2,3,4)대로 표시
@@ -292,7 +308,7 @@ void display_button_help_page() {
   }
 }
 
-// 5번째 페이지: 설정 웹서버 IP 주소를 4개의 OLED에 크게 분산 표시
+// 4번째 페이지: 설정 웹서버 IP 주소를 4개의 OLED에 크게 분산 표시
 void display_ip_page() {
   IPAddress ip = WiFi.localIP();
   for (int i = 1; i <= 4; i++) {
@@ -320,6 +336,30 @@ void display_ip_page() {
   }
 }
 
+/**
+ * 수집 데이터를 잠근 채 위젯을 그린다 — dataTask가 같은 String을 바꾸는 중에 읽지 않도록
+ * @param slot 화면 배치 칸 번호 — 칸마다 도시가 다른 위젯(render 없음)이 쓴다
+ */
+static void renderWidget(const WidgetUpdateInfo &info, U8G2 &screen, int slot) {
+  DataLock lock;
+  if (info.render) info.render(screen);
+  else if (info.type == W_SUN) display_sun_oled(screen, slot);
+  else if (info.type == W_WEEKLY) display_weekly_oled(screen, slot);
+  else if (info.type == W_TEMP_GRAPH) display_temp_graph_oled(screen, slot);
+  else if (info.type == W_STOCK) display_stock_oled(screen, slot);
+}
+
+/** 1초마다 다시 그리는 위젯(시계·달력·세계 시계·D-day)을 그린다 */
+static void renderTickWidget(WidgetType type, U8G2 &screen, int slot) {
+  switch (type) {
+    case W_TIME:        display_clock_oled(screen); break;
+    case W_CALENDAR:    display_calendar_oled(screen); break;
+    case W_WORLD_CLOCK: { DataLock lock; display_world_clock_oled(screen, slot); break; }   // 수집 태스크가 쓰는 오프셋을 읽는다
+    case W_DDAY:        display_dday_oled(screen, slot); break;
+    default:            screen.clearBuffer(); display.push(); break;   // W_NONE
+  }
+}
+
 void redraw_current_page() {
   // 페이지 전환 시 태스크만 깨워 가시성 변화 확인 (강제 수집 제외)
   if (dataTaskHandle != NULL && is_waiting) xTaskAbortDelay(dataTaskHandle);
@@ -340,20 +380,9 @@ void redraw_current_page() {
     int slot_num = i + 1;
     WidgetType type = SCREEN_MAP[i];
 
-    if (type == W_NONE) {
-      U8G2 &u8g2 = getScreen(slot_num);
-      u8g2.clearBuffer();
-      display.push();
-      continue;
-    }
-
-    // 시계 및 달력은 별도 처리 (widgets_info 테이블에 없음)
-    if (type == W_TIME) {
-      display_clock_oled(getScreen(slot_num));
-      continue;
-    }
-    if (type == W_CALENDAR) {
-      display_calendar_oled(getScreen(slot_num));
+    // 1초마다 다시 그리는 위젯은 별도 처리 (수집 중 표시 없이 바로 그린다)
+    if (isTickWidget(type)) {
+      renderTickWidget(type, getScreen(slot_num), i);
       continue;
     }
 
@@ -363,7 +392,7 @@ void redraw_current_page() {
         if (*widgets_info[w].is_updating) {
           showUpdateMessage(getScreen(slot_num), String(widgets_info[w].update_msg) + "...");
         } else {
-          widgets_info[w].render(getScreen(slot_num));
+          renderWidget(widgets_info[w], getScreen(slot_num), i);
         }
         break;
       }
@@ -431,16 +460,50 @@ void setup() {
   wifiCfg.onPortal = onWifiPortal;
   wifi.begin(wifiCfg);
 
+  removeOldSettingKeys();
+
   // 기본 설정 및 OLED 배치 정보 읽기
   preferences.begin("settings", true);
   youtube_channel = preferences.getString("channel", "@worynim");
   dust_location = preferences.getString("dust_loc", "가산동");
   weather_location_code = preferences.getString("weather_code", "1154551000");
+  weather_location_name = preferences.getString("weather_name", "가산동");   // 기본 코드 1154551000 = 가산동
+  intl_city = preferences.getString("intl_city", "");   // 해외 날씨 도시 (비어 있으면 미설정)
+  intl_lat = preferences.getFloat("intl_lat", 0);
+  intl_lon = preferences.getFloat("intl_lon", 0);
+  // 칸별 값 — 칸마다 문자열 하나, 없으면 미설정 (web_handlers.cpp handleSet이 쓴다)
+  //   화면별 도시 ctN = "위도|경도|이름" (없으면 위젯 기본 도시, slot_city.h), D-day ddN = "YYYY-MM-DD|이름"
+  for (int i = 0; i < SCREEN_SLOTS; i++) {
+    char key[8];
+    snprintf(key, sizeof(key), "ct%d", i);
+    String v = preferences.getString(key, "");
+    int a = v.indexOf('|'), b = v.indexOf('|', a + 1);
+    if (a > 0 && b > a) slotCity[i] = {v.substring(b + 1), v.substring(0, a).toFloat(), v.substring(a + 1, b).toFloat()};
+  }
+  for (int i = 0; i < SCREEN_SLOTS; i++) {   // 관심 종목 skN = "시세 경로|이름" (stock.h)
+    char key[8];
+    snprintf(key, sizeof(key), "sk%d", i);
+    String v = preferences.getString(key, "");
+    int a = v.indexOf('|');
+    if (a > 0) slotStock[i] = {v.substring(a + 1), v.substring(0, a)};
+  }
   timezone_offset = preferences.getInt("tz_offset", 9);
   if (timezone_offset < -12 || timezone_offset > 14) timezone_offset = 9;   // 범위 밖 저장값 → 기본값 (UTC+9)
   currentFlipMode = preferences.getInt("flip", 2);
+  if (currentFlipMode < 0 || currentFlipMode > 3) currentFlipMode = 2;                  // 범위 밖 저장값 → 기본값 (180°)
   currentBrightnessLevel = preferences.getInt("bright", 0);
+  if (currentBrightnessLevel < 0 || currentBrightnessLevel > 3) currentBrightnessLevel = 0;  // 범위 밖 저장값 → 기본값 (1단계)
   isLoopingMode = preferences.getBool("loop", false);
+  clock12h = preferences.getBool("clock12", false);   // 시계 12/24시간제
+  loopIntervalSec = preferences.getInt("loop_sec", 5);
+  if (loopIntervalSec < 3 || loopIntervalSec > 60) loopIntervalSec = 5;   // 범위 밖 저장값 → 기본값
+  for (int i = 0; i < DDAY_SLOTS; i++) {
+    char key[8];
+    snprintf(key, sizeof(key), "dd%d", i);
+    String v = preferences.getString(key, "");
+    int a = v.indexOf('|');
+    if (a >= 0) dday[i] = {v.substring(a + 1), v.substring(0, a)};
+  }
   preferences.end();
 
   // 저장된 반전 모드 및 밝기 즉시 적용
@@ -450,7 +513,8 @@ void setup() {
   preferences.begin("screen_map", true);
   for (int i = 0; i < MAX_DATA_PAGE * 4; i++) {
     String key = "s" + String(i);
-    SCREEN_MAP[i] = (WidgetType)preferences.getInt(key.c_str(), SCREEN_MAP[i]);
+    int v = preferences.getInt(key.c_str(), SCREEN_MAP[i]);
+    if (v >= 0 && v <= MAX_WIDGET_TYPE) SCREEN_MAP[i] = (WidgetType)v;   // 범위 밖 저장값은 기본 배치 유지
   }
   preferences.end();
 
@@ -465,8 +529,11 @@ void setup() {
   timeSync.begin(timeCfg);
   timeSync.applyTimezone();
 
+  dataMutex = xSemaphoreCreateMutex();   // 웹 핸들러·데이터 태스크보다 먼저 만든다
+
   server.on("/", HTTP_GET, handleRoot);
   server.on("/set", HTTP_POST, handleSet);
+  server.on("/stock_search", HTTP_GET, handleStockSearch);
   server.begin();
 
   // 데이터 수집 태스크 생성 (금융 1분, 기타 30분 주기 관리)
@@ -491,7 +558,7 @@ void loop() {
       int start_idx = (current_page - 1) * 4;
       for (int i = start_idx; i < start_idx + 4; i++) {
         WidgetType type = SCREEN_MAP[i];
-        if (type == W_NONE || type == W_TIME || type == W_CALENDAR) continue;
+        if (isTickWidget(type)) continue;   // 시계류는 로딩 표시가 없다
         for (int w = 0; w < WIDGET_COUNT; w++) {
           if (widgets_info[w].type == type && *widgets_info[w].is_updating) {
             is_current_page_loading = true;
@@ -505,7 +572,7 @@ void loop() {
     if (is_current_page_loading) {
       // 현재 페이지의 데이터가 로딩 중이면 전환 타이머 초기화 (지연)
       lastPageCycleTime = now_ms;
-    } else if (now_ms - lastPageCycleTime >= CYCLE_INTERVAL) {
+    } else if (now_ms - lastPageCycleTime >= (unsigned long)loopIntervalSec * 1000) {
       if (current_page < 4) { // 현재 데이터 페이지를 보고 있을 때만 자동 전환
         current_page = (current_page % 3) + 1;
         redraw_current_page();
@@ -514,24 +581,29 @@ void loop() {
     }
   }
 
-  // [표시 1] 시계 전용 업데이트 (1초마다 무조건 갱신, 3페이지 제외)
+  // [표시 1] 시계 전용 업데이트 (1초마다 무조건 갱신, 데이터 페이지 1~3만)
   static unsigned long last_clock_ms = 0;
   if (now_ms - last_clock_ms >= 1000) {
     if (current_page <= 3) {
       int start_idx = (current_page - 1) * 4;
       for (int i = start_idx; i < start_idx + 4; i++) {
-         if (SCREEN_MAP[i] == W_TIME) display_clock_oled(getScreen(i + 1));
-         if (SCREEN_MAP[i] == W_CALENDAR) display_calendar_oled(getScreen(i + 1));
+        if (SCREEN_MAP[i] != W_NONE && isTickWidget(SCREEN_MAP[i])) renderTickWidget(SCREEN_MAP[i], getScreen(i + 1), i);
       }
     }
     last_clock_ms = now_ms;
   }
 
-  // [표시 2] 데이터 위젯 통합 상태 엔진 (1, 2, 3페지만 해당)
+  // [표시 2] 데이터 위젯 통합 상태 엔진 (1, 2, 3페이지만 해당)
   if (current_page <= 3) {
     int start_idx = (current_page - 1) * 4;
     for (int w = 0; w < WIDGET_COUNT; w++) {
     const WidgetUpdateInfo &info = widgets_info[w];
+    if (isTickWidget(info.type)) {   // 세계 시계 — 위 [표시 1]이 1초마다 그리므로 수집 완료 표시만 지운다
+      portENTER_CRITICAL(&updateMux);
+      update_flag &= ~info.flag_mask;
+      portEXIT_CRITICAL(&updateMux);
+      continue;
+    }
 
     if (*info.is_updating) {
       // 데이터 수집 중일 때: 로딩 메시지 또는 애니메이션 표시
@@ -554,7 +626,7 @@ void loop() {
     } else if (update_flag & info.flag_mask) {
       // 데이터 수집 완료됨: 즉시 해당 화면들 렌더링
       for (int i = start_idx; i < start_idx + 4; i++) {
-        if (SCREEN_MAP[i] == info.type) info.render(getScreen(i + 1));
+        if (SCREEN_MAP[i] == info.type) renderWidget(info, getScreen(i + 1), i);
       }
       portENTER_CRITICAL(&updateMux);
       update_flag &= ~info.flag_mask;
