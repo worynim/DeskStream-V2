@@ -46,6 +46,8 @@ bash scripts/link-arduino-lib.sh        # PC마다 1회 — 스케치북 librari
 - 앱이 1.25MB를 넘을 수 있으면 스케치 폴더에 **DeskStream 공통 `partitions.csv`** 를 복사하고(V1 저장소 `ENG_Clock/partitions.csv`와 같은 파일)
   IDE에서 `Partition Scheme = Huge APP`를 고른다. app0 2.5MB, spiffs는 `default`와 같은 `0x290000`이라
   다른 프로젝트로 바꿔 올려도 LittleFS 데이터(폰트·설정 파일)가 보존된다.
+- **실제 앱 크기 상한은 1.5MB(1,572,864 B)다.** 런처가 설치된 보드에서는 앱이 런처 파티션 표(`ds4m-v1`)의 `ota_0`
+  (0x110000, 0x180000 = 1.5MB)에 들어가고, 웹 플래셔도 그보다 큰 앱을 거부한다. Huge APP의 2.5MB는 런처가 없는 보드에서만 쓸 수 있는 여유로 본다.
 
 ```bash
 arduino-cli compile --fqbn "esp32:esp32:nologo_esp32c3_super_mini" --build-path <저장소 밖 임시 폴더> <스케치폴더>
@@ -71,6 +73,23 @@ arduino-cli compile --fqbn "esp32:esp32:nologo_esp32c3_super_mini" --build-path 
 
 V1에 있던 `kHwSdaPin`·`kHwSclPin`·`kSwSdaPin`·`kSwSclPin`은 없다. NeoPixel(8)·GPS(20/21) 핀은 아직 상수로 두지 않았다 —
 그 장치를 쓰는 프로젝트를 옮길 때 `ds_board.h`에 추가한다.
+
+### 3.1 하드웨어로 설계할 때 알아야 할 것 (V1 AI_GUIDE §3.1을 V2에 맞춤)
+
+- **화면을 누르면 그 아래 버튼이 눌린다.** 버튼 인덱스 i가 화면 i다 (BTN1 = 화면 1 = `buttons` 인덱스 0, 화면 순서는 왼쪽부터).
+  사용자 안내 문구는 "BTNn"보다 "화면 n을 누르기"로 쓴다.
+  - 누르는 동안 손가락이 그 화면을 가린다. 누르는 화면에는 꼭 봐야 하는 정보를 두지 않는다.
+  - 계속 눌러야 하는 게임·키 입력은 **화면 3개를 표시용, 화면 1개를 버튼 전용**으로 나눈다 (V1 Desk_Runner 점프, Morse_Trainer 키).
+    지금 눌려 있는지가 필요하면 `buttons.isPressed(i)`를 쓴다.
+  - **화면 3(BTN3, GPIO 21)은 GPS와 선을 공유한다** (§1 10번). GPS를 쓰는 앱에서는 화면 3을 계속 누르는 입력으로 쓰지 않는다.
+- **화면 사이에는 베젤 틈이 있다.** 물체가 화면을 건너가는 움직임은 틈을 보이지 않는 칸으로 넣은 월드 좌표에서 계산해야 자연스럽다.
+  V1은 0.96" 기준 4mm ≈ 24px(`kBezelGapPx = 24`)였다. V2는 1.3" 모듈이라 픽셀 간격이 달라 같은 값이 맞지 않을 수 있으니 실기에서 맞춘다.
+  `pushCanvas()`의 512x64 캔버스는 틈이 없는 좌표라 정지 그래픽·텍스트에 맞는다.
+- **밝기는 낮게(약 10) 쓴다.** OLED 번인을 줄이기 위해서다. 같은 픽셀이 오래 켜져 있는 정지 화면은 피한다.
+- **V2에는 빈 GPIO가 없다** (§1 9번). 마이크는 GPIO 4(`ds::kMicAdcChannel`), NeoPixel은 GPIO 8, GPS는 20/21(BTN3 공유)이다.
+  V1처럼 HW I2C 버스가 없어서, I2C 센서(예: MPU-6050 0x68)는 화면 BitBang 버스 하나에 함께 붙여야 한다 — 화면 엔진과
+  버스를 나눠 쓰는 방법은 그 센서를 쓰는 프로젝트를 옮길 때 정하고 여기에 적는다.
+  새 모듈을 쓰면 프로젝트 README·projects.json `note`에 배선(핀·주소)을 적는다.
 
 ---
 
@@ -266,7 +285,15 @@ server.begin();
 - 테이블 밖 키는 `ds::jsonGetInt/jsonGetBool/jsonGetString(body, "key", …)`로 읽는다 (중국어 시계 `presentation`).
 - 응답 JSON에 사용자 문자열을 넣을 때는 `ds::jsonEscape()`.
 
-### 5.8 기타
+### 5.8 런처 복귀 — `ds::returnToLauncher()`
+
+- 런처(esp-launcher)는 factory 파티션에, 앱은 `ota_0`에 설치된다. `ds::returnToLauncher()`는 다음 부팅을 factory로 정하고
+  재시작한다 (돌아오지 않음). 런처가 없거나 부팅 파티션을 못 바꾸면 `false`를 돌려주고 아무것도 바꾸지 않는다.
+- **런처 진입은 USB를 뺐다가 BTN1을 누른 채 연결하거나 리셋하고, BTN1을 2초 더 누르고 있기뿐이다** (모든 프로젝트 공통 규칙). 부트로더가 처리하므로 앱 코드와 상관없다.
+- 앱에서 버튼(길게 누르기 등)으로 `ds::returnToLauncher()`를 부르지 않는다. 라이브러리 함수는 남아 있지만 새 프로젝트에서 버튼에 연결하지 않는다
+  (V1 v4.60.2 규칙).
+
+### 5.9 기타
 
 - `ds::Logger`: `attachDisplay(&display, 0, u8g2_font_6x10_tf)` 후 `addLog()`/`updateLastLog()` — 시리얼 + 화면 0에 4줄 부팅 로그.
 - `ds::utf8CharLen(p, remaining)`: UTF-8 글자 길이 (0을 돌려주지 않음 — `i += len` 루프 안전).
@@ -279,11 +306,18 @@ server.begin();
 1. 폴더 `<ProjectName>/<ProjectName>.ino`, 파일 첫 줄 `// worynim@gmail.com` + Doxygen `@file/@brief/@details` 헤더.
 2. `#include <DeskStreamV2Core.h>` — 화면·버튼·부저·WiFi·NTP·설정은 §5 모듈로.
 3. 프로젝트 전용 상수는 `config.h`에, 보드 공통 값은 `ds_board.h`에서 (복제 금지).
-4. 앱 크기가 1.25MB에 가까우면 공통 `partitions.csv` + `Huge APP` (§2).
-5. Arduino 의존 없는 순수 로직은 별도 `.h/.cpp`로 분리해 `test/`에 호스트(g++) 테스트를 둔다.
-6. `README.md`(기능·버튼·파일 구성·빌드 설정)와 `RELEASE_NOTES.md` 작성.
-7. 루트 `README.md` 프로젝트 목록, 루트 `RELEASE_NOTES.md`에 항목 추가.
-8. 웹 플래셔에 올리려면 `firmware/projects.json`에 항목을 넣고 export 빌드 후 `node tools/collect-firmware.mjs` (README "웹 플래셔").
+4. 조작은 §3.1에 맞춘다 — 누르는 화면에 중요한 정보 두지 않기. 런처 복귀 버튼은 넣지 않는다 (§5.8).
+5. 앱 크기가 1.25MB에 가까우면 공통 `partitions.csv` + `Huge APP` (§2). 어떤 경우에도 1.5MB 이하.
+6. Arduino 의존 없는 순수 로직은 별도 `.h/.cpp`로 분리해 `test/`에 호스트(g++) 테스트를 둔다.
+7. 문서는 두 벌로 쓴다 — 영문 `README.md`와 한국어 `README.ko.md`(짧게: 기능·조작·설치). 맨 위에 서로 가는 링크
+   (영문 `**English** | [한국어](README.ko.md)`, 한국어 `[English](README.md) | **한국어**`). 자세한 설명(하드웨어·파일 구성·빌드·테스트)은
+   `GUIDE.md`/`GUIDE.ko.md`에 둔다. 웹 플래셔 카드의 README 링크가 화면 언어에 따라 `README.ko.md`/`README.md`를 연다.
+   프로젝트 `RELEASE_NOTES.md`도 작성.
+8. 루트 `README.md`·`README.ko.md` 프로젝트 목록, 루트 `RELEASE_NOTES.md`, 라이브러리 README(두 벌)의 "사용 중인 스케치"에 추가.
+9. 웹 플래셔·런처에 올리려면 `firmware/projects.json`에 항목을 넣는다. `order`가 웹 플래셔·런처 목록 번호다 —
+   **V1 저장소와 같은 번호를 쓴다** (V2에 없는 프로젝트 번호는 비워 둔다). export 빌드 후 `node tools/collect-firmware.mjs` (README "웹 플래셔").
+   - **주의**: 전체 실행은 로컬에 `build/` Export가 없는 프로젝트를 SKIP하고 그 `firmware/<id>/`를 지우며 manifest에서도 뺀다.
+     모든 프로젝트의 Export가 있는 PC에서만 전체 실행하고, 실행 뒤 `git status`로 다른 프로젝트 배포본이 지워지지 않았는지 확인한다.
 
 ### V1 프로젝트를 옮길 때
 

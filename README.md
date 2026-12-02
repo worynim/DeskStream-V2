@@ -1,115 +1,119 @@
+**English** | [한국어](README.ko.md)
+
 # 🖥️ DeskStream V2: ESP32-C3 4-OLED (1.3") Board
 
-DeskStream V2는 ESP32-C3 SuperMini와 **1.3" SH1106 128x64 OLED 4개**(가로로 놓으면 512x64)를 쓰는 보드입니다.
-1.3" 모듈은 I2C 주소를 바꿀 수 없어, SCL 1개를 공유하고 SDA만 화면별로 나눈 **4버스 BitBang I2C**로 구동합니다.
-DeskStream(V1) 저장소의 구조(공통 라이브러리 + 프로젝트별 스케치 폴더)를 그대로 가져와,
-프로젝트를 하나씩 V2 하드웨어에 맞게 옮기고 있습니다.
+DeskStream V2 is a board with an ESP32-C3 SuperMini and **four 1.3" SH1106 128x64 OLEDs** (512x64 when placed side by side).
+The 1.3" modules cannot change their I2C address, so they are driven by **4-bus BitBang I2C** that shares one SCL and splits only SDA per screen.
+It keeps the structure of the DeskStream (V1) repository (a shared library + one sketch folder per project)
+and moves the projects to the V2 hardware one by one.
 
-## 🛠️ 하드웨어 사양
+## 🛠️ Hardware
 - **MCU**: ESP32-C3 SuperMini (`esp32:esp32:nologo_esp32c3_super_mini`)
-- **Display**: 1.3" SH1106 128x64 OLED × 4 (주소 0x3C, 변경 불가) — SSD1306 모듈도 지원 (BTN2를 누른 채 RESET, 2초 → 종류 전환·저장)
-- **I2C**: 4버스 BitBang — SCL GPIO 0 공유, SDA GPIO 2 / 1 / 10 / 7 (OLED1~4)
+- **Display**: 1.3" SH1106 128x64 OLED × 4 (address 0x3C, fixed) — SSD1306 modules are supported too (hold BTN2 and press RESET, keep holding 2 seconds → switches and saves the type)
+- **I2C**: 4-bus BitBang — shared SCL GPIO 0, SDA GPIO 2 / 1 / 10 / 7 (OLED1~4)
 - **Buttons**: GPIO 3 / 5 / 21 / 9 (BTN1~4)
 - **Buzzer**: GPIO 6 · **MIC**: GPIO 4 · **NeoPixel**: GPIO 8 · **GPS**: RX 20 / TX 21
-- 상세 정보: [HARDWARE.md](./HARDWARE.md)
+- Details: [HARDWARE.md](./HARDWARE.md) (Korean)
 
-> 🌐 **웹 플래셔**: [https://worynim.github.io/DeskStream-V2/](https://worynim.github.io/DeskStream-V2/) — USB로 연결한 V2 보드에 원하는 프로젝트를 브라우저에서 바로 업로드합니다. ([사용법](#-웹-플래셔-web-flasher) · [소스](./web/))
+> 🌐 **Web flasher**: [https://worynim.github.io/DeskStream-V2/](https://worynim.github.io/DeskStream-V2/) — flash any project to a V2 board connected over USB, right from the browser. ([How to use](#-web-flasher) · [Source](./web/))
 
-## 📁 프로젝트
-| 프로젝트 | 버전 | 상태 |
+## 📁 Projects
+| Project | Version | Status |
 |:--|:--|:--|
-| [OLED_Wide_test](./OLED_Wide_test/) — 512x64 초광폭 디스플레이 테스트 | v1.4.1 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Game_Of_Life](./Game_Of_Life/) — 512x64 생명 게임 | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Universal_Timer](./Universal_Timer/) — 4-OLED 범용 타이머 | v1.4.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-19) |
-| [Hangeul_Clock](./Hangeul_Clock/) — 고화질 폰트 한글 시계 | v2.12.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [ENG_Clock](./ENG_Clock/) — 고화질 폰트 영어 시계 | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Chinese_Clock](./Chinese_Clock/) — 고화질 폰트 중국어 시계 | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [World_Clock](./World_Clock/) — 세계 4곳 시계 | v0.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Smart_Info_Station](./Smart_Info_Station/) — 스마트 정보 스테이션 | v2.11.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Stats_Monitor](./Stats_Monitor/) — PC 시스템 상태 모니터 (BLE) | v1.7.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Screen_To_OLEDs](./Screen_To_OLEDs/) — 실시간 화면 스트리머 (WiFi UDP) | 펌웨어 v2.4.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Agent_Monitor](./Agent_Monitor/) — AI 개발 에이전트 모니터 (USB·BLE) | 펌웨어 v0.8.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [DS_DECK](./DS_DECK/) — 프로그래머블 매크로 패드 (BLE HID) | v1.7.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Sound_Visualizer_4_OLEDs](./Sound_Visualizer_4_OLEDs/) — 오디오 스펙트럼 비주얼라이저 (MIC) | v3.7.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Wireless_Analyzer](./Wireless_Analyzer/) — 2.4GHz 무선 환경 분석기 | v0.6.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Page_Turner](./Page_Turner/) — BLE 페이지 터너 (웹소설·웹툰·쇼츠 넘기기) | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-20) |
+| [OLED_Wide_test](./OLED_Wide_test/) — 512x64 ultra-wide display test | v1.4.1 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Game_Of_Life](./Game_Of_Life/) — 512x64 Game of Life | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Universal_Timer](./Universal_Timer/) — 4-OLED universal timer | v1.4.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-19) |
+| [Hangeul_Clock](./Hangeul_Clock/) — Korean word clock with high-quality fonts | v2.12.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [ENG_Clock](./ENG_Clock/) — English word clock with high-quality fonts | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Chinese_Clock](./Chinese_Clock/) — Chinese word clock with high-quality fonts | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [World_Clock](./World_Clock/) — four-city world clock | v0.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Smart_Info_Station](./Smart_Info_Station/) — smart info station | v2.11.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Stats_Monitor](./Stats_Monitor/) — PC system stats monitor (BLE) | v1.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Screen_To_OLEDs](./Screen_To_OLEDs/) — live screen streamer (WiFi UDP) | firmware v2.4.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Agent_Monitor](./Agent_Monitor/) — AI coding agent monitor (USB·BLE) | firmware v0.8.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [DS_DECK](./DS_DECK/) — programmable macro pad (BLE HID) | v1.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Sound_Visualizer_4_OLEDs](./Sound_Visualizer_4_OLEDs/) — audio spectrum visualizer (MIC) | v3.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Wireless_Analyzer](./Wireless_Analyzer/) — 2.4GHz wireless environment analyzer | v0.6.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Page_Turner](./Page_Turner/) — BLE page turner (web novels, webtoons, Shorts) | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-20) |
 
-V1에서 옮겨 올 프로젝트: GPS_DASH (GPS TX와 BTN3 공유 처리 설계 필요 — 하드웨어 준비 후 진행).
+Still to move from V1: GPS_DASH (needs a design for sharing GPS TX with BTN3 — after the hardware is ready).
 
-### V1 변경 동기화
-V1이 바뀌면 [V1_SYNC.md](./V1_SYNC.md)의 기준 커밋 이후 변경을 찾아 반영합니다 (Claude Code에서는 `/sync-v1`).
+### Syncing V1 changes
+When V1 changes, find and apply the changes after the base commit in [V1_SYNC.md](./V1_SYNC.md) (in Claude Code, `/sync-v1`).
 
 ```bash
-bash scripts/v1-sync.sh                    # 반영할 V1 커밋과 바뀐 폴더를 분류해 보기
+bash scripts/v1-sync.sh                    # list V1 commits to apply and the changed folders by category
 ```
 
 ```bash
-bash scripts/v1-sync.sh apply <앱 폴더>    # 그 앱의 V1 변경을 3-way로 적용 (겹치는 곳은 충돌 표시)
+bash scripts/v1-sync.sh apply <app-folder> # 3-way apply that app's V1 changes (overlaps are marked as conflicts)
 ```
 
-## 🌐 웹 플래셔 (Web Flasher)
+## 🌐 Web Flasher
 
-**https://worynim.github.io/DeskStream-V2/** — Chrome/Edge 데스크톱 또는 Android Chrome 148+(USB OTG)에서 V2 보드에 15개 프로젝트를 바로 플래시합니다.
-V1 웹 플래셔(1.9.0)를 그대로 가져와 V2 앱·주소만 바꿨습니다 — 사용법은 V1 [README 웹 플래셔](https://github.com/worynim/DeskStream#-웹-플래셔-web-flasher)와 같습니다.
+**https://worynim.github.io/DeskStream-V2/** — flash 15 projects to a V2 board from desktop Chrome/Edge or Android Chrome 148+ (USB OTG).
+It is the V1 web flasher with only the V2 apps and address changed — usage is the same as the V1 [README web flasher section](https://github.com/worynim/DeskStream#readme).
+The numbers on the project cards and in the launcher list (`01`~) are the same as V1 (`order` in `firmware/projects.json`, launcher `00`). Numbers of projects that V2 does not have are left empty.
 
-- 기본 플래시는 NVS(WiFi·설정) 보존, 필요하면 "전체 지우기". SHA-256(다운로드)·MD5(쓰기 후) 검증 후 자동 재부팅.
-- V1 보드(0.96" SSD1306)용 펌웨어와 섞이지 않도록 V2 보드에는 이 주소만 씁니다. GPS_DASH는 V2 이식 전이라 목록에 없습니다.
-- PC 클라이언트(Stats_Monitor·Screen_To_OLEDs·Agent_Monitor) 다운로드는 V1과 같은 프로그램이라 V1 저장소 Release를 가리킵니다.
+- A normal flash keeps NVS (WiFi, settings); use "Erase all" when needed. SHA-256 (download) and MD5 (after writing) are verified, then the board reboots.
+- Use only this address for V2 boards so firmware for V1 boards (0.96" SSD1306) never gets mixed in. GPS_DASH is not on the list until it is moved to V2.
+- PC client downloads (Stats_Monitor, Screen_To_OLEDs, Agent_Monitor) point to the V1 repository's Releases, since they are the same programs as V1.
 
-### 🚀 런처 (esp-launcher)
+### 🚀 Launcher (esp-launcher)
 
-PC 없이 보드에서 프로젝트를 바꿀 수 있게 해 주는 런처입니다. 런처는 factory 영역에, 고른 프로젝트는 앱 영역(ota_0)에 들어갑니다.
+A launcher that lets you switch projects on the board without a PC. The launcher goes into the factory partition and the chosen project into the app partition (ota_0).
 
-1. 웹 플래셔에서 **런처 (esp-launcher)** 를 골라 한 번 굽습니다. 지금 앱은 지워지고 Wi-Fi 설정·글꼴(LittleFS)은 남습니다.
-2. 런처 화면의 **Wi-Fi** 에서 폰으로 QR을 찍어 설정 포털에 접속하고 AP를 저장합니다 (앱과 같은 저장소라 앱에서도 그대로 씁니다).
-3. **Firmware** 에서 목록([`firmware/manifest.launcher.json`](./firmware/manifest.launcher.json))을 받아 프로젝트를 골라 설치하면 그 앱으로 재부팅합니다.
-4. 런처로 돌아가려면 **BTN1(GPIO 3)을 누른 채 RESET** 을 눌렀다 떼고 BTN1을 **2초** 더 누르고 있습니다.
-5. 런처가 새로 나오면 런처의 **Info → Update** 로 기기에서 바로 업데이트합니다 (설치된 앱은 지워지므로 다시 설치).
+1. In the web flasher, choose **Launcher (esp-launcher)** and flash it once. The current app is erased; Wi-Fi settings and fonts (LittleFS) are kept.
+2. On the launcher's **Wi-Fi** screen, scan the QR code with your phone to open the setup portal and save an AP (it uses the same storage as the apps, so apps use it too).
+3. In **Firmware**, download the list ([`firmware/manifest.launcher.json`](./firmware/manifest.launcher.json)), pick a project and install it — the board reboots into that app.
+4. To return to the launcher, unplug USB, then **plug USB back in while holding BTN1 (GPIO 3)** (or hold BTN1 and press and release RESET), and keep holding BTN1 for **2 more seconds**. The RESET button is not reachable once the board is in a case, so power it up by plugging in USB.
+5. When a new launcher is released, update it on the device from the launcher's **Info → Update** (installed apps are erased, so reinstall them).
 
-- 런처가 설치된 보드에 웹 플래셔로 다른 프로젝트를 구우면 **런처는 남기고 앱만** ota_0에 설치합니다. 런처를 없애려면 **전체 지우기**를 켜고 굽습니다.
-- 앱 코드에서 런처로 돌아가려면 DeskStreamV2Core 0.9.0의 `ds::returnToLauncher()`를 부릅니다.
-- 런처 소스는 별도 저장소 `esp-launcher`(V2 보드 ID `deskstream_v2_c3`)에 있습니다. 배포본은 `tools/mkbundle.py deskstream_v2_c3 <DeskStream_V2>/firmware/Launcher` 로 내보낸 번들입니다.
+- If you flash another project with the web flasher onto a board that has the launcher, it installs **only the app** into ota_0 and **keeps the launcher**. To remove the launcher, flash with **Erase all** turned on.
+- Step 4 above is the only way into the launcher. Apps do not go to the launcher from a button (DeskStreamV2Core's `ds::returnToLauncher()` is not wired to buttons).
+- The launcher source is in the separate `esp-launcher` repository (V2 board ID `deskstream_v2_c3`). The release is a bundle exported with `tools/mkbundle.py deskstream_v2_c3 <DeskStream_V2>/firmware/Launcher`.
 
-### 관련 파일
+### Related files
 
-| 항목 | 링크 |
+| Item | Link |
 |---|---|
-| 웹 플래셔 앱 (Vite + TypeScript + esptool-js) · 릴리즈 노트 | [`web/`](./web/) · [`web/RELEASE_NOTES.md`](./web/RELEASE_NOTES.md) |
-| 펌웨어 수집·manifest 생성 스크립트 | [`tools/collect-firmware.mjs`](./tools/collect-firmware.mjs) |
-| 프로젝트 표시 메타데이터 (이름·버전·아이콘·설명) | [`firmware/projects.json`](./firmware/projects.json) |
-| 배포된 펌웨어 목록·오프셋·SHA-256 / 런처용 목록 (자동 생성) | [`firmware/manifest.json`](./firmware/manifest.json) · [`firmware/manifest.launcher.json`](./firmware/manifest.launcher.json) |
-| 웹 플래셔에 표시할 PC 클라이언트 목록 | [`firmware/clients.json`](./firmware/clients.json) |
-| GitHub Pages 배포 워크플로 | [`.github/workflows/deploy-web.yml`](./.github/workflows/deploy-web.yml) |
+| Web flasher app (Vite + TypeScript + esptool-js) · release notes | [`web/`](./web/) · [`web/RELEASE_NOTES.md`](./web/RELEASE_NOTES.md) |
+| Firmware collection and manifest generation script | [`tools/collect-firmware.mjs`](./tools/collect-firmware.mjs) |
+| Project display metadata (name, version, icon, description, number) | [`firmware/projects.json`](./firmware/projects.json) |
+| Released firmware list, offsets, SHA-256 / list for the launcher (generated) | [`firmware/manifest.json`](./firmware/manifest.json) · [`firmware/manifest.launcher.json`](./firmware/manifest.launcher.json) |
+| PC clients shown in the web flasher | [`firmware/clients.json`](./firmware/clients.json) |
+| GitHub Pages deploy workflow | [`.github/workflows/deploy-web.yml`](./.github/workflows/deploy-web.yml) |
 
-### 펌웨어 업데이트 방법
+### Updating firmware
 
-1. 앱을 export 빌드합니다 — Arduino IDE `Sketch → Export Compiled Binary`, 또는 같은 결과를 내는 arduino-cli (`partitions.csv`가 있는 앱은 `:PartitionScheme=huge_app`):
+1. Export-build the app — Arduino IDE `Sketch → Export Compiled Binary`, or arduino-cli with the same result (apps with a `partitions.csv` use `:PartitionScheme=huge_app`):
 
    ```bash
-   arduino-cli compile --fqbn esp32:esp32:nologo_esp32c3_super_mini --build-path <저장소 밖 임시 폴더> --export-binaries <스케치폴더>
+   arduino-cli compile --fqbn esp32:esp32:nologo_esp32c3_super_mini --build-path <temp folder outside the repo> --export-binaries <sketch-folder>
    ```
 
-2. 저장소 루트에서 수집 스크립트를 실행해 `firmware/<project>/`와 `firmware/manifest.json`·`manifest.launcher.json`을 갱신합니다.
+2. Run the collection script from the repository root to update `firmware/<project>/`, `firmware/manifest.json` and `manifest.launcher.json`.
+   A full run skips projects without a local `build/` export and removes them from the manifest, so run it only on a PC that has every export, then check `git status`.
 
    ```bash
    node tools/collect-firmware.mjs
    ```
 
-3. `firmware/` 변경분을 커밋해 `main`에 push → GitHub Actions가 웹 플래셔를 자동 빌드·배포합니다.
+3. Commit the `firmware/` changes and push to `main` → GitHub Actions builds and deploys the web flasher.
 
-- 로컬 미리보기: `cd web && npm install && npm run dev` → http://localhost:5173/DeskStream-V2/
-- 최초 1회: 저장소 **Settings → Pages → Source**를 **GitHub Actions**로 지정합니다.
+- Local preview: `cd web && npm install && npm run dev` → http://localhost:5173/DeskStream-V2/
+- First time only: set the repository's **Settings → Pages → Source** to **GitHub Actions**.
 
-## 📚 공통 라이브러리
-- [libraries/DeskStreamV2Core](./libraries/DeskStreamV2Core/) (v0.10.0) — 화면 엔진(4버스 동시 BitBang)·버튼·부저·WiFi·NTP·설정 저장.
-  V1 `DeskStreamCore`와 API가 같고(`namespace ds`), 보드 정의와 화면 전송 계층만 V2용입니다.
-  이름이 달라 V1·V3 라이브러리와 스케치북에 함께 둘 수 있습니다 — 스케치는 `#include <DeskStreamV2Core.h>`.
-- 새 프로젝트를 만들거나 V1 프로젝트를 옮길 때는 [AI_GUIDE.md](./AI_GUIDE.md)를 먼저 봅니다.
+## 📚 Shared Library
+- [libraries/DeskStreamV2Core](./libraries/DeskStreamV2Core/) (v0.10.0) — display engine (simultaneous 4-bus BitBang), buttons, buzzer, WiFi, NTP, settings storage.
+  Same API as V1 `DeskStreamCore` (`namespace ds`); only the board definition and display transfer layer are for V2.
+  Its name differs, so it can sit in the sketchbook next to the V1 and V3 libraries — sketches use `#include <DeskStreamV2Core.h>`.
+- Before creating a new project or moving a V1 project, read [AI_GUIDE.md](./AI_GUIDE.md) first (Korean).
 
-## 빌드
-필요한 외부 라이브러리: **U8g2**, (캔버스를 쓰는 프로젝트는) **LovyanGFX** — Arduino 라이브러리 매니저.
+## Build
+External libraries needed: **U8g2**, and **LovyanGFX** (for projects that use the canvas) — Arduino Library Manager.
 
-처음 한 번, 라이브러리를 스케치북(`~/Documents/Arduino/libraries`)에 심볼릭 링크로 연결합니다 (PC마다 1회).
+The first time, link the library into your sketchbook (`~/Documents/Arduino/libraries`) with a symbolic link (once per PC).
 
 ```bash
 bash scripts/link-arduino-lib.sh
@@ -119,9 +123,16 @@ bash scripts/link-arduino-lib.sh
 arduino-cli compile --fqbn esp32:esp32:nologo_esp32c3_super_mini OLED_Wide_test
 ```
 
-- 빌드 옵션 **USB CDC On Boot = Enabled**(보드 기본값)를 유지합니다. 꺼지면 `Serial`이 UART0(GPIO 20/21)로 나가 BTN3·GPS 선과 충돌합니다.
+- Keep the build option **USB CDC On Boot = Enabled** (board default). If it is off, `Serial` goes to UART0 (GPIO 20/21) and collides with the BTN3 and GPS lines.
 
-## 🧪 테스트
+## 🧪 Tests
 ```bash
 bash libraries/DeskStreamV2Core/test/run_all.sh
 ```
+
+## 📜 License
+
+| Scope | License | File |
+|---|---|---|
+| Hardware design ([`HARDWARE.md`](./HARDWARE.md)) | CERN-OHL-S-2.0 | [`LICENSE-HARDWARE`](./LICENSE-HARDWARE) |
+| Software (firmware, the DeskStreamV2Core library, PC clients, the web flasher, scripts, and everything else) | MIT | [`LICENSE`](./LICENSE) |
