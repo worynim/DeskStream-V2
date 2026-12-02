@@ -72,10 +72,11 @@ constexpr int kFlipRestDensity = 16;    ///< 칸(4x4px)에 이보다 많으면(�
 // ── 센서 (MPU-6050, ±2g → 16384 LSB/g) ─────────────────────────
 // 화면 평면 위의 중력 성분만 쓴다. 보드를 세우면 아래로 1g, 눕히면 기울인 만큼만 흐른다.
 // 수조 x(오른쪽+)·y(아래+)에 센서의 어느 축을 어떤 부호로 쓸지 — 실기에서 확인해 맞춘다.
-// V2: HW I2C도 빈 핀도 없어 OLED BitBang 버스 하나에 병렬로 붙인다 (SCL = 공유 GPIO 0, SDA = 그 화면의 SDA).
+// V2: 빈 핀이 없어 GPS 포트에 HW I2C로 붙인다. GPS는 뺀다. BTN3(GPIO 21)는 SCL과 같은 선이라 이 앱에서 쓰지 않는다.
 constexpr uint8_t kMpuAddr = 0x68;
-constexpr uint8_t kMpuBus = 3;          ///< MPU가 붙은 화면 버스 번호 (ds::kBusSdaPins 인덱스, 3 = OLED4 SDA GPIO 7)
-constexpr uint32_t kMpuI2cHz = 400000;  ///< MPU-6050 정격 최대. 화면(1.1MHz)과 같은 핀이어도 MPU 읽기는 따로 이 속도로 비트뱅한다
+constexpr uint8_t kMpuSdaPin = 20;      ///< GPS 포트 GPS TX → ESP RX 선
+constexpr uint8_t kMpuSclPin = 21;      ///< GPS 포트 ESP TX → GPS RX 선 (BTN3 공유, 1kΩ). 누르면 SCL이 잡혀 읽기 실패로만 끝난다
+constexpr uint32_t kMpuI2cHz = 400000;  ///< MPU-6050 정격 최대
 /** 부팅 때 MPU 읽기 속도 시험 (속도마다 kMpuTestReads번 읽어 실패 수·값을 시리얼로 보고) */
 constexpr uint32_t kMpuTestHz[] = {400000, 800000, 1000000, 1100000};
 constexpr int kMpuTestReads = 200;

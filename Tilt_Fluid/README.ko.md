@@ -17,7 +17,8 @@ DeskStream의 화면 4개를 긴 수조 하나로 쓰고, MPU-6050으로 보드 
 |:--|:--|
 | 1 | 모드 순환 WATER → SAND → HONEY |
 | 2 | 알갱이 수 순환 500 → 1000 → 2000 → 3000 |
-| 3 | 흔들기 (모든 알갱이에 무작위 속도) |
+| 2 길게 | 흔들기 (모든 알갱이에 무작위 속도) |
+| 3 | 안 씀 (BTN3가 MPU SCL과 같은 선) |
 | 4 | 다시 뿌리기 (수조 전체에 흩뿌림) |
 | 4 길게 | 기울기 보정 — 지금 자세를 수평(0)으로 저장 (`LEVEL SET`) |
 
@@ -25,11 +26,10 @@ DeskStream의 화면 4개를 긴 수조 하나로 쓰고, MPU-6050으로 보드 
 
 ## 배선
 
-V2 보드는 HW I2C 버스도 빈 GPIO도 없어 MPU-6050(주소 0x68)을 **화면 4(OLED4)와 병렬로** 붙인다:
-MPU SCL → GPIO 0(화면 공유 SCL), MPU SDA → GPIO 7(OLED4 SDA), VCC 3.3V, GND.
-화면은 0x3C라 주소가 겹치지 않고, 나머지 세 화면은 자기 SDA가 HIGH로 남아 START를 보지 못한다.
-화면 엔진(DeskStreamV2Core)은 쓰기 전용이라 `mpu6050.cpp`가 같은 핀을 직접 400kHz(`kMpuI2cHz`)로 비트뱅해
-프레임 사이에 읽는다 — V2 `push()`는 전송을 끝내고 돌아온다. 다른 화면 버스를 쓰려면 `config.h`의 `kMpuBus`를 바꾼다.
+V2 보드는 빈 GPIO가 없어 MPU-6050(주소 0x68)을 **GPS 포트**에 HW I2C 400kHz(`kMpuI2cHz`)로 붙인다.
+GPS 모듈을 빼고 MPU SDA → GPIO 20(GPS TX → ESP RX 선), MPU SCL → GPIO 21(ESP TX → GPS RX 선), VCC 3.3V, GND로 잇는다.
+GPIO 21은 BTN3(1kΩ)와 같은 선이라 **이 앱에서는 BTN3(화면 3)를 쓰지 않는다** — 흔들기는 화면 2 길게로 옮겼다.
+그래도 누르면 SCL이 잡혀 그 읽기만 실패하고 버스를 다시 푼다. 핀은 `config.h`의 `kMpuSdaPin`/`kMpuSclPin`.
 
 부팅 때 MPU를 400k/800k/1M/1.1MHz로 200번씩 읽어 실패 수를 시리얼(115200)로 보고하고,
 실행 중에는 5초마다 fps·물리/그리기 시간·센서 원시값·읽기 실패 수를 출력한다.
@@ -42,7 +42,7 @@ MPU SCL → GPIO 0(화면 공유 SCL), MPU SDA → GPIO 7(OLED4 SDA), VCC 3.3V, 
 | `Tilt_Fluid.ino` | 센서·입력·그리기·저장 |
 | `fluid.h/.cpp` | 시뮬레이션 (순수 C++, Arduino 의존 없음) |
 | `flip.h/.cpp` | 물 모드 압력 격자 (FLIP) |
-| `mpu6050.h/.cpp` | MPU-6050 가속도 읽기 (화면 버스에서 비트뱅) |
+| `mpu6050.h/.cpp` | MPU-6050 가속도 읽기 (GPS 포트 HW I2C) |
 | `config.h` | 수조 크기·알갱이 수·모드별 물리·센서 상수 |
 | `test/` | 호스트 테스트 (`bash test/run_all.sh`) |
 

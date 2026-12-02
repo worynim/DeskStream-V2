@@ -17,7 +17,8 @@ Uses DeskStream's four screens as one long tank and reads the board's tilt from 
 |:--|:--|
 | 1 | Cycle mode WATER → SAND → HONEY |
 | 2 | Cycle particle count 500 → 1000 → 2000 → 3000 |
-| 3 | Shake (random velocity to every particle) |
+| 2 hold | Shake (random velocity to every particle) |
+| 3 | Not used (BTN3 shares the MPU SCL line) |
 | 4 | Pour again (scatter over the whole tank) |
 | 4 hold | Tilt calibration — save the current pose as level (`LEVEL SET`) |
 
@@ -25,11 +26,10 @@ Mode, count and the tilt calibration are saved in NVS `tiltfluid`. If particles 
 
 ## Wiring
 
-The V2 board has no HW I2C bus and no free GPIO, so the MPU-6050 (address 0x68) is wired **in parallel with screen 4 (OLED4)**:
-MPU SCL → GPIO 0 (the shared SCL of all screens), MPU SDA → GPIO 7 (OLED4 SDA), VCC 3.3V, GND.
-The screens are at 0x3C, so the addresses don't clash, and the other three screens never see a START because their SDA stays high.
-The screen engine (DeskStreamV2Core) only writes, so `mpu6050.cpp` bit-bangs the same pins itself at 400kHz (`kMpuI2cHz`)
-between frames — V2 `push()` returns after the transfer is done. To use another screen's bus, change `kMpuBus` in `config.h`.
+The V2 board has no free GPIO, so the MPU-6050 (address 0x68) goes on the **GPS port** over HW I2C at 400kHz (`kMpuI2cHz`).
+Remove the GPS module and wire: MPU SDA → GPIO 20 (the GPS TX → ESP RX line), MPU SCL → GPIO 21 (the ESP TX → GPS RX line), VCC 3.3V, GND.
+GPIO 21 is also BTN3 (through 1kΩ), so **BTN3 (screen 3) is not used in this app**; shake moved to holding screen 2.
+Pressing BTN3 anyway only holds SCL low, so that read fails and the bus is reset. Pins are `kMpuSdaPin`/`kMpuSclPin` in `config.h`.
 
 At boot the MPU is read 200 times each at 400k/800k/1M/1.1MHz and the failures are reported on serial (115200).
 While running, fps, physics/draw time, raw sensor values and read failures are printed every 5 seconds.
@@ -42,7 +42,7 @@ If the sensor axes don't match the tank, change `kWorldXAxis/Sign` and `kWorldYA
 | `Tilt_Fluid.ino` | Sensor, input, drawing, settings |
 | `fluid.h/.cpp` | Simulation (pure C++, no Arduino dependency) |
 | `flip.h/.cpp` | Water-mode pressure grid (FLIP) |
-| `mpu6050.h/.cpp` | MPU-6050 accelerometer reads (bit-banged on a screen bus) |
+| `mpu6050.h/.cpp` | MPU-6050 accelerometer reads (HW I2C on the GPS port) |
 | `config.h` | Tank size, counts, per-mode physics, sensor constants |
 | `test/` | Host tests (`bash test/run_all.sh`) |
 

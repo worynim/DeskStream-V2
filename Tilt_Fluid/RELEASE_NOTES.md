@@ -4,8 +4,9 @@
 ### 🖥️ DeskStream V2 보드로 이식 (SH1106 128x64 × 4)
 - DeskStream(V1) 저장소의 v0.1.0(`b14c7ee`)을 가져왔다. 시뮬레이션(`fluid`·`flip`)·화면 그리기·버튼은 그대로이고 호스트 테스트 16개도 그대로 통과한다.
 - **전송**: `<DeskStreamCore.h>` → `<DeskStreamV2Core.h>` — 4버스 동시 BitBang. `push()`가 전송을 마치고 반환하므로 `waitIdle()` 호출을 뺐다.
-- **MPU-6050 배선**: V2엔 HW I2C 버스도 빈 핀도 없어 화면 4의 BitBang 버스에 병렬로 붙인다 (SCL GPIO 0 공유, SDA GPIO 7 = OLED4 SDA). 주소가 0x68 / 0x3C로 달라 같은 선을 쓴다.
-- **MPU 읽기**: ESP-IDF HW I2C 드라이버 대신 `mpu6050.cpp`가 같은 핀을 직접 비트뱅한다 (Open-Drain, CPU 사이클로 반주기, 400kHz, 실패하면 SCL 9번 + STOP으로 버스를 풀어 화면 전송이 막히지 않게). 버스 번호는 `config.h` `kMpuBus`.
+- **MPU-6050 배선**: V2엔 빈 핀이 없어 GPS 포트에 HW I2C로 붙인다 (SDA GPIO 20, SCL GPIO 21, 400kHz). GPS 모듈은 뺀다. 핀은 `config.h` `kMpuSdaPin`/`kMpuSclPin`.
+- **버튼**: GPIO 21이 BTN3와 같은 선이라 BTN3(화면 3)는 쓰지 않는다. 흔들기를 화면 3 → **화면 2 길게**로 옮겼다. 읽는 중 BTN3를 누르면 그 읽기만 실패하고 버스를 리셋한다.
+- **MPU 읽기**: 화면이 BitBang이라 HW I2C 버스(I2C_NUM_0)는 앱이 직접 만든다 (V1은 화면 엔진의 버스를 빌려 썼다). 나머지는 V1과 같다.
 - 화면 사이 틈 24px은 V1(0.96") 값 그대로다 — 1.3" 화면에 맞는지 실기에서 확인한다.
 - 실기 미확인 (컴파일·MPU 읽기·속도 시험 결과 모두 V2 보드에서 확인 필요). 웹 플래셔·런처 등록은 아직이다 — 아래 V1 이력의 "웹 플래셔·런처 18번"은 V1 저장소 기준이다.
 
