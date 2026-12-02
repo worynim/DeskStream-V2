@@ -42,6 +42,7 @@ V2 각 앱이 V1의 어느 버전에서 이식·동기화됐는지 기록한다.
 | Sound_Visualizer_4_OLEDs | 3.6.0 | 3.7.0 |
 | Wireless_Analyzer | 0.5.1 | 0.6.0 |
 | Page_Turner | 1.1.0 | 1.2.0 |
+| Tilt_Fluid | 0.1.0 | 0.2.0 |
 | 웹 플래셔 (`web/`) | 1.9.0 | 1.10.0 |
 | 런처 번들 (esp-launcher, 보드 `deskstream_v2_c3`) | 0.2.1 (`deskstream_c3`) | 0.4.0 |
 
