@@ -37,11 +37,12 @@ V2 각 앱이 V1의 어느 버전에서 이식·동기화됐는지 기록한다.
 | Smart_Info_Station | 2.10.1 | 2.11.0 |
 | Stats_Monitor 펌웨어 / PC 클라이언트 | 1.6.1 / 2.4.2 | 1.7.0 / 2.4.2 |
 | Screen_To_OLEDs 펌웨어 / PC 스트리머 | 2.3.1 / 2.3.4 | 2.4.0 / 2.3.4 |
-| Agent_Monitor 펌웨어 / PC 데몬 | 0.7.1 / 0.8.0 | 0.8.0 / 0.8.0 |
+| Agent_Monitor 펌웨어 / PC 데몬 | 0.7.1 / 0.8.2 | 0.8.0 / 0.8.2 |
 | DS_DECK | 1.6.1 | 1.7.0 |
 | Sound_Visualizer_4_OLEDs | 3.6.0 | 3.7.0 |
 | Wireless_Analyzer | 0.5.1 | 0.6.0 |
 | Page_Turner | 1.1.0 | 1.2.0 |
+| Desk_Runner | 0.5.0 | 0.6.0 |
 | Morse_Trainer | 0.2.1 | 0.3.0 |
 | 웹 플래셔 (`web/`) | 1.9.0 | 1.10.0 |
 | 런처 번들 (esp-launcher, 보드 `deskstream_v2_c3`) | 0.2.1 (`deskstream_c3`) | 0.4.0 |
