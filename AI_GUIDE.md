@@ -9,7 +9,9 @@
 - 이 저장소는 DeskStream(V1) 저장소의 프로젝트를 V2 보드로 하나씩 옮기는 중이다. API는 V1 `DeskStreamCore`와 같고
   (`namespace ds`), **보드 정의와 화면 전송 계층만** 다르다. 옮겨 온 프로젝트 목록은 루트 [`README.md`](./README.md).
 - 사용 예(옮겨 온 프로젝트): `OLED_Wide_test`(512x64 LovyanGFX 캔버스), `Game_Of_Life`(버퍼 직접 쓰기·누름 즉시 반응),
-  `Universal_Timer`(이벤트 조회·자동 반복), `Hangeul_Clock`(전 모듈 — WiFi·NTP·설정 저장·웹 설정)
+  `Universal_Timer`(이벤트 조회·자동 반복), `Hangeul_Clock`(전 모듈 — WiFi·NTP·설정 저장·웹 설정),
+  `Desk_Runner`(화면 3개 표시 + 화면 1개 버튼, 부저 칩튠 신디사이저), `Morse_Trainer`(화면 하나를 키로, 핀 직접 읽기),
+  `Tune_Tempo`(마이크 ADC continuous — `ds::kMicAdcChannel`), `Tilt_Fluid`(MPU-6050을 GPS 포트 HW I2C로)
 
 ---
 
@@ -87,8 +89,9 @@ V1에 있던 `kHwSdaPin`·`kHwSclPin`·`kSwSdaPin`·`kSwSclPin`은 없다. NeoPi
   `pushCanvas()`의 512x64 캔버스는 틈이 없는 좌표라 정지 그래픽·텍스트에 맞는다.
 - **밝기는 낮게(약 10) 쓴다.** OLED 번인을 줄이기 위해서다. 같은 픽셀이 오래 켜져 있는 정지 화면은 피한다.
 - **V2에는 빈 GPIO가 없다** (§1 9번). 마이크는 GPIO 4(`ds::kMicAdcChannel`), NeoPixel은 GPIO 8, GPS는 20/21(BTN3 공유)이다.
-  V1처럼 HW I2C 버스가 없어서, I2C 센서(예: MPU-6050 0x68)는 화면 BitBang 버스 하나에 함께 붙여야 한다 — 화면 엔진과
-  버스를 나눠 쓰는 방법은 그 센서를 쓰는 프로젝트를 옮길 때 정하고 여기에 적는다.
+  V1처럼 센서용 HW I2C 버스가 따로 없다. I2C 센서는 **GPS 포트(GPIO 20/21)를 HW I2C로** 쓴다 — Tilt_Fluid의 MPU-6050(0x68):
+  GPS 모듈을 빼고 SDA → GPIO 20, SCL → GPIO 21, 400kHz (`driver/i2c_master.h`, `Tilt_Fluid/mpu6050.cpp`).
+  GPIO 21은 BTN3과 같은 선이라 이 경우 **화면 3 버튼을 쓰지 않는다** (누르면 SCL이 잡혀 그 읽기가 실패한다).
   새 모듈을 쓰면 프로젝트 README·projects.json `note`에 배선(핀·주소)을 적는다.
 
 ---

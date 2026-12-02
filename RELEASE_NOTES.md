@@ -1,5 +1,22 @@
 # DeskStream V2 Release Notes
 
+## [v0.20.0] - 2026-12-02
+### 🧩 V1 v4.60.2까지 전부 반영 — 새 프로젝트 4개 · 앱 업데이트 2개 (실기 확인은 PCB 도착 후)
+- **새 프로젝트** (앱별 PR #2·#3·#4·#6에서 이식, 이번에 웹 플래셔·런처 등록):
+  - 15 **Tune_Tempo** 0.2.0 (V1 0.1.5) — 튜너 & 메트로놈. 마이크 GPIO 4(`ds::kMicAdcChannel`), 박자 LED는 NeoPixel(GPIO 8).
+  - 17 **Desk_Runner** 0.6.0 (V1 0.5.0) — 원버튼 러너 게임, 칩튠 배경음악.
+  - 18 **Tilt_Fluid** 0.2.0 (V1 0.1.0) — MPU-6050을 **GPS 포트(SDA 20 / SCL 21) HW I2C**에 연결(GPS 모듈 제거), 화면 3 버튼은 안 씀, 흔들기 = 화면 2 길게.
+  - 19 **Morse_Trainer** 0.3.0 (V1 0.2.1) — 모스 부호 연습기. BTN3(GPS 공유)은 키로 쓰지 않음.
+- **업데이트**: Smart_Info_Station 2.12.0 (V1 2.14.1, PR #7), Agent_Monitor PC 데몬 0.8.2 (V1 0.8.1·0.8.2, PR #1 — 펌웨어 0.8.0 그대로).
+  웹 플래셔 PC 앱 다운로드도 Agent_Monitor 0.8.2로 (`firmware/clients.json`).
+- **배포본**: 위 5개 앱을 클라우드에서 esp32 core 3.3.4로 빌드해 `firmware/`에 넣고 manifest·런처 목록을 갱신했다 (20개, `--check` 통과).
+  앱 크기 — Smart_Info_Station 1,413,216 B(가장 큼, 런처 ota_0 1,572,864 B의 90%), Tune_Tempo 1,054,528 B, Morse_Trainer 1,006,400 B,
+  Desk_Runner 1,004,880 B, Tilt_Fluid 996,480 B. 나머지 15개 배포본은 그대로다. 로컬에서 다시 export하면 바이너리가 조금 달라질 수 있다.
+- **문서**: Smart_Info_Station·Agent_Monitor·Morse_Trainer도 영문/한국어 두 벌(+ GUIDE)로. 새 앱 README의 설치 안내를 웹 플래셔 번호로,
+  루트 README 두 벌 표·프로젝트 수(19), 라이브러리 README "사용 중인 스케치", AI_GUIDE(사용 예, GPS 포트 I2C 센서) 갱신.
+- `V1_SYNC.md` 기준 커밋을 V1 `2061593`(v4.60.2)로 올렸다.
+- **실기 확인 대기**: 새 앱 4개와 Smart_Info_Station 2.12.0은 빌드·호스트 테스트까지만 확인했다. V2 PCB가 오면 확인한다.
+
 ## [v0.19.0] - 2026-12-02
 ### 📝 V1 문서·웹 플래셔·런처 규칙 반영 (V1 `9c96d88`..`2061593` 중 공통 부분)
 - **문서 두 벌 + 상세 가이드** (V1 `4ba8384`·`a608f6d`): 앱 13개의 README를 영문 `README.md`·한국어 `README.ko.md`(짧게: 기능·조작·설치)와

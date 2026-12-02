@@ -63,6 +63,7 @@ DeskStream V2 보드의 하드웨어 구성과 핀 맵입니다. 새 프로젝�
 - **GPIO 9 (BTN 4)** 를 누른 채 리셋하면 다운로드 모드로 들어갑니다. 부팅 시 버튼 판정에는 쓰지 않습니다.
 - **GPIO 21** 은 평소 BTN 3 입력이고, GPS 설정을 보낼 때만 잠시 UART TX로 씁니다.
 - 빌드 옵션 **USB CDC On Boot = Enabled** 를 유지합니다. 꺼지면 `Serial`이 UART0(20/21)로 나가 BTN 3·GPS 선과 충돌합니다.
+- GPS 포트는 GPS 대신 **I2C 센서 포트**로도 씁니다 (GPS 모듈을 빼고 SDA → GPIO 20, SCL → GPIO 21, HW I2C). 예: Tilt_Fluid의 MPU-6050(0x68). 이때 GPIO 21이 BTN 3과 같은 선이라 그 앱은 BTN 3을 쓰지 않습니다.
 
 ## 📍 전체 핀 맵 요약 (Pin Map Summary)
 - **GPIO 0**: BitBang I2C SCL (OLED 1~4 공유)
