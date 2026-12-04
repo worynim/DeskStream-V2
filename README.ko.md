@@ -110,7 +110,7 @@ PC 없이 보드에서 프로젝트를 바꿀 수 있게 해 주는 런처입니
 - 최초 1회: 저장소 **Settings → Pages → Source**를 **GitHub Actions**로 지정합니다.
 
 ## 📚 공통 라이브러리
-- [libraries/DeskStreamV2Core](./libraries/DeskStreamV2Core/) (v0.10.0) — 화면 엔진(4버스 동시 BitBang)·버튼·부저·WiFi·NTP·설정 저장.
+- [libraries/DeskStreamV2Core](./libraries/DeskStreamV2Core/) (v0.10.1) — 화면 엔진(4버스 동시 BitBang)·버튼·부저·WiFi·NTP·설정 저장.
   V1 `DeskStreamCore`와 API가 같고(`namespace ds`), 보드 정의와 화면 전송 계층만 V2용입니다.
   이름이 달라 V1·V3 라이브러리와 스케치북에 함께 둘 수 있습니다 — 스케치는 `#include <DeskStreamV2Core.h>`.
 - 새 프로젝트를 만들거나 V1 프로젝트를 옮길 때는 [AI_GUIDE.md](./AI_GUIDE.md)를 먼저 봅니다 (한국어).

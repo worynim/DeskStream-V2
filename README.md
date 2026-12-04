@@ -111,7 +111,7 @@ A launcher that lets you switch projects on the board without a PC. The launcher
 - First time only: set the repository's **Settings → Pages → Source** to **GitHub Actions**.
 
 ## 📚 Shared Library
-- [libraries/DeskStreamV2Core](./libraries/DeskStreamV2Core/) (v0.10.0) — display engine (simultaneous 4-bus BitBang), buttons, buzzer, WiFi, NTP, settings storage.
+- [libraries/DeskStreamV2Core](./libraries/DeskStreamV2Core/) (v0.10.1) — display engine (simultaneous 4-bus BitBang), buttons, buzzer, WiFi, NTP, settings storage.
   Same API as V1 `DeskStreamCore` (`namespace ds`); only the board definition and display transfer layer are for V2.
   Its name differs, so it can sit in the sketchbook next to the V1 and V3 libraries — sketches use `#include <DeskStreamV2Core.h>`.
 - Before creating a new project or moving a V1 project, read [AI_GUIDE.md](./AI_GUIDE.md) first (Korean).

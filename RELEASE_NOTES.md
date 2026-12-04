@@ -1,5 +1,15 @@
 # DeskStream V2 Release Notes
 
+## [v0.20.1] - 2026-12-04
+### 🐛 화면 초기화 수정(DeskStreamV2Core 0.10.1) — 웹 플래셔 앱 19개 다시 빌드
+- `DeskStreamV2Core` v0.10.1: RESET·플래시 직후 OLED4가 비거나 상하좌우가 뒤집혀 나오던 문제(초기화·페이지 전송 누락),
+  0.96" SSD1306 패널을 켤 때 오른쪽 끝 2픽셀 세로 노이즈. 자세한 내용은 라이브러리 RELEASE_NOTES.
+- Smart_Info_Station·Page_Turner: 방향(seg/com)·화면 켜기 명령을 두 번 보낸다 (앱 버전은 그대로).
+- **배포본**: 앱 19개를 esp32 core 3.3.12로 다시 export해 `firmware/`·manifest·런처 목록을 갱신했다 (`--check` 통과, 파티션 표는 그대로).
+  부트로더가 다르던 5개(Desk_Runner·Morse_Trainer·Smart_Info_Station·Tilt_Fluid·Tune_Tempo)도 다른 앱과 같은 부트로더가 됐다.
+  가장 큰 앱은 Smart_Info_Station 1,430,673 B(런처 ota_0 1,572,864 B의 91%).
+- **실기 확인**: Morse_Trainer — 4화면 응답, 0.96" 노이즈 사라짐. 나머지 앱은 빌드만 확인했다.
+
 ## [v0.20.0] - 2026-12-02
 ### 🧩 V1 v4.60.2까지 전부 반영 — 새 프로젝트 4개 · 앱 업데이트 2개 (실기 확인은 PCB 도착 후)
 - **새 프로젝트** (앱별 PR #2·#3·#4·#6에서 이식, 이번에 웹 플래셔·런처 등록):

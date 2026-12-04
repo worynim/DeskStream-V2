@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-02T12:56:07.563Z",
+  "generatedAt": "2026-12-04T16:05:32.424Z",
   "chip": "ESP32-C3",
   "board": "DeskStream V2 (ESP32-C3 SuperMini · 4× 1.3\" OLED)",
   "flashDefaults": {
@@ -69,16 +69,16 @@
       "nameEn": "Hangeul Clock",
       "descriptionEn": "High-quality Korean word clock synced over NTP, with a web dashboard and font studio",
       "noteEn": "WiFi and display settings are stored in NVS. Uses the shared DeskStream partition layout (app0 2.5MB, no OTA / spiffs 1.375MB); spiffs sits at 0x290000 like the default scheme, so uploaded fonts survive reflashes and project switches.",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:PartitionScheme=huge_app",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc,PartitionScheme=huge_app",
       "partitionScheme": "huge_app",
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-11-23T17:04:56.706Z",
+      "exportedAt": "2026-12-04T15:37:09.206Z",
       "sourcePath": "Hangeul_Clock",
-      "sourceCommit": "ebdfca5f48b8ac201a3e5b4cb076b4e1eaad05d6",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
@@ -101,8 +101,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Hangeul_Clock/Hangeul_Clock.ino.bin",
-          "size": 1226672,
-          "sha256": "a55547ecf33da81b7fb2c1097e8d217465bfa056c3da43eee12ff338525cb86f"
+          "size": 1226976,
+          "sha256": "c960e25b3e7b183042634b3610cbeabd586887943420484d94adeb07c137d971"
         }
       ]
     },
@@ -117,16 +117,16 @@
       "nameEn": "English Clock",
       "descriptionEn": "English word clock synced over NTP with a two-line layout, POS time zones, and font studio",
       "noteEn": "WiFi and display settings are stored in NVS. Uses the shared DeskStream partition layout (app0 2.5MB, no OTA / spiffs 1.375MB); spiffs sits at 0x290000 like the default scheme, so uploaded fonts survive reflashes and project switches.",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:PartitionScheme=huge_app",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc,PartitionScheme=huge_app",
       "partitionScheme": "huge_app",
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-11-23T17:05:48.963Z",
+      "exportedAt": "2026-12-04T15:38:29.721Z",
       "sourcePath": "ENG_Clock",
-      "sourceCommit": "ebdfca5f48b8ac201a3e5b4cb076b4e1eaad05d6",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
@@ -149,8 +149,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/ENG_Clock/ENG_Clock.ino.bin",
-          "size": 1241888,
-          "sha256": "1ce4fe09d0874640e423d38302a6366050832e5fc50afaa408804010d855f753"
+          "size": 1242192,
+          "sha256": "dacba471a5ad7e83e6f0173ee6407a19393abf636bf44425329e1f8c67fb555b"
         }
       ]
     },
@@ -165,16 +165,16 @@
       "nameEn": "Chinese Clock",
       "descriptionEn": "Chinese word clock synced over NTP with the same four-screen 32×32 cell layout",
       "noteEn": "WiFi and display settings are stored in NVS. Uses the shared DeskStream partition layout (app0 2.5MB, no OTA / spiffs 1.375MB); spiffs sits at 0x290000 like the default scheme, so uploaded fonts survive reflashes and project switches.",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:PartitionScheme=huge_app",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc,PartitionScheme=huge_app",
       "partitionScheme": "huge_app",
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-11-23T17:06:38.802Z",
+      "exportedAt": "2026-12-04T15:39:51.979Z",
       "sourcePath": "Chinese_Clock",
-      "sourceCommit": "ebdfca5f48b8ac201a3e5b4cb076b4e1eaad05d6",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
@@ -197,8 +197,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Chinese_Clock/Chinese_Clock.ino.bin",
-          "size": 1238336,
-          "sha256": "224b8aa1d8630a5a6520c5a38ce222763a8ea579edb3238c0218512d5965433d"
+          "size": 1238640,
+          "sha256": "9e44575ffe683112bc32090551d097c0d5f1fccecefdd2ead485c9e74241bc75"
         }
       ]
     },
@@ -213,16 +213,16 @@
       "nameEn": "World Clock",
       "descriptionEn": "Shows the local time of four places on Earth, one city per OLED, with large AM/PM letters and a sun/moon icon",
       "noteEn": "Long-press a screen to change its city (the other three screens become map, west and east buttons). 113 cities with automatic DST. On first boot, join WiFi \"World_Clock_Setup\" and open 192.168.4.1 to set up WiFi.",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:PartitionScheme=huge_app",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc,PartitionScheme=huge_app",
       "partitionScheme": "huge_app",
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-11-23T17:10:23.990Z",
+      "exportedAt": "2026-12-04T15:41:09.125Z",
       "sourcePath": "World_Clock",
-      "sourceCommit": "ebdfca5f48b8ac201a3e5b4cb076b4e1eaad05d6",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
@@ -245,8 +245,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/World_Clock/World_Clock.ino.bin",
-          "size": 1264080,
-          "sha256": "9daebca64d135d82ac2923c4a2625233ad78da7f6d4f476905eca51316568217"
+          "size": 1264368,
+          "sha256": "45a6c2d7031274b0e0659757f7bd648c169c424d8e99d786e2f88fc28cc34b7d"
         }
       ]
     },
@@ -261,16 +261,16 @@
       "nameEn": "Universal Timer",
       "descriptionEn": "Interactive four-OLED hardware countdown timer with auto-repeat and previous time recall",
       "noteEn": "Set hours/mins/secs with BTN 1-3 (hold for fast increment), start/pause with BTN 4, hold BTN 4 for 1s to reset.",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc",
       "partitionScheme": null,
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-11-23T17:07:31.980Z",
+      "exportedAt": "2026-12-04T15:42:26.155Z",
       "sourcePath": "Universal_Timer",
-      "sourceCommit": "ebdfca5f48b8ac201a3e5b4cb076b4e1eaad05d6",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
@@ -293,8 +293,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Universal_Timer/Universal_Timer.ino.bin",
-          "size": 445744,
-          "sha256": "576f83b01f494dba1b89f810bf1ee761592be60043ec1df14d6f5c64ba8c091c"
+          "size": 446064,
+          "sha256": "0104f78f52440751ed217b4be337105d852eb4bc8646609c8456adb2cd7b18c5"
         }
       ]
     },
@@ -309,22 +309,22 @@
       "nameEn": "Smart Info Station",
       "descriptionEn": "Real-time clock, weather, air quality, YouTube subscribers, markets, and FX rates on four OLEDs",
       "noteEn": "Uses the shared DeskStream partition layout (app0 2.5MB, no OTA / spiffs 1.375MB). WiFi settings live in NVS (0x9000), so they survive switching to another project.",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:PartitionScheme=huge_app",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc,PartitionScheme=huge_app",
       "partitionScheme": "huge_app",
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-12-02T12:54:58.472Z",
+      "exportedAt": "2026-12-04T15:43:52.578Z",
       "sourcePath": "Smart_Info_Station",
-      "sourceCommit": "8f23de24e59df81875f25e5489fbe1043656edf0",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
           "path": "firmware/Smart_Info_Station/Smart_Info_Station.ino.bootloader.bin",
-          "size": 19664,
-          "sha256": "3494404029d3ed3516741c894f6c45e1ba41d7abdce3e41cd7b5b9f120c7354d"
+          "size": 19536,
+          "sha256": "9b2fa5e4af7cf282b2db5ed726b26bcca0aec7946eb3fdacc14444195ba754b3"
         },
         {
           "offset": "0x8000",
@@ -341,8 +341,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Smart_Info_Station/Smart_Info_Station.ino.bin",
-          "size": 1413216,
-          "sha256": "e9672c060e9445b48a187a4807b922c7138f5fefe7589426af4bf4e0270b14a3"
+          "size": 1430816,
+          "sha256": "ce0bbb927cbb1b3570c26eaec2525f17a1c8ebfec62f0131f501be57b9bc811f"
         }
       ]
     },
@@ -357,16 +357,16 @@
       "nameEn": "Wireless Analyzer",
       "descriptionEn": "Uses the ESP32-C3 WiFi/BLE radio to show 2.4GHz channel 1–13 congestion and a recommended channel, nearby AP signal history and tracking, and nearby BLE device counts",
       "noteEn": "Standalone — it never joins a WiFi network. Six screens (channel spectrum, congestion, AP list, AP tracking, BLE devices, summary), switched with BTN1/BTN2. BLE device addresses are never shown or sent. Korean text (Galmuri7 font).",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:PartitionScheme=huge_app",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc,PartitionScheme=huge_app",
       "partitionScheme": "huge_app",
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-11-23T17:09:30.818Z",
+      "exportedAt": "2026-12-04T15:45:41.025Z",
       "sourcePath": "Wireless_Analyzer",
-      "sourceCommit": "ebdfca5f48b8ac201a3e5b4cb076b4e1eaad05d6",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
@@ -389,8 +389,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Wireless_Analyzer/Wireless_Analyzer.ino.bin",
-          "size": 1409472,
-          "sha256": "ee1ac7c66647f316cfdb6d7f02c866f41645f95bcecf956094c78c3bf20f7fe6"
+          "size": 1409776,
+          "sha256": "b373a591a718920616626ad49ed826197043bb89d5bd38a64287808d55b53114"
         }
       ]
     },
@@ -405,16 +405,16 @@
       "nameEn": "System Stats Monitor",
       "descriptionEn": "Live CPU, GPU, RAM, SSD, temperature, and network stats from your PC or Mac",
       "noteEn": "Use with the PC host app client_py/main.py. Connects over BLE; display rotation and brightness are stored in NVS.",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc",
       "partitionScheme": null,
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-11-23T17:01:28.062Z",
+      "exportedAt": "2026-12-04T15:47:16.680Z",
       "sourcePath": "Stats_Monitor",
-      "sourceCommit": "ebdfca5f48b8ac201a3e5b4cb076b4e1eaad05d6",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
@@ -437,8 +437,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Stats_Monitor/Stats_Monitor.ino.bin",
-          "size": 768096,
-          "sha256": "e503f54dcb1ff8a0498055abce9790246d2b4de2829482dad7cc1944d3f3d65a"
+          "size": 768416,
+          "sha256": "beff09aea63912080f975791372e9c48a4b9ddca9667fa89582bbab438fc4fb9"
         }
       ]
     },
@@ -453,16 +453,16 @@
       "nameEn": "Screen Streamer (receiver firmware)",
       "descriptionEn": "Receiver firmware that streams your PC screen to the 512×64 four-OLED matrix",
       "noteEn": "Use with the host app screen_streamer.py on your PC. WiFi settings are stored in NVS.",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc",
       "partitionScheme": null,
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-11-23T17:03:13.571Z",
+      "exportedAt": "2026-12-04T15:49:16.644Z",
       "sourcePath": "Screen_To_OLEDs/Screen_To_OLEDs",
-      "sourceCommit": "ebdfca5f48b8ac201a3e5b4cb076b4e1eaad05d6",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
@@ -485,8 +485,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Screen_To_OLEDs/Screen_To_OLEDs.ino.bin",
-          "size": 1108784,
-          "sha256": "dae397ce26553b0914622f5fcc642e59676c0be233156f671840d3d435a7d6ab"
+          "size": 1109120,
+          "sha256": "917412b477409a41f09de18d58c1455d3abeea909b609dcdb9619f4505b67c0b"
         }
       ]
     },
@@ -501,16 +501,16 @@
       "nameEn": "AI Agent Monitor",
       "descriptionEn": "Shows Claude Code session status on four OLEDs and approves or denies permission requests with the device buttons",
       "noteEn": "Requires the PC daemon (Agent_Monitor/bridge_py, Python 3.11+). Connects over BLE (\"DeskStream Agent\") by default; keep the USB cable connected the first time so the daemon can register the signing key automatically. Korean text (Galmuri7 font).",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc",
       "partitionScheme": null,
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-11-23T17:08:34.372Z",
+      "exportedAt": "2026-12-04T15:51:08.406Z",
       "sourcePath": "Agent_Monitor",
-      "sourceCommit": "ebdfca5f48b8ac201a3e5b4cb076b4e1eaad05d6",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
@@ -533,8 +533,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Agent_Monitor/Agent_Monitor.ino.bin",
-          "size": 914192,
-          "sha256": "f50dc5b850a48056bd7edbdfe825bc286a961f1f9ffa7e54b0d18f176b19442a"
+          "size": 914496,
+          "sha256": "8b56075018ab530f86e57597547c2064fa05c4841e40139a1e60118da83f57a7"
         }
       ]
     },
@@ -549,16 +549,16 @@
       "nameEn": "DS DECK Macro Pad",
       "descriptionEn": "Four-button Bluetooth macro pad with text macros, shortcuts, media keys, and a browser launcher",
       "noteEn": "Uses the shared DeskStream partition layout (app0 2.5MB, no OTA / spiffs 1.375MB). Because spiffs sits at 0x290000 like the default scheme, macro settings survive switching to another project.",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:PartitionScheme=huge_app",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc,PartitionScheme=huge_app",
       "partitionScheme": "huge_app",
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-11-23T17:02:25.366Z",
+      "exportedAt": "2026-12-04T15:52:59.730Z",
       "sourcePath": "DS_DECK",
-      "sourceCommit": "ebdfca5f48b8ac201a3e5b4cb076b4e1eaad05d6",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
@@ -581,8 +581,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/DS_DECK/DS_DECK.ino.bin",
-          "size": 1426080,
-          "sha256": "ab28294322fd0682d0aace040a5d7d300774ad4a7ec33e4106cb3139c5a56fcd"
+          "size": 1426352,
+          "sha256": "97796520713c9774028fdf2244dcdd4d17cff13fd2756c3b9ddc84142775a1af"
         }
       ]
     },
@@ -597,16 +597,16 @@
       "nameEn": "Page Turner",
       "descriptionEn": "A Bluetooth remote you hold upright to turn web-novel and webtoon pages and YouTube Shorts with your thumb; also a camera shutter (with delay) and slide clicker",
       "noteEn": "Pair \"DS Page Turner\" in your phone or PC Bluetooth settings. For web novels, enable volume-key page turning in the app. Hold BTN3 to choose device slot 1-3. After 5 minutes idle it deep-sleeps — wake it with BTN1 or BTN2.",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:PartitionScheme=huge_app",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc,PartitionScheme=huge_app",
       "partitionScheme": "huge_app",
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-11-23T17:11:29.364Z",
+      "exportedAt": "2026-12-04T15:54:49.274Z",
       "sourcePath": "Page_Turner",
-      "sourceCommit": "ebdfca5f48b8ac201a3e5b4cb076b4e1eaad05d6",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
@@ -629,8 +629,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Page_Turner/Page_Turner.ino.bin",
-          "size": 746544,
-          "sha256": "799059220a8f8047dcb90a4f7ef5d7594fc01ab326b645f6cd85639ece18fd48"
+          "size": 746864,
+          "sha256": "975caf6f015b5c021084d19f9e34b51dc91ca81a96aafe0c6d5941d908c9ad8a"
         }
       ]
     },
@@ -645,16 +645,16 @@
       "nameEn": "Sound Visualizer",
       "descriptionEn": "Real-time visualizer from analog mic input using integer FFT: 128-band spectrum, mirror, spectrogram, dot matrix, particles, and more (6 modes)",
       "noteEn": "",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc",
       "partitionScheme": null,
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-11-23T16:59:39.529Z",
+      "exportedAt": "2026-12-04T15:56:51.064Z",
       "sourcePath": "Sound_Visualizer_4_OLEDs",
-      "sourceCommit": "ebdfca5f48b8ac201a3e5b4cb076b4e1eaad05d6",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
@@ -677,8 +677,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Sound_Visualizer_4_OLEDs/Sound_Visualizer_4_OLEDs.ino.bin",
-          "size": 500928,
-          "sha256": "26d27651a0d8747ea7686d85814487ea9f7f1cbd93618981818d71a4e522e1ff"
+          "size": 501216,
+          "sha256": "0e37a20ea12e8c615570c35acafc8f2379a5b248f930c65369504013153efb9e"
         }
       ]
     },
@@ -693,22 +693,22 @@
       "nameEn": "Tune & Tempo",
       "descriptionEn": "Instrument tuner that measures pitch from a microphone (guitar, bass, ukulele, violin, chromatic; shows target note, octave and string number) plus a metronome with accents and a silent mode",
       "noteEn": "Measures pitch with the board microphone (GPIO 4, same wiring as Sound Visualizer). The beat LED is the NeoPixel (GPIO 8). Instrument, A4, BPM, beat, click and LED settings are stored in NVS (tunetempo). BTN4 = next mode (tuner → metronome → setup).",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc",
       "partitionScheme": null,
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-12-02T12:52:29.938Z",
+      "exportedAt": "2026-12-04T15:58:08.773Z",
       "sourcePath": "Tune_Tempo",
-      "sourceCommit": "8f23de24e59df81875f25e5489fbe1043656edf0",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
           "path": "firmware/Tune_Tempo/Tune_Tempo.ino.bootloader.bin",
-          "size": 19664,
-          "sha256": "3494404029d3ed3516741c894f6c45e1ba41d7abdce3e41cd7b5b9f120c7354d"
+          "size": 19536,
+          "sha256": "9b2fa5e4af7cf282b2db5ed726b26bcca0aec7946eb3fdacc14444195ba754b3"
         },
         {
           "offset": "0x8000",
@@ -725,8 +725,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Tune_Tempo/Tune_Tempo.ino.bin",
-          "size": 1054528,
-          "sha256": "d4c583e69179062de6079892a7614139372a9bfe49194de9e218528ca70ca734"
+          "size": 513312,
+          "sha256": "f4a0945b4a49befabc4ac3faa57ff058cbe5667cf68bf1110e0e73532ef4e76f"
         }
       ]
     },
@@ -741,16 +741,16 @@
       "nameEn": "Game of Life",
       "descriptionEn": "Conway's Game of Life running endlessly on the 512×64 canvas",
       "noteEn": "Use the buttons to play/pause, step, and change speed.",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc",
       "partitionScheme": null,
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-11-23T17:04:07.104Z",
+      "exportedAt": "2026-12-04T15:59:26.170Z",
       "sourcePath": "Game_Of_Life",
-      "sourceCommit": "ebdfca5f48b8ac201a3e5b4cb076b4e1eaad05d6",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
@@ -773,8 +773,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Game_Of_Life/Game_Of_Life.ino.bin",
-          "size": 438688,
-          "sha256": "d663d9fb9a915b85c70aa770d63ba4e83116adf7e55d745de752492e89fb4c92"
+          "size": 439040,
+          "sha256": "38b4669ae718e54ebd0a412ecf82f85e471087231e2f883244b8be91910a6e90"
         }
       ]
     },
@@ -789,22 +789,22 @@
       "nameEn": "Desk Runner",
       "descriptionEn": "One-button runner game: a little robot called Bolt runs across a desk at night and jumps over stationery. Screens 1–3 are the play area, press screen 4 to jump, collect nuts and stars, with a four-part chiptune soundtrack. It keeps speeding up for over 9 minutes, and the level rises every 1000 points with combo obstacles",
       "noteEn": "Press screen 4 to jump (screen 1 in left-handed mode). On the title screen, hold the jump screen 1.5 s for sound (ALL/SFX/OFF) and the screen at the other end 1.5 s to switch hands. The best score and settings are stored in NVS (deskrunner).",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc",
       "partitionScheme": null,
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-12-02T12:50:13.820Z",
+      "exportedAt": "2026-12-04T16:00:43.208Z",
       "sourcePath": "Desk_Runner",
-      "sourceCommit": "8f23de24e59df81875f25e5489fbe1043656edf0",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
           "path": "firmware/Desk_Runner/Desk_Runner.ino.bootloader.bin",
-          "size": 19664,
-          "sha256": "3494404029d3ed3516741c894f6c45e1ba41d7abdce3e41cd7b5b9f120c7354d"
+          "size": 19536,
+          "sha256": "9b2fa5e4af7cf282b2db5ed726b26bcca0aec7946eb3fdacc14444195ba754b3"
         },
         {
           "offset": "0x8000",
@@ -821,8 +821,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Desk_Runner/Desk_Runner.ino.bin",
-          "size": 1004880,
-          "sha256": "019e0594c122a4fe1f93125ed25ab05ac4f35ee41bb20bbdcf87474e9881741f"
+          "size": 462672,
+          "sha256": "5fac17d441146de2aa378b209142a3c6074a8a2230bfa1484e37f10209fafe32"
         }
       ]
     },
@@ -837,22 +837,22 @@
       "nameEn": "Tilt Fluid",
       "descriptionEn": "Particle fluid simulation that reads tilt from an MPU-6050 and uses the four screens as one long tank. Three modes: water (sloshes with a FLIP pressure solve), sand and honey",
       "noteEn": "Requires an MPU-6050 (0x68) on the GPS port (remove the GPS module; SDA → GPIO 20, SCL → GPIO 21, HW I2C). Screen 1: mode, screen 2: particle count (500–3000), hold screen 2: shake, screen 3: unused (shares the MPU SCL line), screen 4: pour again, hold screen 4: level calibration. Settings are stored in NVS (tiltfluid).",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc",
       "partitionScheme": null,
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-12-02T12:53:36.171Z",
+      "exportedAt": "2026-12-04T16:01:59.226Z",
       "sourcePath": "Tilt_Fluid",
-      "sourceCommit": "8f23de24e59df81875f25e5489fbe1043656edf0",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
           "path": "firmware/Tilt_Fluid/Tilt_Fluid.ino.bootloader.bin",
-          "size": 19664,
-          "sha256": "3494404029d3ed3516741c894f6c45e1ba41d7abdce3e41cd7b5b9f120c7354d"
+          "size": 19536,
+          "sha256": "9b2fa5e4af7cf282b2db5ed726b26bcca0aec7946eb3fdacc14444195ba754b3"
         },
         {
           "offset": "0x8000",
@@ -869,8 +869,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Tilt_Fluid/Tilt_Fluid.ino.bin",
-          "size": 996480,
-          "sha256": "ffbac8ed3ad31892ab4c144576ec92e07ae0ef85b004db9543c24e230a882a6f"
+          "size": 453904,
+          "sha256": "128256c1edfca54a836d33be193d743091d699fb2788a7a6882a98cbaa1567c9"
         }
       ]
     },
@@ -885,22 +885,22 @@
       "nameEn": "Morse Trainer",
       "descriptionEn": "Press one screen like a telegraph key to send Morse code: a sidetone sounds and your keying is decoded into letters. Speed adapts to you (AUTO), and practice mode quizzes letters in Koch order and raises the level automatically when you do well",
       "noteEn": "Right-handed by default: screen 4 = key, screen 1 = next mode (FREE/PRACTICE/SETUP), screens 2 and 3 = mode functions. In left-hand mode (HAND LEFT) screen 1 is the key. Eight or more dots = delete a letter. Settings are stored in NVS (morse).",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc",
       "partitionScheme": null,
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-12-02T12:51:22.094Z",
+      "exportedAt": "2026-12-04T16:03:21.803Z",
       "sourcePath": "Morse_Trainer",
-      "sourceCommit": "8f23de24e59df81875f25e5489fbe1043656edf0",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
           "path": "firmware/Morse_Trainer/Morse_Trainer.ino.bootloader.bin",
-          "size": 19664,
-          "sha256": "3494404029d3ed3516741c894f6c45e1ba41d7abdce3e41cd7b5b9f120c7354d"
+          "size": 19536,
+          "sha256": "9b2fa5e4af7cf282b2db5ed726b26bcca0aec7946eb3fdacc14444195ba754b3"
         },
         {
           "offset": "0x8000",
@@ -917,8 +917,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Morse_Trainer/Morse_Trainer.ino.bin",
-          "size": 1006400,
-          "sha256": "77cae32bcb34a48fb62cd267afddbab8d71c7a546ca6a9b22306da81a6911818"
+          "size": 463920,
+          "sha256": "8883ccefb5689a16e1bdc0704894bf837e69f9fc37029f1442f4d31ffcbda2fb"
         }
       ]
     },
@@ -933,16 +933,16 @@
       "nameEn": "Ultra-wide OLED Test",
       "descriptionEn": "Graphics test firmware driving four OLEDs as a single 512×64 ultra-wide canvas",
       "noteEn": "",
-      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini",
+      "fqbn": "esp32:esp32:nologo_esp32c3_super_mini:CDCOnBoot=cdc",
       "partitionScheme": null,
       "flash": {
         "mode": "dio",
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-11-23T17:00:33.297Z",
+      "exportedAt": "2026-12-04T16:05:24.937Z",
       "sourcePath": "OLED_Wide_test",
-      "sourceCommit": "ebdfca5f48b8ac201a3e5b4cb076b4e1eaad05d6",
+      "sourceCommit": "ae67bcff37e1edee4290e15a72e5f11d4636dd4f",
       "images": [
         {
           "offset": "0x0",
@@ -965,8 +965,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/OLED_Wide_test/OLED_Wide_test.ino.bin",
-          "size": 472672,
-          "sha256": "a472f6b00d40ec8eb0aaceb7d31c2f46eb8347a3710e73626fc3672ee1a40eac"
+          "size": 473024,
+          "sha256": "60f1a109fde723dd81d88846b63ad597be7195c1f1a014827a1ee2978c82ac28"
         }
       ]
     }
