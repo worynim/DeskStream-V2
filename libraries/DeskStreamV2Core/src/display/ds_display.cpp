@@ -191,7 +191,11 @@ void DisplayCore::setInversion(bool invert) {
 }
 
 void DisplayCore::setFlip(bool flip) {
-    for (int i = 0; i < kNumScreens; i++) _screens[i]->setFlipMode(flip);
+    // 방향 명령은 실패해도 다시 보내는 장치가 없다 — 같은 값을 두 번 보낸다 (멱등, 화면당 몇 바이트).
+    //   한 화면만 명령을 놓치면 그 화면만 뒤집힌 채로 남는다 (RESET·플래시 직후 실기에서 확인).
+    for (int rep = 0; rep < 2; rep++) {
+        for (int i = 0; i < kNumScreens; i++) _screens[i]->setFlipMode(flip);
+    }
     applyColOffset();
     // 열 보정·스캔 방향이 바뀌었으니 화면 전체를 새 배치로 다시 보낸다
     for (int i = 0; i < kNumScreens; i++) _bus.invalidateShadow(i);

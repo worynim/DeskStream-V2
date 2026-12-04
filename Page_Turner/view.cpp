@@ -302,7 +302,9 @@ void drawSleep() {
 }
 
 void setScreensOn(bool on) {
-    for (int i = 0; i < ds::kNumScreens; i++) display->screen(i).setPowerSave(on ? 0 : 1);
+    // 켜기·끄기 명령은 실패해도 다시 보내지 않으므로 두 번 보낸다 (멱등)
+    for (int rep = 0; rep < 2; rep++)
+        for (int i = 0; i < ds::kNumScreens; i++) display->screen(i).setPowerSave(on ? 0 : 1);
 }
 
 }  // namespace view

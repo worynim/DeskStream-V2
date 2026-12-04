@@ -80,8 +80,11 @@ void updateDisplayFlip() {
   }
   // 좌우·상하 반전 조합 4종이라 ds::DisplayCore::setFlip(2종) 대신 패널 명령을 직접 보낸다
   for (int i = 0; i < ds::kNumScreens; i++) {
-    display.screen(i).sendF("c", seg);
-    display.screen(i).sendF("c", com);
+    // 방향 명령은 실패해도 다시 보내지 않으므로 두 번 보낸다 (멱등 — DeskStreamV2Core 0.10.1 setFlip()과 같은 이유)
+    for (int rep = 0; rep < 2; rep++) {
+      display.screen(i).sendF("c", seg);
+      display.screen(i).sendF("c", com);
+    }
   }
 }
 
