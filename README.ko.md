@@ -38,6 +38,7 @@ DeskStream(V1) 저장소의 구조(공통 라이브러리 + 프로젝트별 스�
 | [Tune_Tempo](./Tune_Tempo/) — 튜너 & 메트로놈 (MIC) | v0.2.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
 | [Desk_Runner](./Desk_Runner/) — 원버튼 러너 게임 (칩튠) | v0.6.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
 | [Tilt_Fluid](./Tilt_Fluid/) — 기울기 알갱이 유체 (MPU-6050, SDA 8 / SCL 20) | v0.2.1 | DeskStreamV2Core 사용 · 실기 확인 대기 |
+| [Tilt_Level](./Tilt_Level/) — 수평계: 세우면 막대, 눕히면 원형 기포 (MPU-6050, SDA 8 / SCL 20) | v0.2.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
 | [Morse_Trainer](./Morse_Trainer/) — 모스 부호 연습기 | v0.3.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
 
 "실기 확인 대기"는 V2 PCB가 도착한 뒤 확인합니다. 빌드·호스트 테스트까지 확인했습니다.
@@ -57,7 +58,7 @@ bash scripts/v1-sync.sh apply <앱 폴더>    # 그 앱의 V1 변경을 3-way로
 
 ## 🌐 웹 플래셔 (Web Flasher)
 
-**https://worynim.github.io/DeskStream-V2/** — Chrome/Edge 데스크톱 또는 Android Chrome 148+(USB OTG)에서 V2 보드에 19개 프로젝트를 바로 플래시합니다.
+**https://worynim.github.io/DeskStream-V2/** — Chrome/Edge 데스크톱 또는 Android Chrome 148+(USB OTG)에서 V2 보드에 20개 프로젝트를 바로 플래시합니다.
 V1 웹 플래셔를 가져와 V2 앱·주소만 바꿨습니다 — 사용법은 V1 [README 웹 플래셔](https://github.com/worynim/DeskStream/blob/main/README.ko.md)와 같습니다.
 프로젝트 카드와 런처 목록의 번호(`01`~)는 V1과 같습니다 (`firmware/projects.json`의 `order`, 런처 `00`). V2에 없는 프로젝트의 번호는 비어 있습니다.
 

@@ -38,6 +38,7 @@ and moves the projects to the V2 hardware one by one.
 | [Tune_Tempo](./Tune_Tempo/) — tuner & metronome (MIC) | v0.2.0 | Uses DeskStreamV2Core · hardware check pending |
 | [Desk_Runner](./Desk_Runner/) — one-button runner game (chiptune) | v0.6.0 | Uses DeskStreamV2Core · hardware check pending |
 | [Tilt_Fluid](./Tilt_Fluid/) — tilt-driven particle fluid (MPU-6050, SDA 8 / SCL 20) | v0.2.1 | Uses DeskStreamV2Core · hardware check pending |
+| [Tilt_Level](./Tilt_Level/) — spirit level: bar vial standing up, round bubble lying flat (MPU-6050, SDA 8 / SCL 20) | v0.2.0 | Uses DeskStreamV2Core · hardware check pending |
 | [Morse_Trainer](./Morse_Trainer/) — Morse code practice key | v0.3.0 | Uses DeskStreamV2Core · hardware check pending |
 
 "Hardware check pending" will be checked once the V2 PCB arrives. Builds and host tests pass.
@@ -57,7 +58,7 @@ bash scripts/v1-sync.sh apply <app-folder> # 3-way apply that app's V1 changes (
 
 ## 🌐 Web Flasher
 
-**https://worynim.github.io/DeskStream-V2/** — flash 19 projects to a V2 board from desktop Chrome/Edge or Android Chrome 148+ (USB OTG).
+**https://worynim.github.io/DeskStream-V2/** — flash 20 projects to a V2 board from desktop Chrome/Edge or Android Chrome 148+ (USB OTG).
 It is the V1 web flasher with only the V2 apps and address changed — usage is the same as the V1 [README web flasher section](https://github.com/worynim/DeskStream#readme).
 The numbers on the project cards and in the launcher list (`01`~) are the same as V1 (`order` in `firmware/projects.json`, launcher `00`). Numbers of projects that V2 does not have are left empty.
 

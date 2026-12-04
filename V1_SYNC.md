@@ -7,7 +7,7 @@ DeskStream(V1, `../DeskStream`)의 변경을 V2에 맞춰 반영할 때 쓰는 �
 ## 스크립트 설정
 
 ```sync
-base: 2061593
+base: 633f689
 exclude: firmware .github Chiptune_Buzzer I2C_Scanner
 hold: GPS_DASH
 ```
@@ -45,7 +45,8 @@ V2 각 앱이 V1의 어느 버전에서 이식·동기화됐는지 기록한다.
 | Desk_Runner | 0.5.0 | 0.6.0 |
 | Morse_Trainer | 0.2.1 | 0.3.0 |
 | Tune_Tempo | 0.1.5 | 0.2.0 |
-| Tilt_Fluid | 0.1.0 | 0.2.0 |
+| Tilt_Fluid | 0.1.0 | 0.2.1 |
+| Tilt_Level | 0.1.0 | 0.2.0 |
 | 웹 플래셔 (`web/`) | 1.10.0 | 1.11.0 |
 | 런처 번들 (esp-launcher, 보드 `deskstream_v2_c3`) | 0.2.1 (`deskstream_c3`) | 0.4.0 |
 
@@ -64,3 +65,4 @@ V2 각 앱이 V1의 어느 버전에서 이식·동기화됐는지 기록한다.
 | 2026-11-24 | `9c96d88`..`3913776` (v4.48.1) 중 일부 | 웹 플래셔 1.9.0·런처 연동(`a193d64`~`3913776`) → V2 웹 플래셔 1.10.0·런처 0.3.0(V2 보드)·V2Core 0.9.0. Agent_Monitor 0.8.1·0.8.2(`37bd8df`·`7cea10b`)는 아직이라 기준 커밋은 올리지 않음 |
 | 2026-12-02 | `3913776`..`2061593` (v4.60.2) 중 공통 부분 | 앱 README 영문·한국어·GUIDE 분리(13개), 루트·라이브러리 README 두 벌, 라이선스, 웹 플래셔 1.9.1·1.10.0 → V2 1.11.0(번호는 V1과 같게), 런처 복귀 규칙. 새 앱 4개·Smart_Info_Station·Agent_Monitor는 앱별 PR로 진행 중이라 기준 커밋은 아직 올리지 않음 |
 | 2026-12-02 | `3913776`..`2061593` (v4.60.2) 나머지 | Agent_Monitor PC 0.8.2, Smart_Info_Station 2.14.1(V2 2.12.0), 새 앱 Desk_Runner·Tune_Tempo·Tilt_Fluid·Morse_Trainer 이식·웹 플래셔/런처 등록, 문서 분리 마무리. GPS_DASH 2.8.0(`c3ab0d4`)은 보류 유지, Chiptune_Buzzer는 대상 아님. 기준 커밋을 `2061593`으로 올림 |
+| 2026-12-05 | `2061593`..`633f689` (v4.61.0) | 새 앱 Tilt_Level 0.1.0 이식(V2 0.2.0, MPU SDA 8 / SCL 20), 웹 플래셔·런처 19번 등록(Morse_Trainer 20, OLED_Wide_test 21 — V1과 같게). Agent_Monitor PC 0.8.3·0.8.4(`9a53711`)는 V2에 먼저 반영됨. V1 `clients.json` 0.8.4는 V2가 이미 앞서 있어 대상 아님. 기준 커밋을 `633f689`로 올림 |

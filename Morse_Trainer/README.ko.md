@@ -59,7 +59,7 @@ DeskStream의 화면 하나를 전신 키처럼 눌러 모스 부호를 친다. 
 
 ## 설치·빌드
 
-[웹 플래셔](https://worynim.github.io/DeskStream-V2/)(19번)에서 바로 굽거나, 기기의 런처 목록에서 설치한다. 직접 빌드하려면:
+[웹 플래셔](https://worynim.github.io/DeskStream-V2/)(20번)에서 바로 굽거나, 기기의 런처 목록에서 설치한다. 직접 빌드하려면:
 
 - 라이브러리: DeskStreamV2Core(저장소 루트에서 `bash scripts/link-arduino-lib.sh` 1회), U8g2
 - 보드: `esp32:esp32:nologo_esp32c3_super_mini`, CPU 160MHz, 기본 파티션

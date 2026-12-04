@@ -59,7 +59,7 @@ Settings and the speed AUTO learned are saved in NVS `morse`.
 
 ## Install and build
 
-Flash it from the [web flasher](https://worynim.github.io/DeskStream-V2/) (number 19) or install it from the launcher list on the device. To build it yourself:
+Flash it from the [web flasher](https://worynim.github.io/DeskStream-V2/) (number 20) or install it from the launcher list on the device. To build it yourself:
 
 - Libraries: DeskStreamV2Core (run `bash scripts/link-arduino-lib.sh` once from the repository root), U8g2
 - Board: `esp32:esp32:nologo_esp32c3_super_mini`, CPU 160 MHz, default partition

@@ -1,5 +1,16 @@
 # DeskStream V2 Release Notes
 
+## [v0.21.0] - 2026-12-05
+### ✨ 수평계 0.2.0 — V1 v4.61.0 반영, 웹 플래셔·런처 19번 등록
+- 새 프로젝트 **Tilt_Level** 0.2.0 (V1 0.1.0 `633f689`): MPU-6050 디지털 수평계. 세우면 화면 4개(+틈 24px×3)를 긴 유리관으로 쓰는 막대 수평계,
+  눕히면 원형 기포 + X·Y 각도. 화면 1 보기 / 2 HOLD / 3 기준 0 / 4 길게 180° 두 번 재기 보정(NVS `tiltlevel`).
+- MPU-6050은 Tilt_Fluid 0.2.1과 같은 배선: **SDA GPIO 8(NeoPixel 선) / SCL GPIO 20(GPS 포트 RX 선)**, GPS 모듈은 뺀다. BTN3(GPIO 21)는 그대로 쓴다.
+- 번호는 V1과 같게: 19 Tilt_Level, **Morse_Trainer 19 → 20, OLED_Wide_test 20 → 21**. 루트 README 표·웹 플래셔 프로젝트 수(20), AI_GUIDE·HARDWARE·라이브러리 README 갱신.
+- 배포본 `firmware/Tilt_Level/` (esp32 core 3.3.12, `CDCOnBoot=cdc`, 앱 457,968 B, 파티션 default). manifest 병합·런처 목록 재생성.
+- `tools/collect-firmware.mjs --project <id>`가 기존 manifest에 병합하고 런처 목록도 다시 만든다 (전에는 그 프로젝트 하나만 남은 manifest를 썼다).
+- `V1_SYNC.md` 기준 커밋을 V1 `633f689`(v4.61.0)로 올렸다.
+- 호스트 테스트 49개 통과. **실기 확인 대기.**
+
 ## [v0.20.1] - 2026-12-04
 ### 🐛 화면 초기화 수정(DeskStreamV2Core 0.10.1) — 웹 플래셔 앱 19개 다시 빌드
 - `DeskStreamV2Core` v0.10.1: RESET·플래시 직후 OLED4가 비거나 상하좌우가 뒤집혀 나오던 문제(초기화·페이지 전송 누락),

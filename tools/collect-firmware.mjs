@@ -10,7 +10,7 @@
  *
  * 사용법:
  *   node tools/collect-firmware.mjs                  # 전체 수집 + manifest 생성
- *   node tools/collect-firmware.mjs --project Hangeul_Clock
+ *   node tools/collect-firmware.mjs --project Hangeul_Clock   # 그 프로젝트만 수집해 기존 manifest 에 병합 + 런처 목록 재생성
  *   node tools/collect-firmware.mjs --check          # CI: 커밋된 manifest/바이너리·clients.json 검증
  */
 import fs from "node:fs";
@@ -585,6 +585,33 @@ function main() {
     );
   }
 
+  // --project: 다른 프로젝트 항목은 기존 manifest 에서 그대로 두고(이미지·커밋 유지) 표시 정보만 projects.json 에 맞춘다
+  if (PROJECT_FILTER) {
+    let prev = [];
+    try {
+      prev = readJson(MANIFEST_PATH).projects ?? [];
+    } catch {
+      /* manifest 없음 */
+    }
+    const metaById = new Map(meta.projects.map((p) => [p.id, p]));
+    const collectedIds = new Set(collected.map((e) => e.id));
+    for (const old of prev) {
+      const m = metaById.get(old.id);
+      if (!m || collectedIds.has(old.id)) continue;
+      collected.push({
+        ...old,
+        name: m.name,
+        icon: m.icon ?? "",
+        order: m.order ?? 999,
+        description: m.description ?? "",
+        note: m.note ?? "",
+        nameEn: m.nameEn ?? "",
+        descriptionEn: m.descriptionEn ?? "",
+        noteEn: m.noteEn ?? "",
+      });
+    }
+  }
+
   collected.sort((a, b) => a.order - b.order);
   const manifest = {
     schemaVersion: 1,
@@ -602,7 +629,7 @@ function main() {
       fs.rmSync(path.join(ROOT, "firmware", project.id), { recursive: true, force: true });
     }
   }
-  const catalogCount = !PROJECT_FILTER && meta.launcherCatalog ? writeCatalog(meta, collected) : null;
+  const catalogCount = meta.launcherCatalog ? writeCatalog(meta, collected) : null;
 
   console.log("─".repeat(96));
   console.log(`✅ ${collected.length}개 프로젝트 → ${toPosix(path.relative(ROOT, MANIFEST_PATH))}`);
