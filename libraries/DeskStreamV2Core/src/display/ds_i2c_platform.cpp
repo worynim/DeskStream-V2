@@ -39,6 +39,10 @@ void I2CPlatform::begin(const DisplayConfig& cfg) {
                       (unsigned)cfg.halfBitNs, (unsigned)measured);
     }
 
+    // 부팅 버스 복구 — RESET 버튼은 OLED 모듈을 리셋하지 않으므로, 전송 도중에 리셋되면 패널이
+    //   바이트 중간·ACK 중간에 남아 있을 수 있다. SCL 펄스 + STOP으로 모든 패널을 유휴 상태로 돌린다.
+    _bb.recover();
+
     // 배선 진단 — 화면이 안 나올 때 코드를 의심할지 배선을 의심할지 여기서 갈린다.
     for (uint8_t b = 0; b < kNumBuses; b++) {
         const bool found = _bb.probe(b, kOledAddr);
@@ -52,6 +56,12 @@ void I2CPlatform::invalidateShadow(uint8_t screenIdx) {
         // 0xEE는 0x00(Clear)이나 0xFF(Initial)와 다른 특수 값으로,
         // 다음 diff가 모든 타일을 변경으로 잡게 한다.
         memset(_shadow_buffer[screenIdx], 0xEE, sizeof(_shadow_buffer[screenIdx]));
+    }
+}
+
+void I2CPlatform::invalidateShadowPage(uint8_t screenIdx, uint8_t page) {
+    if (screenIdx < kNumScreens && page < kPagesPerScreen) {
+        memset(&_shadow_buffer[screenIdx][page * kScreenWidth], 0xEE, kScreenWidth);
     }
 }
 

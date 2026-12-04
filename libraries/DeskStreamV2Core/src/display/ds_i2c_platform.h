@@ -49,6 +49,8 @@ public:
     /** 화면의 셰도 버퍼 시작 (kScreenBufBytes, 4바이트 정렬 — ds_frame_diff.h 요구) */
     uint8_t* shadow(uint8_t screenIdx) { return _shadow_buffer[screenIdx]; }
     void invalidateShadow(uint8_t screenIdx);
+    /** 한 페이지만 무효화 — 전송에 실패한 페이지를 다음 push()에서 다시 보내게 한다 */
+    void invalidateShadowPage(uint8_t screenIdx, uint8_t page);
 
     // ── 캡처 후 재생 (버스 인덱스) ─────────────────────────────────────
     /** 캡처 모드 시작 — 이후 byte_cb는 전송하지 않고 버퍼에 담는다. captureEnd()와 짝을 맞춘다 */

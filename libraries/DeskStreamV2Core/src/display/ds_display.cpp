@@ -56,6 +56,16 @@ void DisplayCore::begin(const DisplayConfig& cfg) {
         _screens[i]->getU8x8()->byte_cb = kBbCb[kBusOfScreen[i]];
         _screens[i]->begin();
     }
+    // 초기화 시퀀스가 실패한 화면은 버스를 복구하고 한 번 더 초기화한다.
+    //   RESET 버튼은 ESP만 리셋하고 OLED 모듈은 리셋하지 않는다 — 전송 도중에 리셋되면 패널이
+    //   어긋난 상태로 남아 첫 시퀀스를 놓칠 수 있다.
+    for (int i = 0; i < kNumScreens; i++) {
+        if (!_bus.bitBang().probe(kBusOfScreen[i], kOledAddr)) {
+            Serial.printf("[OLED] 화면%d 응답 없음 -> 버스 복구 후 다시 초기화\n", i);
+            _bus.recoverBus();
+            _screens[i]->begin();
+        }
+    }
     _panelType = loadPanelType();
     applyColOffset();
 
@@ -131,7 +141,12 @@ void DisplayCore::push() {
             }
             for (uint8_t s = 0; s < kNumScreens; s++) {
                 if (!count[s] || (okBusMask & (uint8_t)(1u << kBusOfScreen[s]))) continue;
+                const uint32_t err0 = _bus.errorCount();
                 _screens[s]->updateDisplayArea(uFirst, p, uCount, 1);
+                // 순차 경로도 실패하면 셰도 버퍼를 무효화한다. diffScreen()이 셰도를 **보내기 전에** 갱신하므로,
+                //   그대로 두면 "이미 보냈다"로 남아 내용이 바뀌기 전까지 다시 보내지 않는다
+                //   (버튼 화면처럼 정적인 화면은 리셋 직후 한 번 실패하면 계속 빈 화면으로 남았다).
+                if (_bus.errorCount() != err0) _bus.invalidateShadowPage(s, p);
             }
         }
     }
