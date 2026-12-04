@@ -37,7 +37,7 @@ and moves the projects to the V2 hardware one by one.
 | [Page_Turner](./Page_Turner/) — BLE page turner (web novels, webtoons, Shorts) | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-20) |
 | [Tune_Tempo](./Tune_Tempo/) — tuner & metronome (MIC) | v0.2.0 | Uses DeskStreamV2Core · hardware check pending |
 | [Desk_Runner](./Desk_Runner/) — one-button runner game (chiptune) | v0.6.0 | Uses DeskStreamV2Core · hardware check pending |
-| [Tilt_Fluid](./Tilt_Fluid/) — tilt-driven particle fluid (MPU-6050 on the GPS port) | v0.2.0 | Uses DeskStreamV2Core · hardware check pending |
+| [Tilt_Fluid](./Tilt_Fluid/) — tilt-driven particle fluid (MPU-6050, SDA 8 / SCL 20) | v0.2.1 | Uses DeskStreamV2Core · hardware check pending |
 | [Morse_Trainer](./Morse_Trainer/) — Morse code practice key | v0.3.0 | Uses DeskStreamV2Core · hardware check pending |
 
 "Hardware check pending" will be checked once the V2 PCB arrives. Builds and host tests pass.

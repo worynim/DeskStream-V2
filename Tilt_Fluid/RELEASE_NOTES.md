@@ -1,5 +1,12 @@
 # Release Notes - DeskStream Tilt Fluid
 
+## [v0.2.1] - 2026-12-04
+### 🔌 MPU-6050 핀 변경: SDA GPIO 8 / SCL GPIO 20
+- MPU-6050을 SDA = **GPIO 8**(NeoPixel 데이터 선), SCL = **GPIO 20**(GPS 포트 GPS TX → ESP RX 선)으로 옮겼다 (이전: SDA 20 / SCL 21). `config.h` `kMpuSdaPin`/`kMpuSclPin`.
+- GPIO 8은 스트래핑 핀이지만 MPU 모듈 풀업이 부팅 때 High로 잡아 준다. NeoPixel이 SDA 선에 붙어 있으면 I2C 신호에 엉뚱한 색으로 깜빡일 수 있다 (이 앱은 NeoPixel을 쓰지 않는다).
+- SCL이 BTN3(GPIO 21)에서 떨어져 **화면 3 = 흔들기**를 되살렸다 (V1과 같음). 화면 2 길게도 그대로 흔들기다.
+- 실기 미확인.
+
 ## [v0.2.0] - 2026-12-02
 ### 🖥️ DeskStream V2 보드로 이식 (SH1106 128x64 × 4)
 - DeskStream(V1) 저장소의 v0.1.0(`b14c7ee`)을 가져왔다. 시뮬레이션(`fluid`·`flip`)·화면 그리기·버튼은 그대로이고 호스트 테스트 16개도 그대로 통과한다.

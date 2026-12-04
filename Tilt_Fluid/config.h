@@ -11,7 +11,7 @@
 
 #include <stdint.h>
 
-#define TILT_FLUID_VERSION "0.2.0"
+#define TILT_FLUID_VERSION "0.2.1"
 
 namespace tf {
 
@@ -72,10 +72,11 @@ constexpr int kFlipRestDensity = 16;    ///< 칸(4x4px)에 이보다 많으면(�
 // ── 센서 (MPU-6050, ±2g → 16384 LSB/g) ─────────────────────────
 // 화면 평면 위의 중력 성분만 쓴다. 보드를 세우면 아래로 1g, 눕히면 기울인 만큼만 흐른다.
 // 수조 x(오른쪽+)·y(아래+)에 센서의 어느 축을 어떤 부호로 쓸지 — 실기에서 확인해 맞춘다.
-// V2: 빈 핀이 없어 GPS 포트에 HW I2C로 붙인다. GPS는 뺀다. BTN3(GPIO 21)는 SCL과 같은 선이라 이 앱에서 쓰지 않는다.
+// V2: 빈 핀이 없어 NeoPixel 선(GPIO 8)을 SDA로, GPS 포트 RX 선(GPIO 20)을 SCL로 쓴다. GPS는 빼고 NeoPixel은 쓰지 않는다.
+// GPIO 8은 스트래핑 핀(부팅 때 High) — I2C 풀업이 High로 잡아 주므로 문제없다. BTN3(GPIO 21)는 I2C와 무관해 쓸 수 있다.
 constexpr uint8_t kMpuAddr = 0x68;
-constexpr uint8_t kMpuSdaPin = 20;      ///< GPS 포트 GPS TX → ESP RX 선
-constexpr uint8_t kMpuSclPin = 21;      ///< GPS 포트 ESP TX → GPS RX 선 (BTN3 공유, 1kΩ). 누르면 SCL이 잡혀 읽기 실패로만 끝난다
+constexpr uint8_t kMpuSdaPin = 8;       ///< NeoPixel 데이터 선 (스트래핑 핀). I2C 신호에 NeoPixel이 엉뚱한 색으로 켜질 수 있다
+constexpr uint8_t kMpuSclPin = 20;      ///< GPS 포트 GPS TX → ESP RX 선
 constexpr uint32_t kMpuI2cHz = 400000;  ///< MPU-6050 정격 최대
 /** 부팅 때 MPU 읽기 속도 시험 (속도마다 kMpuTestReads번 읽어 실패 수·값을 시리얼로 보고) */
 constexpr uint32_t kMpuTestHz[] = {400000, 800000, 1000000, 1100000};

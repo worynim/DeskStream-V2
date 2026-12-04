@@ -18,7 +18,7 @@ Uses DeskStream's four screens as one long tank and reads the board's tilt from 
 | 1 | Cycle mode WATER → SAND → HONEY |
 | 2 | Cycle particle count 500 → 1000 → 2000 → 3000 |
 | 2 hold | Shake (random velocity to every particle) |
-| 3 | Not used (BTN3 shares the MPU SCL line) |
+| 3 | Shake (same as holding screen 2) |
 | 4 | Pour again (scatter over the whole tank) |
 | 4 hold | Tilt calibration — save the current pose as level (`LEVEL SET`) |
 
@@ -26,10 +26,13 @@ Mode, count and the tilt calibration are saved in NVS `tiltfluid`. If particles 
 
 ## Wiring
 
-The V2 board has no free GPIO, so the MPU-6050 (address 0x68) goes on the **GPS port** over HW I2C at 400kHz (`kMpuI2cHz`).
-Remove the GPS module and wire: MPU SDA → GPIO 20 (the GPS TX → ESP RX line), MPU SCL → GPIO 21 (the ESP TX → GPS RX line), VCC 3.3V, GND.
-GPIO 21 is also BTN3 (through 1kΩ), so **BTN3 (screen 3) is not used in this app**; shake moved to holding screen 2.
-Pressing BTN3 anyway only holds SCL low, so that read fails and the bus is reset. Pins are `kMpuSdaPin`/`kMpuSclPin` in `config.h`.
+The V2 board has no free GPIO, so the MPU-6050 (address 0x68) uses HW I2C at 400kHz (`kMpuI2cHz`) on **the NeoPixel line and the GPS port RX line**.
+Wire: MPU SDA → **GPIO 8** (NeoPixel data line), MPU SCL → **GPIO 20** (GPS port, GPS TX → ESP RX line), VCC 3.3V, GND. Remove the GPS module.
+Pins are `kMpuSdaPin`/`kMpuSclPin` in `config.h`.
+
+- GPIO 8 is a strapping pin (must be high at boot). The MPU module's (GY-521) pull-up keeps it high, so this is fine.
+- If the NeoPixel stays on the SDA line it reads I2C traffic as color data and **may flicker in random colors**. This app does not use the NeoPixel.
+- GPIO 21 (BTN3) no longer touches I2C, so screen 3 is used again (shake).
 
 At boot the MPU is read 200 times each at 400k/800k/1M/1.1MHz and the failures are reported on serial (115200).
 While running, fps, physics/draw time, raw sensor values and read failures are printed every 5 seconds.

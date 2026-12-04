@@ -89,9 +89,10 @@ V1에 있던 `kHwSdaPin`·`kHwSclPin`·`kSwSdaPin`·`kSwSclPin`은 없다. NeoPi
   `pushCanvas()`의 512x64 캔버스는 틈이 없는 좌표라 정지 그래픽·텍스트에 맞는다.
 - **밝기는 낮게(약 10) 쓴다.** OLED 번인을 줄이기 위해서다. 같은 픽셀이 오래 켜져 있는 정지 화면은 피한다.
 - **V2에는 빈 GPIO가 없다** (§1 9번). 마이크는 GPIO 4(`ds::kMicAdcChannel`), NeoPixel은 GPIO 8, GPS는 20/21(BTN3 공유)이다.
-  V1처럼 센서용 HW I2C 버스가 따로 없다. I2C 센서는 **GPS 포트(GPIO 20/21)를 HW I2C로** 쓴다 — Tilt_Fluid의 MPU-6050(0x68):
-  GPS 모듈을 빼고 SDA → GPIO 20, SCL → GPIO 21, 400kHz (`driver/i2c_master.h`, `Tilt_Fluid/mpu6050.cpp`).
-  GPIO 21은 BTN3과 같은 선이라 이 경우 **화면 3 버튼을 쓰지 않는다** (누르면 SCL이 잡혀 그 읽기가 실패한다).
+  V1처럼 센서용 HW I2C 버스가 따로 없다. I2C 센서는 **SDA → GPIO 8(NeoPixel 선), SCL → GPIO 20(GPS 포트 RX 선)** 에 HW I2C로 붙인다
+  — Tilt_Fluid의 MPU-6050(0x68), 400kHz (`driver/i2c_master.h`, `Tilt_Fluid/mpu6050.cpp`). GPS 모듈은 뺀다.
+  GPIO 8은 스트래핑 핀(부팅 때 High)이라 센서 모듈 풀업에 기대고, 같은 선의 NeoPixel은 I2C 신호에 깜빡일 수 있어 그 앱에서는 쓰지 않는다.
+  BTN3(GPIO 21)은 I2C와 무관해 그대로 쓴다.
   새 모듈을 쓰면 프로젝트 README·projects.json `note`에 배선(핀·주소)을 적는다.
 
 ---

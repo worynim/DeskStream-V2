@@ -7,14 +7,14 @@
  *
  *          - 화면 1 누르기: 모드 순환 WATER → SAND → HONEY
  *          - 화면 2 누르기: 알갱이 수 순환 500 → 1000 → 2000 → 3000
- *          - 화면 2 길게: 흔들기 (모든 알갱이에 무작위 속도)
+ *          - 화면 2 길게 / 화면 3 누르기: 흔들기 (모든 알갱이에 무작위 속도)
  *          - 화면 4 누르기: 다시 뿌리기 (수조 전체에 흩뿌림)
  *          - 화면 4 길게: 기울기 보정 — 지금 자세를 0(수평)으로 저장한다 (NVS)
  *
  *          시뮬레이션은 fluid.cpp(순수 C++, 정수 연산, 호스트 테스트 test/)에 있고,
  *          이 파일은 센서·입력·그리기·저장만 한다. 화면·버튼·부저·설정 저장은 DeskStreamV2Core를 쓴다.
- *          MPU-6050(0x68)은 GPS 포트(SDA GPIO 20 / SCL GPIO 21)에 HW I2C 400kHz로 붙는다 (mpu6050.h).
- *          SCL이 BTN3와 같은 선이라 BTN3(화면 3)는 쓰지 않는다 — V1의 "화면 3 = 흔들기"는 화면 2 길게로 옮겼다.
+ *          MPU-6050(0x68)은 SDA GPIO 8(NeoPixel 선) / SCL GPIO 20(GPS 포트 RX 선)에 HW I2C 400kHz로 붙는다 (mpu6050.h).
+ *          BTN3(GPIO 21)는 I2C와 무관해 V1처럼 화면 3 = 흔들기다 (0.2.0의 화면 2 길게도 그대로 둔다).
  */
 #include <Arduino.h>
 #include <DeskStreamV2Core.h>
@@ -68,6 +68,7 @@ static volatile bool longFlag[ds::kNumButtons];
     static void onLong##i() { longFlag[i] = true; }
 BTN_CALLBACK(0)
 BTN_CALLBACK(1)
+BTN_CALLBACK(2)
 BTN_CALLBACK(3)
 
 static void buttonTask(void*) {
@@ -252,6 +253,11 @@ static void handleInput() {
         showLabel(1, "SHAKE");
         beep();
     }
+    if (takeFlag(shortFlag, 2)) {
+        fluid.shake(256);
+        showLabel(2, "SHAKE");
+        beep();
+    }
     if (takeFlag(shortFlag, 3)) {
         fluid.pour();
         showLabel(3, "POUR");
@@ -277,13 +283,13 @@ void setup() {
     buttons.begin();
     buttons.setCallbacks(0, onShort0, onLong0);
     buttons.setCallbacks(1, onShort1, onLong1);
-    // BTN3(GPIO 21)는 MPU SCL과 같은 선 — 콜백을 달지 않는다 (I2C 클럭이 누름으로 읽힐 수 있다)
+    buttons.setCallbacks(2, onShort2, onLong2);
     buttons.setCallbacks(3, onShort3, onLong3);
     xTaskCreate(buttonTask, "ButtonTask", 2048, nullptr, 5, nullptr);
     buzzer.begin();
 
     uint8_t who = 0;
-    mpuOk = mpuBegin(kMpuSdaPin, kMpuSclPin, kMpuAddr, kMpuI2cHz, &who);   // buttons.begin() 뒤 (GPIO 21 설정을 덮어쓴다)
+    mpuOk = mpuBegin(kMpuSdaPin, kMpuSclPin, kMpuAddr, kMpuI2cHz, &who);
     Serial.printf("[MPU] %s (WHO_AM_I 0x%02X)\n", mpuOk ? "OK" : "NOT FOUND", who);
     if (mpuOk) {
         const uint32_t t0 = millis();

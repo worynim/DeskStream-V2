@@ -63,7 +63,7 @@ DeskStream V2 보드의 하드웨어 구성과 핀 맵입니다. 새 프로젝�
 - **GPIO 9 (BTN 4)** 를 누른 채 리셋하면 다운로드 모드로 들어갑니다. 부팅 시 버튼 판정에는 쓰지 않습니다.
 - **GPIO 21** 은 평소 BTN 3 입력이고, GPS 설정을 보낼 때만 잠시 UART TX로 씁니다.
 - 빌드 옵션 **USB CDC On Boot = Enabled** 를 유지합니다. 꺼지면 `Serial`이 UART0(20/21)로 나가 BTN 3·GPS 선과 충돌합니다.
-- GPS 포트는 GPS 대신 **I2C 센서 포트**로도 씁니다 (GPS 모듈을 빼고 SDA → GPIO 20, SCL → GPIO 21, HW I2C). 예: Tilt_Fluid의 MPU-6050(0x68). 이때 GPIO 21이 BTN 3과 같은 선이라 그 앱은 BTN 3을 쓰지 않습니다.
+- I2C 센서는 **SDA → GPIO 8(NeoPixel 선), SCL → GPIO 20(GPS 포트 RX 선)** 에 HW I2C로 붙입니다 (GPS 모듈은 뺌). 예: Tilt_Fluid의 MPU-6050(0x68). GPIO 8은 스트래핑 핀이라 부팅 때 High여야 하는데 센서 모듈 풀업이 잡아 줍니다. NeoPixel이 같은 선에 있으면 I2C 신호에 깜빡일 수 있어 그 앱은 NeoPixel을 쓰지 않습니다. BTN 3(GPIO 21)은 그대로 씁니다.
 
 ## 📍 전체 핀 맵 요약 (Pin Map Summary)
 - **GPIO 0**: BitBang I2C SCL (OLED 1~4 공유)
@@ -74,8 +74,8 @@ DeskStream V2 보드의 하드웨어 구성과 핀 맵입니다. 새 프로젝�
 - **GPIO 5**: BTN 2
 - **GPIO 6**: Buzzer
 - **GPIO 7**: OLED 4 SDA
-- **GPIO 8**: NeoPixel (스트래핑)
+- **GPIO 8**: NeoPixel (스트래핑) / I2C 센서 SDA (Tilt_Fluid)
 - **GPIO 9**: BTN 4 / BOOT (스트래핑)
 - **GPIO 10**: OLED 3 SDA
-- **GPIO 20 (RX)**: GPS TX → ESP RX
+- **GPIO 20 (RX)**: GPS TX → ESP RX / I2C 센서 SCL (Tilt_Fluid)
 - **GPIO 21 (TX)**: ESP TX → GPS RX / BTN 3 (공유)

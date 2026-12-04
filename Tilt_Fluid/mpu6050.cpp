@@ -32,7 +32,7 @@ bool transfer(const uint8_t* tx, size_t txLen, uint8_t* rx, size_t rxLen) {
     const esp_err_t err = rxLen ? i2c_master_transmit_receive(dev, tx, txLen, rx, rxLen, kTimeoutMs)
                                 : i2c_master_transmit(dev, tx, txLen, kTimeoutMs);
     i2c_master_bus_rm_device(dev);
-    if (err != ESP_OK) i2c_master_bus_reset(s_bus);   // BTN3가 SCL을 잡았거나 MPU가 SDA를 잡았을 때 버스를 푼다
+    if (err != ESP_OK) i2c_master_bus_reset(s_bus);   // MPU가 SDA를 잡았거나 선이 흔들렸을 때 버스를 푼다
     return err == ESP_OK;
 }
 
