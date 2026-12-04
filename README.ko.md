@@ -27,14 +27,14 @@ DeskStream(V1) 저장소의 구조(공통 라이브러리 + 프로젝트별 스�
 | [ENG_Clock](./ENG_Clock/) — 고화질 폰트 영어 시계 | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Chinese_Clock](./Chinese_Clock/) — 고화질 폰트 중국어 시계 | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [World_Clock](./World_Clock/) — 세계 4곳 시계 | v0.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Smart_Info_Station](./Smart_Info_Station/) — 스마트 정보 스테이션 | v2.12.0 | DeskStreamV2Core 사용 · V1 2.14.1 반영, 실기 확인 대기 (2.11.0은 2026-11-17 확인) |
+| [Smart_Info_Station](./Smart_Info_Station/) — 스마트 정보 스테이션 | v2.12.1 | DeskStreamV2Core 사용 · V1 2.14.1 반영, 실기 확인 대기 (2.11.0은 2026-11-17 확인) |
 | [Stats_Monitor](./Stats_Monitor/) — PC 시스템 상태 모니터 (BLE) | v1.7.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Screen_To_OLEDs](./Screen_To_OLEDs/) — 실시간 화면 스트리머 (WiFi UDP) | 펌웨어 v2.4.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Agent_Monitor](./Agent_Monitor/) — AI 개발 에이전트 모니터 (USB·BLE) | 펌웨어 v0.8.0 · PC v0.8.2 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [DS_DECK](./DS_DECK/) — 프로그래머블 매크로 패드 (BLE HID) | v1.7.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Sound_Visualizer_4_OLEDs](./Sound_Visualizer_4_OLEDs/) — 오디오 스펙트럼 비주얼라이저 (MIC) | v3.7.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Wireless_Analyzer](./Wireless_Analyzer/) — 2.4GHz 무선 환경 분석기 | v0.6.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Page_Turner](./Page_Turner/) — BLE 페이지 터너 (웹소설·웹툰·쇼츠 넘기기) | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-20) |
+| [Page_Turner](./Page_Turner/) — BLE 페이지 터너 (웹소설·웹툰·쇼츠 넘기기) | v1.2.1 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-20) |
 | [Tune_Tempo](./Tune_Tempo/) — 튜너 & 메트로놈 (MIC) | v0.2.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
 | [Desk_Runner](./Desk_Runner/) — 원버튼 러너 게임 (칩튠) | v0.6.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
 | [Tilt_Fluid](./Tilt_Fluid/) — 기울기 알갱이 유체 (MPU-6050, GPS 포트) | v0.2.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
@@ -110,7 +110,7 @@ PC 없이 보드에서 프로젝트를 바꿀 수 있게 해 주는 런처입니
 - 최초 1회: 저장소 **Settings → Pages → Source**를 **GitHub Actions**로 지정합니다.
 
 ## 📚 공통 라이브러리
-- [libraries/DeskStreamV2Core](./libraries/DeskStreamV2Core/) (v0.10.0) — 화면 엔진(4버스 동시 BitBang)·버튼·부저·WiFi·NTP·설정 저장.
+- [libraries/DeskStreamV2Core](./libraries/DeskStreamV2Core/) (v0.10.1) — 화면 엔진(4버스 동시 BitBang)·버튼·부저·WiFi·NTP·설정 저장.
   V1 `DeskStreamCore`와 API가 같고(`namespace ds`), 보드 정의와 화면 전송 계층만 V2용입니다.
   이름이 달라 V1·V3 라이브러리와 스케치북에 함께 둘 수 있습니다 — 스케치는 `#include <DeskStreamV2Core.h>`.
 - 새 프로젝트를 만들거나 V1 프로젝트를 옮길 때는 [AI_GUIDE.md](./AI_GUIDE.md)를 먼저 봅니다 (한국어).

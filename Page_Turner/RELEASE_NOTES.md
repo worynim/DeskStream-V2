@@ -1,5 +1,10 @@
 # Release Notes - Page Turner
 
+## [v1.2.1] - 2026-12-05
+### 🖥️ 화면 끄기·켜기 명령을 두 번 보낸다 · DeskStreamV2Core 0.10.1
+- `view.cpp`: 화면 끄기·켜기(`setPowerSave`)를 두 번 보낸다(멱등). 켜기 명령 하나를 놓치면 화면이 꺼진 채로 남을 수 있었다.
+- DeskStreamV2Core 0.10.1로 다시 빌드 — RESET·플래시 직후 화면이 비거나 뒤집히는 문제, 0.96" 패널 부팅 노이즈 수정(라이브러리 RELEASE_NOTES).
+
 ## [v1.2.0] - 2026-11-20
 ### 🖥️ DeskStream V2 보드로 이식 (SH1106 128x64 × 4)
 - DeskStream(V1) 저장소의 v1.1.0을 가져왔다. 화면 크기·방향이 V1과 같아 모드·메뉴·BLE HID·화면 코드는 그대로다.

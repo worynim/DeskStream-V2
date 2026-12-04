@@ -1,6 +1,6 @@
 [English](GUIDE.md) | **한국어**
 
-# Page Turner 상세 가이드 - v1.2.0 (DeskStream V2)
+# Page Turner 상세 가이드 - v1.2.1 (DeskStream V2)
 
 [README](README.ko.md)의 자세한 설명입니다.
 

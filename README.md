@@ -27,14 +27,14 @@ and moves the projects to the V2 hardware one by one.
 | [ENG_Clock](./ENG_Clock/) — English word clock with high-quality fonts | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Chinese_Clock](./Chinese_Clock/) — Chinese word clock with high-quality fonts | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [World_Clock](./World_Clock/) — four-city world clock | v0.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [Smart_Info_Station](./Smart_Info_Station/) — smart info station | v2.12.0 | Uses DeskStreamV2Core · V1 2.14.1 applied, hardware check pending (2.11.0 checked 2026-11-17) |
+| [Smart_Info_Station](./Smart_Info_Station/) — smart info station | v2.12.1 | Uses DeskStreamV2Core · V1 2.14.1 applied, hardware check pending (2.11.0 checked 2026-11-17) |
 | [Stats_Monitor](./Stats_Monitor/) — PC system stats monitor (BLE) | v1.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Screen_To_OLEDs](./Screen_To_OLEDs/) — live screen streamer (WiFi UDP) | firmware v2.4.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Agent_Monitor](./Agent_Monitor/) — AI coding agent monitor (USB·BLE) | firmware v0.8.0 · PC v0.8.2 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [DS_DECK](./DS_DECK/) — programmable macro pad (BLE HID) | v1.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Sound_Visualizer_4_OLEDs](./Sound_Visualizer_4_OLEDs/) — audio spectrum visualizer (MIC) | v3.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Wireless_Analyzer](./Wireless_Analyzer/) — 2.4GHz wireless environment analyzer | v0.6.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [Page_Turner](./Page_Turner/) — BLE page turner (web novels, webtoons, Shorts) | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-20) |
+| [Page_Turner](./Page_Turner/) — BLE page turner (web novels, webtoons, Shorts) | v1.2.1 | Uses DeskStreamV2Core · checked on hardware (2026-11-20) |
 | [Tune_Tempo](./Tune_Tempo/) — tuner & metronome (MIC) | v0.2.0 | Uses DeskStreamV2Core · hardware check pending |
 | [Desk_Runner](./Desk_Runner/) — one-button runner game (chiptune) | v0.6.0 | Uses DeskStreamV2Core · hardware check pending |
 | [Tilt_Fluid](./Tilt_Fluid/) — tilt-driven particle fluid (MPU-6050 on the GPS port) | v0.2.0 | Uses DeskStreamV2Core · hardware check pending |
@@ -111,7 +111,7 @@ A launcher that lets you switch projects on the board without a PC. The launcher
 - First time only: set the repository's **Settings → Pages → Source** to **GitHub Actions**.
 
 ## 📚 Shared Library
-- [libraries/DeskStreamV2Core](./libraries/DeskStreamV2Core/) (v0.10.0) — display engine (simultaneous 4-bus BitBang), buttons, buzzer, WiFi, NTP, settings storage.
+- [libraries/DeskStreamV2Core](./libraries/DeskStreamV2Core/) (v0.10.1) — display engine (simultaneous 4-bus BitBang), buttons, buzzer, WiFi, NTP, settings storage.
   Same API as V1 `DeskStreamCore` (`namespace ds`); only the board definition and display transfer layer are for V2.
   Its name differs, so it can sit in the sketchbook next to the V1 and V3 libraries — sketches use `#include <DeskStreamV2Core.h>`.
 - Before creating a new project or moving a V1 project, read [AI_GUIDE.md](./AI_GUIDE.md) first (Korean).

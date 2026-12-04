@@ -1,6 +1,6 @@
 [English](GUIDE.md) | **한국어**
 
-# Smart Info Station 상세 가이드 - v2.12.0 (DeskStream V2)
+# Smart Info Station 상세 가이드 - v2.12.1 (DeskStream V2)
 
 [README](README.ko.md)의 자세한 설명입니다.
 

@@ -2,7 +2,7 @@
 
 > v0.6.1 이하는 DeskStream(V1) 저장소 `DeskStreamCore`의 이력이다.
 
-## [v0.10.1] - 2026-12-04
+## [v0.10.1] - 2026-12-05
 ### 🐛 RESET 뒤 정적인 화면(OLED4 버튼 화면)이 빈 채로 남는 문제
 - 증상: Morse_Trainer·Desk_Runner를 RESET 버튼으로 다시 켜면 OLED4(KEY/JUMP 버튼 화면)가 비어 있다. 런처에서 실행하면 정상.
 - 원인(유력): `DisplayCore::push()`의 diff가 셰도 버퍼를 **보내기 전에** 갱신하고, 전송이 실패해도 되돌리지 않았다.
@@ -14,7 +14,7 @@
 - `setFlip()`: 방향 명령을 같은 값으로 두 번 보낸다 (부팅 때 setFlip을 부르는 Game_Of_Life·Stats_Monitor·Wireless_Analyzer·시계 3종).
   Smart_Info_Station(seg/com 직접 전송)과 Page_Turner(화면 끄기·켜기)는 앱 코드에서 두 번 보내도록 고쳤다.
 - `begin()`: 패널 RAM 132열 전체를 열 0부터 한 번 지운다. 0.96" SSD1306 패널을 기본 1.3" 설정으로 켤 때 화면 오른쪽 끝 2픽셀 세로 노이즈가 남던 것.
-- API 변경 없음. 이 라이브러리를 쓰는 스케치를 다시 빌드하면 적용된다. **실기 확인 대기.**
+- API 변경 없음. 이 라이브러리를 쓰는 스케치를 다시 빌드하면 적용된다. 실기 확인(2026-12-05, Morse_Trainer): RESET·USB 재연결·연속 플래시 정상, 0.96" 노이즈 사라짐.
 
 ## [v0.10.0] - 2026-11-24
 ### 🖥️ SSD1306 OLED 지원 — BTN2+RESET으로 종류 전환

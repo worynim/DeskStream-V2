@@ -1,6 +1,6 @@
 **English** | [한국어](README.ko.md)
 
-# 📖 DeskStream Page Turner (BLE Page Turner) - v1.2.0 (DeskStream V2)
+# 📖 DeskStream Page Turner (BLE Page Turner) - v1.2.1 (DeskStream V2)
 
 A Bluetooth remote: hold the DeskStream V2 board upright and press the buttons with your thumb to **turn pages of web novels and webtoons or flip through YouTube Shorts**.
 It also works as a smartphone camera shutter (including a delayed shutter) and a PC presentation clicker. No app needed — just pair it over Bluetooth.
