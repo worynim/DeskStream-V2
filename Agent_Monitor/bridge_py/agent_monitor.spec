@@ -10,11 +10,7 @@ Agent_Monitor PC 데몬 PyInstaller 빌드 스펙
 import sys
 
 APP_NAME = "AgentMonitor"
-import os
-import re
-
-with open(os.path.join(SPECPATH, "version.py"), encoding="utf-8") as _f:   # PC 클라이언트 버전 — version.py 한 곳에서만 정한다
-    VERSION = re.search(r'VERSION = "([^"]+)"', _f.read()).group(1)
+VERSION = "0.8.4"  # PC 클라이언트 버전 — version.py 와 같아야 한다 (CI 가 이 줄을 sed 로 읽으므로 이 형태 유지, 테스트로 확인)
 
 a = Analysis(
     ["agent_bridge.py"],

@@ -462,6 +462,13 @@ class TestVersion(unittest.TestCase):
         first = next(line for line in notes.splitlines() if line.startswith("## [v"))   # [펌웨어 …] 항목은 건너뜀
         self.assertTrue(first.startswith(f"## [v{VERSION}]"), first)
 
+    def test_spec_matches(self):
+        """빌드 CI(build-clients.yml)는 spec 의 `VERSION = "…"` 줄을 읽는다 — version.py 와 같아야 한다"""
+        import re
+        from version import VERSION
+        spec = (Path(__file__).resolve().parents[1] / "agent_monitor.spec").read_text(encoding="utf-8")
+        self.assertEqual(re.findall(r'^VERSION = "([^"]+)"', spec, re.M), [VERSION])
+
 
 class TestBridgeResync(unittest.TestCase):
     """연결이 끊긴 사이 사라진 세션이 장치에 남지 않게 — 새 연결이면 빈 슬롯(on:0)까지 다시 보낸다."""
