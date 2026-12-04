@@ -56,6 +56,23 @@ void DisplayCore::begin(const DisplayConfig& cfg) {
         _screens[i]->getU8x8()->byte_cb = kBbCb[kBusOfScreen[i]];
         _screens[i]->begin();
     }
+    // 패널 RAM 132열 전체를 열 0부터 지운다. U8g2 기본 초기화는 SH1106 기준(열 오프셋 2)으로 2~129열만 지워서,
+    //   0.96" SSD1306 패널(128열)을 1.3" 설정으로 켜면 전원 직후 무작위 값이 0·1열(R2라 화면 오른쪽 끝)에 세로 노이즈로 남았다.
+    //   SSD1306은 페이지 모드에서 127열 뒤로 넘치면 0열로 돌아가므로 132바이트를 써도 해가 없다.
+    {
+        static const uint8_t kZeros[132] = {0};
+        for (int i = 0; i < kNumScreens; i++) {
+            u8x8_t* u = _screens[i]->getU8x8();
+            for (uint8_t p = 0; p < kPagesPerScreen; p++) {
+                u8x8_cad_StartTransfer(u);
+                u8x8_cad_SendCmd(u, (uint8_t)(0xB0 | p));   // 페이지
+                u8x8_cad_SendCmd(u, 0x10);                  // 열 상위 = 0
+                u8x8_cad_SendCmd(u, 0x00);                  // 열 하위 = 0
+                u8x8_cad_SendData(u, sizeof(kZeros), (uint8_t*)kZeros);
+                u8x8_cad_EndTransfer(u);
+            }
+        }
+    }
     // 초기화 시퀀스를 **한 번 더** 보낸다 (4화면 모두, 멱등).
     //   RESET 버튼은 ESP만 리셋하고 OLED 모듈은 리셋하지 않는다. 실기에서 RESET 뒤 OLED4가 비거나
     //   상하좌우가 뒤집혀(세그먼트·COM 방향 명령 누락) 나왔다 — 첫 시퀀스 일부를 패널이 놓친다.
