@@ -54,7 +54,9 @@ void DisplayCore::begin(const DisplayConfig& cfg) {
         _screens[i]->getU8g2()->tile_buf_ptr = _buffers[i];
         _screens[i]->setDisplayRotation(cfg.rotation);
         _screens[i]->getU8x8()->byte_cb = kBbCb[kBusOfScreen[i]];
-        _screens[i]->begin();
+        // U8G2::begin() = initDisplay + clearDisplay + setPowerSave(0). clearDisplay는 열 오프셋 2로 지워
+        //   SSD1306의 0·1열이 남으므로, 아래에서 132열을 직접 지운 뒤에야 화면을 켠다.
+        _screens[i]->initDisplay();
     }
     // 패널 RAM 132열 전체를 열 0부터 지운다. U8g2 기본 초기화는 SH1106 기준(열 오프셋 2)으로 2~129열만 지워서,
     //   0.96" SSD1306 패널(128열)을 1.3" 설정으로 켜면 전원 직후 무작위 값이 0·1열(R2라 화면 오른쪽 끝)에 세로 노이즈로 남았다.
