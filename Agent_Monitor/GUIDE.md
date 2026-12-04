@@ -1,6 +1,6 @@
 **English** | [한국어](GUIDE.ko.md)
 
-# Agent_Monitor Detailed Guide - v0.8.2 (DeskStream V2)
+# Agent_Monitor Detailed Guide - v0.8.3 (DeskStream V2)
 
 The detailed companion to the [README](README.md).
 

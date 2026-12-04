@@ -454,6 +454,36 @@ class TestCommands(unittest.TestCase):
         self.assertEqual(sorted(c.commands), [1, 2, 3, 4])
 
 
+class TestBridgeResync(unittest.TestCase):
+    """연결이 끊긴 사이 사라진 세션이 장치에 남지 않게 — 새 연결이면 빈 슬롯(on:0)까지 다시 보낸다."""
+
+    def slot_lines(self, link, i):
+        return [json.loads(x) for x in link.lines if x.startswith('{"t":"slot","i":%d,' % i)]
+
+    def wait_for(self, cond):
+        for _ in range(200):
+            if cond():
+                return
+            time.sleep(0.01)
+        self.fail("timeout")
+
+    def test_empty_slots_resent_on_connect(self):
+        link = FakeLink()
+        bridge = Bridge(lambda *_: link, config_path=NO_CONFIG, auth=test_auth())
+        threading.Thread(target=bridge._send_loop, daemon=True).start()
+        self.wait_for(lambda: len(self.slot_lines(link, 3)) == 1)                 # 시작하면 빈 슬롯도 보낸다
+        self.assertEqual(self.slot_lines(link, 3)[0], {"t": "slot", "i": 3, "on": 0})
+        bridge.on_hook("Stop", ev())
+        self.wait_for(lambda: self.slot_lines(link, 0)[-1].get("st") == "done")
+        lost = []
+        link.send = lost.append                                                  # 연결 끊김 — 보낸 줄이 장치에 닿지 않음
+        bridge.on_hook("SessionEnd", ev())
+        self.wait_for(lambda: any('"i":0,"on":0' in x for x in lost))
+        link.send = link.lines.append
+        bridge.on_connect()                                                      # 다시 연결
+        self.wait_for(lambda: self.slot_lines(link, 0)[-1] == {"t": "slot", "i": 0, "on": 0})
+
+
 class TestBridgeButtons(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
