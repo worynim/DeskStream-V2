@@ -56,15 +56,24 @@ void DisplayCore::begin(const DisplayConfig& cfg) {
         _screens[i]->getU8x8()->byte_cb = kBbCb[kBusOfScreen[i]];
         _screens[i]->begin();
     }
-    // 초기화 시퀀스가 실패한 화면은 버스를 복구하고 한 번 더 초기화한다.
-    //   RESET 버튼은 ESP만 리셋하고 OLED 모듈은 리셋하지 않는다 — 전송 도중에 리셋되면 패널이
-    //   어긋난 상태로 남아 첫 시퀀스를 놓칠 수 있다.
+    // 초기화 시퀀스를 **한 번 더** 보낸다 (4화면 모두, 멱등).
+    //   RESET 버튼은 ESP만 리셋하고 OLED 모듈은 리셋하지 않는다. 실기에서 RESET 뒤 OLED4가 비거나
+    //   상하좌우가 뒤집혀(세그먼트·COM 방향 명령 누락) 나왔다 — 첫 시퀀스 일부를 패널이 놓친다.
+    //   BitBang은 붙잡힌 SDA를 ACK로 오독할 수 있어 오류 카운터만으로는 누락을 다 잡지 못하므로
+    //   조건 없이 다시 보낸다 (화면당 수십 바이트, 1ms 미만). 응답이 없는 화면은 그 전에 버스를 복구한다.
     for (int i = 0; i < kNumScreens; i++) {
         if (!_bus.bitBang().probe(kBusOfScreen[i], kOledAddr)) {
-            Serial.printf("[OLED] 화면%d 응답 없음 -> 버스 복구 후 다시 초기화\n", i);
+            Serial.printf("[OLED] 화면%d 응답 없음 -> 버스 복구\n", i);
             _bus.recoverBus();
-            _screens[i]->begin();
         }
+    }
+    const uint32_t initErr0 = _bus.errorCount();
+    for (int i = 0; i < kNumScreens; i++) {
+        _screens[i]->initDisplay();
+        _screens[i]->setPowerSave(0);
+    }
+    if (_bus.errorCount() != initErr0) {
+        Serial.printf("[OLED] 재초기화 전송 오류 %u\n", (unsigned)(_bus.errorCount() - initErr0));
     }
     _panelType = loadPanelType();
     applyColOffset();
