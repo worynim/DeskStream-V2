@@ -45,6 +45,7 @@ import usage_poll
 from approvals import DECISIONS, ApprovalQueue
 from security import DeviceAuth
 from sessions import SessionTable, summarize_tool
+from version import VERSION
 
 DEFAULT_HTTP_PORT = 9230
 HEARTBEAT_SEC = 2
@@ -419,7 +420,7 @@ def start_daemon(args) -> tuple:
     server.daemon_threads = True          # 붙잡힌 권한 요청이 종료를 막지 않게
     bridge.start()
     via = args.serial or {"auto": "USB 우선 · 없으면 BLE", "usb": "USB 만", "ble": "BLE 만"}[args.transport]
-    log(f"agent_bridge: 훅 수신 127.0.0.1:{args.http_port} · 연결 {via}")
+    log(f"agent_bridge {VERSION}: 훅 수신 127.0.0.1:{args.http_port} · 연결 {via}")
     return bridge, server
 
 
@@ -433,6 +434,7 @@ def cmd_run(args):
 
 def main():
     ap = argparse.ArgumentParser(description="Agent_Monitor PC 데몬")
+    ap.add_argument("--version", action="version", version=f"Agent Monitor {VERSION}")
     ap.add_argument("--http-port", type=int, default=DEFAULT_HTTP_PORT)
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name, help_text in (("run", "데몬 실행"), ("tray", "메뉴 막대 아이콘과 함께 데몬 실행")):

@@ -454,6 +454,15 @@ class TestCommands(unittest.TestCase):
         self.assertEqual(sorted(c.commands), [1, 2, 3, 4])
 
 
+class TestVersion(unittest.TestCase):
+    def test_release_notes_match(self):
+        """트레이 메뉴에 보이는 버전 = RELEASE_NOTES 맨 위 PC 데몬 버전"""
+        from version import VERSION
+        notes = (Path(__file__).resolve().parents[2] / "RELEASE_NOTES.md").read_text(encoding="utf-8")
+        first = next(line for line in notes.splitlines() if line.startswith("## [v"))   # [펌웨어 …] 항목은 건너뜀
+        self.assertTrue(first.startswith(f"## [v{VERSION}]"), first)
+
+
 class TestBridgeResync(unittest.TestCase):
     """연결이 끊긴 사이 사라진 세션이 장치에 남지 않게 — 새 연결이면 빈 슬롯(on:0)까지 다시 보낸다."""
 

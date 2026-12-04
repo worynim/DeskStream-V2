@@ -30,7 +30,7 @@ and moves the projects to the V2 hardware one by one.
 | [Smart_Info_Station](./Smart_Info_Station/) — smart info station | v2.12.0 | Uses DeskStreamV2Core · V1 2.14.1 applied, hardware check pending (2.11.0 checked 2026-11-17) |
 | [Stats_Monitor](./Stats_Monitor/) — PC system stats monitor (BLE) | v1.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Screen_To_OLEDs](./Screen_To_OLEDs/) — live screen streamer (WiFi UDP) | firmware v2.4.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [Agent_Monitor](./Agent_Monitor/) — AI coding agent monitor (USB·BLE) | firmware v0.8.0 · PC v0.8.3 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Agent_Monitor](./Agent_Monitor/) — AI coding agent monitor (USB·BLE) | firmware v0.8.0 · PC v0.8.4 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [DS_DECK](./DS_DECK/) — programmable macro pad (BLE HID) | v1.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Sound_Visualizer_4_OLEDs](./Sound_Visualizer_4_OLEDs/) — audio spectrum visualizer (MIC) | v3.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Wireless_Analyzer](./Wireless_Analyzer/) — 2.4GHz wireless environment analyzer | v0.6.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
