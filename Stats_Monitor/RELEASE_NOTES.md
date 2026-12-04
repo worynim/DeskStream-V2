@@ -1,5 +1,12 @@
 # 📝 Release Notes - Stats_Monitor
 
+## [PC 클라이언트 2.5.0] - 2026-12-05
+### 🔄 PC 앱 자동 업데이트 (펌웨어 변경 없음 — V2 펌웨어는 1.7.0)
+- 켤 때(5초 뒤)와 하루에 한 번 웹 플래셔의 `firmware/clients.json` 에서 최신 버전을 읽어, 더 높으면 GitHub Release(`Stats_Monitor-client-v<버전>`) 실행 파일을 받아 SHA-256 을 대조하고 앱을 바꾼 뒤 다시 시작한다. Agent Monitor 와 같은 `updater.py` 를 복사해 쓴다.
+- 트레이 메뉴에 앱 버전 · **업데이트 확인** · 진행·결과 한 줄을 추가했다. 소스로 실행 중이면 새 버전이 있다고 알리기만 한다. 2.4.2 이하는 한 번 직접 받아야 한다.
+- HTTPS 인증서용 `certifi` 를 의존 패키지에 추가. 실제 macOS · Windows 에서 바꿔 끼우기는 미확인. 실행 파일은 `Stats_Monitor-client-v2.5.0` 태그로 빌드한다.
+- V1 v4.62.0(39391ea) 반영. `client_py/` 는 V1과 동일 (V1·V2 공용, 실행 파일은 V1 저장소 릴리스).
+
 ## [v1.7.0] - 2026-11-17
 ### 🖥️ DeskStream V2 보드로 이식 (SH1106 128x64 × 4) — PC 클라이언트 변경 없음 (2.4.2)
 - DeskStream(V1) 저장소의 펌웨어 v1.6.1을 가져왔다. 화면이 V1과 같은 128x64 × 4라 화면·BLE 수신 코드는 그대로다.
