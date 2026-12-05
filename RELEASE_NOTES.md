@@ -1,5 +1,14 @@
 # DeskStream V2 Release Notes
 
+## [v0.23.0] - 2026-12-06
+### ✨ 모스 부호 연습기 0.4.0 — 단어 맞추기 모드 (V1 v4.64.0 반영)
+- **Morse_Trainer** 0.4.0 (V1 0.3.0 `fec4620`): 새 모드 WORDS — 단어를 글자별로 채점(맞음 → 다음 글자, 틀림 → X·정답 부호, 같은 글자 다시).
+  모드 순서 FREE → PRACTICE → WORDS → SETUP. WORD LV 1~5(NVS `wordlv`): 2~3글자 / 4글자 / 5글자 / 6~7글자 / 무전 약어·Q부호.
+  AUTO LV가 켜져 있으면 최근 10단어 중 8개면 WORD LV +1. `word_list`·`word_practice`(순수 C++).
+- V1 앱 코드가 그대로 적용됐다 (V2 핀·화면 코드는 바뀐 곳 없음).
+- 웹 플래셔·런처 20번 배포본을 다시 빌드했다 (projects.json 0.4.0, 설명에 단어 모드). 수평계 19번 0.3.0 배포본도 함께 빌드.
+- 호스트 테스트 5종(test_words 추가) 통과. **실기 확인 대기.** `V1_SYNC.md` 기준 커밋을 V1 `fec4620`(v4.64.0)으로 올렸다.
+
 ## [v0.22.0] - 2026-12-06
 ### ✨ 수평계 0.3.0 — DMP로 기울기 읽기 (V1 v4.63.0 반영)
 - **Tilt_Level** 0.3.0 (V1 0.2.0 `1f50d62`): MPU-6050 DMP(i2cdevlib MotionApps 2.0 펌웨어, MIT, `dmp_image.h`) 쿼터니언으로 기울기를 읽어
