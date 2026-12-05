@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "firmwares": [
     {
       "id": "Hangeul_Clock",
@@ -244,29 +244,29 @@
       "id": "Tilt_Level",
       "name": "19 수평계",
       "nameEn": "19 Spirit Level",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "chip": "esp32c3",
       "board": "deskstream_v2_c3",
       "layout": "ds4m-v1",
       "url": "https://worynim.github.io/DeskStream-V2/firmware/Tilt_Level/Tilt_Level.ino.bin",
-      "size": 457968,
-      "sha256": "fb73201dbceaee3ced8fed295707b130f8f8fb1ddb64ea97e01e7b5b8e607e72",
-      "desc": "MPU-6050으로 기울기를 재는 디지털 수평계. 세우면 화면 4개를 긴 유리관으로 쓰는 막대 수평계, 눕히면 원형 기포와 X·Y 각도. 0.1° 단위 표시, 180° 돌려 두 번 재는 보정",
-      "descEn": "Digital spirit level that measures tilt with an MPU-6050. Standing up, the four screens become one long bar vial; lying flat, it shows a round bubble with X/Y angles. Reads to 0.1°, calibrated by measuring twice turned 180°"
+      "size": 466032,
+      "sha256": "0f24266a568ffac583f5023d5bc000227cc095a47709543c159f246294e0b66b",
+      "desc": "MPU-6050으로 기울기를 재는 디지털 수평계. 세우면 화면 4개를 긴 유리관으로 쓰는 막대 수평계, 눕히면 원형 기포와 X·Y 각도. 0.1° 단위 표시, 180° 돌려 두 번 재는 보정. 자이로·가속도를 칩 안에서 합치는 DMP로 손에 들고 움직여도 기포가 덜 튄다",
+      "descEn": "Digital spirit level that measures tilt with an MPU-6050. Standing up, the four screens become one long bar vial; lying flat, it shows a round bubble with X/Y angles. Reads to 0.1°, calibrated by measuring twice turned 180°. Uses the chip's DMP (gyro + accelerometer fusion) so the bubble stays steady when handheld"
     },
     {
       "id": "Morse_Trainer",
       "name": "20 모스 부호 연습기",
       "nameEn": "20 Morse Trainer",
-      "version": "0.3.0",
+      "version": "0.4.0",
       "chip": "esp32c3",
       "board": "deskstream_v2_c3",
       "layout": "ds4m-v1",
       "url": "https://worynim.github.io/DeskStream-V2/firmware/Morse_Trainer/Morse_Trainer.ino.bin",
-      "size": 463920,
-      "sha256": "8883ccefb5689a16e1bdc0704894bf837e69f9fc37029f1442f4d31ffcbda2fb",
-      "desc": "화면 하나를 전신 키처럼 눌러 모스 부호를 치면 사이드톤이 울리고 글자로 풀어 줍니다. 치는 속도를 스스로 맞추고(AUTO), 연습 모드는 Koch 순서로 글자를 내 채점하며 잘 맞히면 레벨이 자동으로 오릅니다",
-      "descEn": "Press one screen like a telegraph key to send Morse code: a sidetone sounds and your keying is decoded into letters. Speed adapts to you (AUTO), and practice mode quizzes letters in Koch order and raises the level automatically when you do well"
+      "size": 471296,
+      "sha256": "affed25a6a528d7fc1170dc3be4cfcf28e255fc7048db3bd20e791823f9f57cd",
+      "desc": "화면 하나를 전신 키처럼 눌러 모스 부호를 치면 사이드톤이 울리고 글자로 풀어 줍니다. 치는 속도를 스스로 맞추고(AUTO), 연습 모드는 Koch 순서로 글자를, 단어 모드는 난이도 5단계 단어를 내 채점하며 잘 맞히면 레벨이 자동으로 오릅니다",
+      "descEn": "Press one screen like a telegraph key to send Morse code: a sidetone sounds and your keying is decoded into letters. Speed adapts to you (AUTO); practice mode quizzes letters in Koch order, words mode quizzes words at five difficulty levels, and both raise the level automatically when you do well"
     },
     {
       "id": "OLED_Wide_test",
