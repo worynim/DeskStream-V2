@@ -287,13 +287,13 @@
       "type": "launcher",
       "name": "런처 (esp-launcher)",
       "nameEn": "Launcher (esp-launcher)",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "chip": "esp32c3",
       "board": "deskstream_v2_c3",
       "layout": "ds4m-v1",
       "url": "https://worynim.github.io/DeskStream-V2/firmware/Launcher/esp-launcher.bin",
-      "size": 856768,
-      "sha256": "c94d5126001377ae13e03ab23776f14d430bedd0a67358a6ed6710cb5c14a7e6",
+      "size": 857040,
+      "sha256": "cfcb5c80e766fbe8d0b98de1087d1c2af04282b22a46d23d005a48a8d587b624",
       "desc": "런처 업데이트: 설치하면 이 런처로 바뀝니다 (설치된 앱은 지워지고 Wi-Fi·데이터는 남음)",
       "descEn": "Launcher update: installing replaces the launcher (removes the installed app; Wi-Fi and data stay)"
     }
