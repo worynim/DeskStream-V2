@@ -7,7 +7,7 @@ DeskStream(V1, `../DeskStream`)의 변경을 V2에 맞춰 반영할 때 쓰는 �
 ## 스크립트 설정
 
 ```sync
-base: 39391ea
+base: 1f50d62
 exclude: firmware .github Chiptune_Buzzer I2C_Scanner
 hold: GPS_DASH
 ```
@@ -46,7 +46,7 @@ V2 각 앱이 V1의 어느 버전에서 이식·동기화됐는지 기록한다.
 | Morse_Trainer | 0.2.1 | 0.3.0 |
 | Tune_Tempo | 0.1.5 | 0.2.0 |
 | Tilt_Fluid | 0.1.0 | 0.2.1 |
-| Tilt_Level | 0.1.0 | 0.2.0 |
+| Tilt_Level | 0.2.0 | 0.3.0 |
 | 웹 플래셔 (`web/`) | 1.10.0 | 1.11.0 |
 | 런처 번들 (esp-launcher, 보드 `deskstream_v2_c3`) | 0.2.1 (`deskstream_c3`) | 0.4.0 |
 
@@ -67,3 +67,4 @@ V2 각 앱이 V1의 어느 버전에서 이식·동기화됐는지 기록한다.
 | 2026-12-02 | `3913776`..`2061593` (v4.60.2) 나머지 | Agent_Monitor PC 0.8.2, Smart_Info_Station 2.14.1(V2 2.12.0), 새 앱 Desk_Runner·Tune_Tempo·Tilt_Fluid·Morse_Trainer 이식·웹 플래셔/런처 등록, 문서 분리 마무리. GPS_DASH 2.8.0(`c3ab0d4`)은 보류 유지, Chiptune_Buzzer는 대상 아님. 기준 커밋을 `2061593`으로 올림 |
 | 2026-12-05 | `2061593`..`633f689` (v4.61.0) | 새 앱 Tilt_Level 0.1.0 이식(V2 0.2.0, MPU SDA 8 / SCL 20), 웹 플래셔·런처 19번 등록(Morse_Trainer 20, OLED_Wide_test 21 — V1과 같게). Agent_Monitor PC 0.8.3·0.8.4(`9a53711`)는 V2에 먼저 반영됨. V1 `clients.json` 0.8.4는 V2가 이미 앞서 있어 대상 아님. 기준 커밋을 `633f689`로 올림 |
 | 2026-12-05 | `633f689`..`39391ea` (v4.62.0) | PC 앱 자동 업데이트: Agent_Monitor PC 0.8.6(`4419ad0`), Stats_Monitor PC 2.5.0 · Screen_To_OLEDs PC 2.4.0(`39391ea`) — 파이썬 코드 V1과 동일, `firmware/clients.json` 버전 올림. Agent_Monitor 0.8.5(`bec3472`)는 V2 `2cbc7d5`와 같은 변경이라 문서만 맞춤. 펌웨어 변경 없음. 기준 커밋을 `39391ea`로 올림 |
+| 2026-12-06 | `39391ea`..`1f50d62` (v4.63.0) | Tilt_Level 0.2.0 DMP(V2 0.3.0): 버스 코드만 V2(SDA 8 / SCL 20, 앱이 버스 생성), `waitIdle` 제거. 웹 플래셔 배포본 다시 빌드. 기준 커밋을 `1f50d62`로 올림 |

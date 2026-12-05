@@ -11,7 +11,14 @@ A spirit level that reads the board's tilt from an MPU-6050 and shows it as a bu
 - **Lying flat: bull's-eye level.** Round bubble on screen 2, X (left/right) and Y (up/down) angles on screen 3.
 - **Big number view**: left/right and front/back when standing, X and Y when flat.
 - When level (shows 0.0°), `LEVEL` appears and the reference lines (circle) get thicker.
-- A filter that follows quickly while moving and slowly when still, plus hysteresis on the shown digits. The bubble follows with a little spring inertia.
+- The tilt comes from the MPU-6050's **DMP** (it fuses gyro and accelerometer on the chip). The bubble jumps much less when you hold
+  the level in your hand or tap it. When still, the value is the same as the accelerometer's (the calibration offsets still apply).
+- At power-on it shows `Hold still` for about 1 s and measures the gyro offset (measures up to two more times if it moves). The DMP
+  starts from a flat pose and takes a few seconds to reach the real one (about 7 s when standing), so until then the level shows the
+  accelerometer filter (fast while moving, slow when still) and switches to the DMP, blending over 0.5 s, once the two agree within
+  0.5° for 0.5 s (at the latest after 8 s).
+- If the DMP cannot be loaded it uses the accelerometer filter only and shows `NO DMP` at the top of screen 4.
+- Hysteresis on the shown digits. The bubble follows with a little spring inertia.
 - Positive angle = the side the bubble moves to = the high side (left/right: right side higher is +; flat Y: top edge higher is +).
 - OLED contrast is kept low at 10 (less burn-in).
 
@@ -48,7 +55,10 @@ Same wiring as [Tilt_Fluid](../Tilt_Fluid/README.md). The V2 board has no free G
 - If the NeoPixel stays on the SDA line it reads I2C traffic as color data and **may flicker in random colors**. This app does not use the NeoPixel.
 - GPIO 21 (BTN3) does not touch I2C, so screen 4 (calibration) works as on V1.
 
-The MPU is read with a 10 Hz low-pass filter (`mpu6050.h`). Every 5 s it prints fps, raw sensor values and angles to serial (115200).
+Each frame (40 fps) reads the 6 accelerometer bytes and the DMP FIFO packets (42 bytes, 50 Hz); on overflow or misalignment the FIFO
+is cleared (`mpu6050.h`). The DMP firmware (1929 bytes) is written at every start and read back to verify it. Resetting the ESP32 does not
+reset the MPU, so the MPU is reset first. Every 5 s it prints fps, raw sensor values, angles and DMP status (packets/s, difference from
+the accelerometer filter, frame-to-frame angle change) to serial (115200).
 If the sensor axes don't match, edit `kWorldXAxis/Sign`, `kWorldYAxis/Sign`, `kWorldZAxis/Sign` in `config.h`.
 
 > Hardware check pending — not yet tested on the V2 board. The bezel gap (`kBezelGapPx`, 24px) is still the V1 value.
@@ -58,9 +68,10 @@ If the sensor axes don't match, edit `kWorldXAxis/Sign`, `kWorldYAxis/Sign`, `kW
 | File | Contents |
 |:--|:--|
 | `Tilt_Level.ino` | Sensor, input, drawing, storage |
-| `level_math.h/.cpp` | Angles, pose, filter, bubble, display and calibration math (pure C++, no Arduino) |
-| `mpu6050.h/.cpp` | MPU-6050 accelerometer reads (HW I2C, SDA 8 / SCL 20) |
-| `config.h` | Layout, bubble, filter, calibration and sensor constants |
+| `level_math.h/.cpp` | Angles, pose, filter, bubble, display and calibration math, DMP quaternion → gravity, start-up switch (pure C++, no Arduino) |
+| `mpu6050.h/.cpp` | MPU-6050 accelerometer reads, gyro offset, DMP load and reads (HW I2C, SDA 8 / SCL 20) |
+| `dmp_image.h` | DMP firmware image (i2cdevlib MotionApps 2.0, MIT license — notice at the top of the file) |
+| `config.h` | Layout, bubble, filter, calibration, sensor and DMP constants |
 | `test/` | Host tests (`bash test/run_all.sh`) |
 
 ## Build

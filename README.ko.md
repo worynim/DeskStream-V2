@@ -38,7 +38,7 @@ DeskStream(V1) 저장소의 구조(공통 라이브러리 + 프로젝트별 스�
 | [Tune_Tempo](./Tune_Tempo/) — 튜너 & 메트로놈 (MIC) | v0.2.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
 | [Desk_Runner](./Desk_Runner/) — 원버튼 러너 게임 (칩튠) | v0.6.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
 | [Tilt_Fluid](./Tilt_Fluid/) — 기울기 알갱이 유체 (MPU-6050, SDA 8 / SCL 20) | v0.2.1 | DeskStreamV2Core 사용 · 실기 확인 대기 |
-| [Tilt_Level](./Tilt_Level/) — 수평계: 세우면 막대, 눕히면 원형 기포 (MPU-6050, SDA 8 / SCL 20) | v0.2.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
+| [Tilt_Level](./Tilt_Level/) — 수평계: 세우면 막대, 눕히면 원형 기포, DMP (MPU-6050, SDA 8 / SCL 20) | v0.3.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
 | [Morse_Trainer](./Morse_Trainer/) — 모스 부호 연습기 | v0.3.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
 
 "실기 확인 대기"는 V2 PCB가 도착한 뒤 확인합니다. 빌드·호스트 테스트까지 확인했습니다.

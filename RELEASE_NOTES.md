@@ -1,5 +1,14 @@
 # DeskStream V2 Release Notes
 
+## [v0.22.0] - 2026-12-06
+### ✨ 수평계 0.3.0 — DMP로 기울기 읽기 (V1 v4.63.0 반영)
+- **Tilt_Level** 0.3.0 (V1 0.2.0 `1f50d62`): MPU-6050 DMP(i2cdevlib MotionApps 2.0 펌웨어, MIT, `dmp_image.h`) 쿼터니언으로 기울기를 읽어
+  손에 들고 움직이거나 톡 쳐도 기포가 덜 튄다. 켤 때 MPU 리셋 → 약 1초 가만히 자이로 오프셋 → DMP 펌웨어 쓰고 확인 → 50Hz.
+  시작 직후엔 가속도 필터 값을 보이다 두 값이 맞으면 DMP로 넘어간다. DMP를 못 올리면 가속도만 쓰고 `NO DMP`.
+- V2 차이는 버스뿐: MPU는 그대로 SDA GPIO 8 / SCL GPIO 20, 앱이 HW I2C 버스를 만든다. V1의 `display.waitIdle()` 대기는 뺐다.
+- 웹 플래셔·런처 19번 배포본을 다시 빌드했다 (projects.json 0.3.0, 설명에 "켤 때 1초 가만히").
+- 호스트 테스트 95개 통과. **실기 확인 대기.** `V1_SYNC.md` 기준 커밋을 V1 `1f50d62`(v4.63.0)로 올렸다.
+
 ## [v0.21.1] - 2026-12-05
 ### 🔄 PC 앱 자동 업데이트 — V1 v4.61.1 · v4.62.0 반영 (펌웨어 변경 없음)
 - **Agent_Monitor PC 0.8.6** (V1 `4419ad0`), **Stats_Monitor PC 2.5.0** · **Screen_To_OLEDs PC 2.4.0** (V1 `39391ea`):

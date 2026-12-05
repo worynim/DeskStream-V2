@@ -12,7 +12,7 @@
   `Universal_Timer`(이벤트 조회·자동 반복), `Hangeul_Clock`(전 모듈 — WiFi·NTP·설정 저장·웹 설정),
   `Desk_Runner`(화면 3개 표시 + 화면 1개 버튼, 부저 칩튠 신디사이저), `Morse_Trainer`(화면 하나를 키로, 핀 직접 읽기),
   `Tune_Tempo`(마이크 ADC continuous — `ds::kMicAdcChannel`), `Tilt_Fluid`(MPU-6050을 GPS 포트 HW I2C로),
-  `Tilt_Level`(같은 MPU-6050 배선, 180° 돌려 두 번 재는 보정·NVS 저장, 세움/눕힘 자세 자동 인식)
+  `Tilt_Level`(같은 MPU-6050 배선 + DMP 펌웨어 올리기·읽기·시작 때 자이로 오프셋, 180° 돌려 두 번 재는 보정·NVS 저장, 세움/눕힘 자세 자동 인식)
 
 ---
 
