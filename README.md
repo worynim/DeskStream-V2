@@ -76,6 +76,7 @@ A launcher that lets you switch projects on the board without a PC. The launcher
 4. To return to the launcher, unplug USB, then **plug USB back in while holding BTN1 (GPIO 3)** (or hold BTN1 and press and release RESET), and keep holding BTN1 for **2 more seconds**. The RESET button is not reachable once the board is in a case, so power it up by plugging in USB.
 5. When a new launcher is released, update it on the device from the launcher's **Info → Update** (installed apps are erased, so reinstall them).
 
+- In the launcher's list screens (Firmware, etc.) the four buttons are **Prev · Next · Select · Back**. Holding Prev or Next keeps scrolling after 0.4 s and speeds up (launcher 0.4.1). The main menu has one item per panel; press the button below it to enter.
 - If you flash another project with the web flasher onto a board that has the launcher, it installs **only the app** into ota_0 and **keeps the launcher**. To remove the launcher, flash with **Erase all** turned on.
 - Step 4 above is the only way into the launcher. Apps do not go to the launcher from a button (DeskStreamV2Core's `ds::returnToLauncher()` is not wired to buttons).
 - The launcher source is in the separate `esp-launcher` repository (V2 board ID `deskstream_v2_c3`). The release is a bundle exported with `tools/mkbundle.py deskstream_v2_c3 <DeskStream_V2>/firmware/Launcher`.

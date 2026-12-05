@@ -7,7 +7,7 @@ DeskStream(V1, `../DeskStream`)의 변경을 V2에 맞춰 반영할 때 쓰는 �
 ## 스크립트 설정
 
 ```sync
-base: fec4620
+base: 3119f35
 exclude: firmware .github Chiptune_Buzzer I2C_Scanner
 hold: GPS_DASH
 ```
@@ -48,7 +48,7 @@ V2 각 앱이 V1의 어느 버전에서 이식·동기화됐는지 기록한다.
 | Tilt_Fluid | 0.1.0 | 0.2.1 |
 | Tilt_Level | 0.2.0 | 0.3.0 |
 | 웹 플래셔 (`web/`) | 1.10.0 | 1.11.0 |
-| 런처 번들 (esp-launcher, 보드 `deskstream_v2_c3`) | 0.2.1 (`deskstream_c3`) | 0.4.0 |
+| 런처 번들 (esp-launcher, 보드 `deskstream_v2_c3`) | 0.4.1 (`deskstream_c3`) | 0.4.1 |
 
 - PC 쪽(`Stats_Monitor/client_py`, `Screen_To_OLEDs/` 파이썬, `Agent_Monitor/bridge_py`·`p0_spike`)은
   V1과 같은 파일이라 패치가 그대로 적용된다.
@@ -69,3 +69,4 @@ V2 각 앱이 V1의 어느 버전에서 이식·동기화됐는지 기록한다.
 | 2026-12-05 | `633f689`..`39391ea` (v4.62.0) | PC 앱 자동 업데이트: Agent_Monitor PC 0.8.6(`4419ad0`), Stats_Monitor PC 2.5.0 · Screen_To_OLEDs PC 2.4.0(`39391ea`) — 파이썬 코드 V1과 동일, `firmware/clients.json` 버전 올림. Agent_Monitor 0.8.5(`bec3472`)는 V2 `2cbc7d5`와 같은 변경이라 문서만 맞춤. 펌웨어 변경 없음. 기준 커밋을 `39391ea`로 올림 |
 | 2026-12-06 | `39391ea`..`1f50d62` (v4.63.0) | Tilt_Level 0.2.0 DMP(V2 0.3.0): 버스 코드만 V2(SDA 8 / SCL 20, 앱이 버스 생성), `waitIdle` 제거. 웹 플래셔 배포본 다시 빌드. 기준 커밋을 `1f50d62`로 올림 |
 | 2026-12-06 | `1f50d62`..`fec4620` (v4.64.0) | Morse_Trainer 0.3.0 단어 맞추기 모드(V2 0.4.0): 앱 코드 그대로 적용, 충돌은 RELEASE_NOTES만. 웹 플래셔·런처 20번 배포본 다시 빌드. 기준 커밋을 `fec4620`으로 올림 |
+| 2026-12-06 | `fec4620`..`3119f35` (v4.65.0) | 런처 0.4.1 목록 화면 Prev·길게 눌러 넘기기: esp-launcher `d7eeed6`을 V2 보드 `deskstream_v2_c3`로 다시 내보낸 번들, 런처 항목 갱신. 루트 GUIDE 설명은 V2 README 런처 절에 옮김. 기준 커밋을 `3119f35`로 올림 |
