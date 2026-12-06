@@ -1,5 +1,11 @@
 # Release Notes - DeskStream Air Mouse
 
+## [v0.2.1] - 2026-12-06
+### 🐛 커서 위아래 방향 반대 수정 (실기 피드백)
+- 실기에서 커서 위아래가 반대로 움직였다(좌우는 정상). 쥐는 방향 END 1·END 4의 앞 방향 센서 축을 서로 바꿨다:
+  화면 1 쪽 = 센서 -x (V1은 Tilt_Level 기준 +x로 가정). 좌우(요)는 앞 방향과 무관해 그대로다.
+- BACK(뒷면이 PC) 쥐기는 바꾸지 않았다 — 실기 확인 필요. 호스트 테스트(방향 기대값 갱신) 통과.
+
 ## [v0.2.0] - 2026-12-06
 ### 🔧 V2 이식 (V1 0.1.0 반영)
 - DeskStreamV2Core로 이식. MPU-6050은 V2 Tilt_Fluid·Tilt_Level과 같은 배선: SDA GPIO 8(NeoPixel 선) / SCL GPIO 20(GPS 포트 RX 선),

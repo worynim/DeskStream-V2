@@ -28,7 +28,7 @@ MPU SCL → **GPIO 20** (GPS port, GPS TX → ESP RX line), VCC 3.3V, GND. Remov
 GPIO 8 is a strapping pin; the GY-521 pull-up keeps it high at boot. A NeoPixel left on the SDA line may flicker in random colors (this app does not use it).
 GPIO 21 (BTN3) does not touch I2C, so screen 3 works as on V1.
 
-> Hardware check pending — not yet tested on the V2 board.
+> Hardware testing — 0.2.0 moved the cursor up/down inverted; fixed in 0.2.1 (2026-12-06). The BACK grip and other features are not yet confirmed.
 
 ## Build
 

@@ -47,7 +47,7 @@ V2 각 앱이 V1의 어느 버전에서 이식·동기화됐는지 기록한다.
 | Tune_Tempo | 0.1.5 | 0.2.0 |
 | Tilt_Fluid | 0.1.0 | 0.2.1 |
 | Tilt_Level | 0.2.0 | 0.3.0 |
-| Air_Mouse | 0.1.0 | 0.2.0 |
+| Air_Mouse | 0.1.0 | 0.2.1 |
 | 웹 플래셔 (`web/`) | 1.10.0 | 1.11.0 |
 | 런처 번들 (esp-launcher, 보드 `deskstream_v2_c3`) | 0.4.1 (`deskstream_c3`) | 0.4.1 |
 

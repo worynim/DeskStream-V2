@@ -35,7 +35,7 @@ and moves the projects to the V2 hardware one by one.
 | [Sound_Visualizer_4_OLEDs](./Sound_Visualizer_4_OLEDs/) — audio spectrum visualizer (MIC) | v3.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Wireless_Analyzer](./Wireless_Analyzer/) — 2.4GHz wireless environment analyzer | v0.6.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Page_Turner](./Page_Turner/) — BLE page turner (web novels, webtoons, Shorts) | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-20) |
-| [Air_Mouse](./Air_Mouse/) — air mouse: wave the board to move the cursor, BLE HID (MPU-6050, SDA 8 / SCL 20) | v0.2.0 | Uses DeskStreamV2Core · hardware check pending |
+| [Air_Mouse](./Air_Mouse/) — air mouse: wave the board to move the cursor, BLE HID (MPU-6050, SDA 8 / SCL 20) | v0.2.1 | Uses DeskStreamV2Core · hardware testing (vertical direction was inverted → fixed in 0.2.1, 2026-12-06) |
 | [Tune_Tempo](./Tune_Tempo/) — tuner & metronome (MIC) | v0.2.0 | Uses DeskStreamV2Core · hardware check pending |
 | [Desk_Runner](./Desk_Runner/) — one-button runner game (chiptune) | v0.6.0 | Uses DeskStreamV2Core · hardware check pending |
 | [Tilt_Fluid](./Tilt_Fluid/) — tilt-driven particle fluid (MPU-6050, SDA 8 / SCL 20) | v0.2.1 | Uses DeskStreamV2Core · hardware check pending |

@@ -10,7 +10,7 @@
 
 #include <stdint.h>
 
-#define AIR_MOUSE_VERSION "0.2.0"
+#define AIR_MOUSE_VERSION "0.2.1"
 #define AM_BLE_NAME "DS Air Mouse"
 
 namespace am {
