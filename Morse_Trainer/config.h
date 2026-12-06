@@ -11,7 +11,7 @@
 
 #include <stdint.h>
 
-#define MORSE_TRAINER_VERSION "0.4.0"
+#define MORSE_TRAINER_VERSION "0.4.1"
 
 namespace mt {
 
