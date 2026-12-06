@@ -76,7 +76,7 @@ If the sensor axes don't match, edit `kWorldXAxis/Sign`, `kWorldYAxis/Sign`, `kW
 
 ## Build
 
-Flash it from the [web flasher](https://worynim.github.io/DeskStream-V2/) (number 19), or install it from the launcher list on the device. To build it yourself:
+Flash it from the [web flasher](https://worynim.github.io/DeskStream-V2/) (number 20), or install it from the launcher list on the device. To build it yourself:
 
 - Libraries: DeskStreamV2Core (`bash scripts/link-arduino-lib.sh`), U8g2
 - Board: `esp32:esp32:nologo_esp32c3_super_mini`, CPU 160MHz, default partition

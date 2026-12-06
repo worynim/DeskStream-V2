@@ -1,5 +1,15 @@
 # DeskStream V2 Release Notes
 
+## [v0.25.0] - 2026-12-06
+### ✨ 에어 마우스 0.2.0 — 새 프로젝트, 웹 플래셔·런처 14번 (V1 v4.66.0 반영)
+- **Air_Mouse** 0.2.0 (V1 0.1.0 `4b87b17`): 보드를 손에 쥐고 흔들어 PC 커서를 움직이는 BLE HID 마우스 "DS Air Mouse".
+  MPU-6050 자이로 + 중력 추적 요·피치, 화면 1 왼쪽 클릭(드래그) / 2 오른쪽 / 3 커서 가운데로 / 4 설정(속도·가속·쥐는 방향·가운데 방식, NVS `airmouse`).
+  50ms 지연 버퍼 + 버튼 누름·뗌 때 버리고 150ms 멈춤(클릭 흔들림 막기), 켤 때 자이로 보정, 내려놓으면 멈춤.
+- V2 차이는 버스뿐: MPU는 Tilt_Fluid·Tilt_Level과 같은 SDA GPIO 8 / SCL GPIO 20, 앱이 HW I2C 버스를 만든다. V1의 `display.waitIdle()` 대기는 뺐다.
+  파티션(`partitions.csv`, huge_app)·`build_opt.h`(NimBLE)는 V1·Page_Turner와 같다.
+- 웹 플래셔·런처 번호를 V1과 맞췄다: 14 에어 마우스, 사운드 비주얼라이저~OLED_Wide_test는 15~22. 밀린 프로젝트 README 번호도 고쳤다.
+- 호스트 테스트 통과. **실기 확인 대기.** `V1_SYNC.md` 기준 커밋을 V1 `4b87b17`(v4.66.0)로 올렸다.
+
 ## [v0.24.0] - 2026-12-06
 ### ✨ 런처 0.4.1 — 목록 화면 Prev 버튼·누르고 있으면 계속 넘기기 (V1 v4.65.0 반영)
 - **런처 0.4.1** (esp-launcher `d7eeed6`, V2 보드 `deskstream_v2_c3`): 목록 화면(Firmware 등)에서 BTN1(GPIO 3)이 **Prev**가 되어

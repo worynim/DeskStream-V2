@@ -12,7 +12,8 @@
   `Universal_Timer`(이벤트 조회·자동 반복), `Hangeul_Clock`(전 모듈 — WiFi·NTP·설정 저장·웹 설정),
   `Desk_Runner`(화면 3개 표시 + 화면 1개 버튼, 부저 칩튠 신디사이저), `Morse_Trainer`(화면 하나를 키로, 핀 직접 읽기),
   `Tune_Tempo`(마이크 ADC continuous — `ds::kMicAdcChannel`), `Tilt_Fluid`(MPU-6050을 GPS 포트 HW I2C로),
-  `Tilt_Level`(같은 MPU-6050 배선 + DMP 펌웨어 올리기·읽기·시작 때 자이로 오프셋, 180° 돌려 두 번 재는 보정·NVS 저장, 세움/눕힘 자세 자동 인식)
+  `Tilt_Level`(같은 MPU-6050 배선 + DMP 펌웨어 올리기·읽기·시작 때 자이로 오프셋, 180° 돌려 두 번 재는 보정·NVS 저장, 세움/눕힘 자세 자동 인식),
+  `Air_Mouse`(같은 MPU-6050 배선 + NimBLE HID 마우스(상대·절대 리포트), 중력 추적 요·피치, 클릭 흔들림 막기 지연 버퍼)
 
 ---
 
@@ -91,7 +92,7 @@ V1에 있던 `kHwSdaPin`·`kHwSclPin`·`kSwSdaPin`·`kSwSclPin`은 없다. NeoPi
 - **밝기는 낮게(약 10) 쓴다.** OLED 번인을 줄이기 위해서다. 같은 픽셀이 오래 켜져 있는 정지 화면은 피한다.
 - **V2에는 빈 GPIO가 없다** (§1 9번). 마이크는 GPIO 4(`ds::kMicAdcChannel`), NeoPixel은 GPIO 8, GPS는 20/21(BTN3 공유)이다.
   V1처럼 센서용 HW I2C 버스가 따로 없다. I2C 센서는 **SDA → GPIO 8(NeoPixel 선), SCL → GPIO 20(GPS 포트 RX 선)** 에 HW I2C로 붙인다
-  — Tilt_Fluid·Tilt_Level의 MPU-6050(0x68), 400kHz (`driver/i2c_master.h`, `Tilt_Fluid/mpu6050.cpp`). GPS 모듈은 뺀다.
+  — Tilt_Fluid·Tilt_Level·Air_Mouse의 MPU-6050(0x68), 400kHz (`driver/i2c_master.h`, `Tilt_Fluid/mpu6050.cpp`). GPS 모듈은 뺀다.
   GPIO 8은 스트래핑 핀(부팅 때 High)이라 센서 모듈 풀업에 기대고, 같은 선의 NeoPixel은 I2C 신호에 깜빡일 수 있어 그 앱에서는 쓰지 않는다.
   BTN3(GPIO 21)은 I2C와 무관해 그대로 쓴다.
   새 모듈을 쓰면 프로젝트 README·projects.json `note`에 배선(핀·주소)을 적는다.

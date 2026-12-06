@@ -29,7 +29,7 @@
 ## 🚀 설치
 
 1. V2 보드의 마이크(GPIO 4)를 씁니다 (사운드 비주얼라이저와 같은 연결).
-2. [웹 플래셔](https://worynim.github.io/DeskStream-V2/)(15번)에서 굽거나 기기의 런처 목록에서 설치합니다. 직접 빌드할 때는 U8g2 · DeskStreamV2Core가 필요합니다.
+2. [웹 플래셔](https://worynim.github.io/DeskStream-V2/)(16번)에서 굽거나 기기의 런처 목록에서 설치합니다. 직접 빌드할 때는 U8g2 · DeskStreamV2Core가 필요합니다.
 
 ## 📖 자세히
 

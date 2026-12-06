@@ -29,7 +29,7 @@ The strip at the bottom of each screen names what its button does. **BTN4 = next
 ## 🚀 Install
 
 1. Uses the V2 board microphone on GPIO 4 (same wiring as Sound Visualizer).
-2. Flash it from the [web flasher](https://worynim.github.io/DeskStream-V2/) (number 15) or install it from the launcher list on the device. To build it yourself you need U8g2 · DeskStreamV2Core.
+2. Flash it from the [web flasher](https://worynim.github.io/DeskStream-V2/) (number 16) or install it from the launcher list on the device. To build it yourself you need U8g2 · DeskStreamV2Core.
 
 ## 📖 More
 

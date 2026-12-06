@@ -35,6 +35,7 @@ and moves the projects to the V2 hardware one by one.
 | [Sound_Visualizer_4_OLEDs](./Sound_Visualizer_4_OLEDs/) — audio spectrum visualizer (MIC) | v3.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Wireless_Analyzer](./Wireless_Analyzer/) — 2.4GHz wireless environment analyzer | v0.6.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Page_Turner](./Page_Turner/) — BLE page turner (web novels, webtoons, Shorts) | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-20) |
+| [Air_Mouse](./Air_Mouse/) — air mouse: wave the board to move the cursor, BLE HID (MPU-6050, SDA 8 / SCL 20) | v0.2.0 | Uses DeskStreamV2Core · hardware check pending |
 | [Tune_Tempo](./Tune_Tempo/) — tuner & metronome (MIC) | v0.2.0 | Uses DeskStreamV2Core · hardware check pending |
 | [Desk_Runner](./Desk_Runner/) — one-button runner game (chiptune) | v0.6.0 | Uses DeskStreamV2Core · hardware check pending |
 | [Tilt_Fluid](./Tilt_Fluid/) — tilt-driven particle fluid (MPU-6050, SDA 8 / SCL 20) | v0.2.1 | Uses DeskStreamV2Core · hardware check pending |
@@ -58,7 +59,7 @@ bash scripts/v1-sync.sh apply <app-folder> # 3-way apply that app's V1 changes (
 
 ## 🌐 Web Flasher
 
-**https://worynim.github.io/DeskStream-V2/** — flash 20 projects to a V2 board from desktop Chrome/Edge or Android Chrome 148+ (USB OTG).
+**https://worynim.github.io/DeskStream-V2/** — flash 22 projects to a V2 board from desktop Chrome/Edge or Android Chrome 148+ (USB OTG).
 It is the V1 web flasher with only the V2 apps and address changed — usage is the same as the V1 [README web flasher section](https://github.com/worynim/DeskStream#readme).
 The numbers on the project cards and in the launcher list (`01`~) are the same as V1 (`order` in `firmware/projects.json`, launcher `00`). Numbers of projects that V2 does not have are left empty.
 
