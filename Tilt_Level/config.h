@@ -10,7 +10,7 @@
 
 #include <stdint.h>
 
-#define TILT_LEVEL_VERSION "0.3.0"
+#define TILT_LEVEL_VERSION "0.3.1"
 
 namespace tl {
 
@@ -27,6 +27,7 @@ constexpr int kWorldCenterX = kWorldW / 2;                ///< 292 — 화면 2�
 
 // ── 시간 ───────────────────────────────────────────────────────
 constexpr uint32_t kFrameMs = 25;       ///< 40fps
+constexpr uint32_t kHintMs = 1500;      ///< 화면 4 짧게 누름 → 보정 안내 표시 시간
 constexpr float kFrameHz = 1000.0f / kFrameMs;
 
 // ── 막대 수평계 (보드를 세웠을 때) ─────────────────────────────
@@ -79,7 +80,7 @@ constexpr int kCalMaxBiasLsb = 2500;        ///< 이보다 큰 보정값(약 9°
 // ── 센서 (MPU-6050, ±2g → 16384 LSB/g) ─────────────────────────
 // 월드 축: x = 화면 오른쪽+, y = 화면 아래+ (세웠을 때 땅 쪽), z = 화면에서 나오는 쪽. Tilt_Fluid 실기에서 맞춘 값과 같다.
 // V2: 빈 핀이 없어 NeoPixel 선(GPIO 8)을 SDA로, GPS 포트 RX 선(GPIO 20)을 SCL로 쓴다 (Tilt_Fluid와 같다).
-// GPIO 8은 스트래핑 핀(부팅 때 High) — I2C 풀업이 High로 잡아 주므로 문제없다. BTN3(GPIO 21)는 I2C와 무관해 쓸 수 있다.
+// GPIO 8은 스트래핑 핀(부팅 때 High) — I2C 풀업이 High로 잡아 주므로 문제없다. BTN3(GPIO 21)·BTN4(GPIO 9)는 I2C와 무관해 쓸 수 있다.
 constexpr uint8_t kMpuAddr = 0x68;
 constexpr uint8_t kMpuSdaPin = 8;       ///< NeoPixel 데이터 선 (스트래핑 핀). I2C 신호에 NeoPixel이 엉뚱한 색으로 켜질 수 있다
 constexpr uint8_t kMpuSclPin = 20;      ///< GPS 포트 GPS TX → ESP RX 선

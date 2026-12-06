@@ -30,6 +30,7 @@ A spirit level that reads the board's tilt from an MPU-6050 and shows it as a bu
 | 2 | HOLD — freeze the current value / release |
 | 3 | Zero here — take the current tilt as 0 and show the difference (`REL`) / release |
 | 4 long | Start calibration |
+| 4 short | Show how to calibrate ("Hold 1 sec / to calibrate", 1.5 s) |
 
 HOLD and zero use the value from 0.4 s earlier, before the pressing hand shook the device.
 
@@ -53,7 +54,7 @@ Same wiring as [Tilt_Fluid](../Tilt_Fluid/README.md). The V2 board has no free G
 
 - GPIO 8 is a strapping pin (must be high at boot). The MPU module's (GY-521) pull-up keeps it high, so this is fine.
 - If the NeoPixel stays on the SDA line it reads I2C traffic as color data and **may flicker in random colors**. This app does not use the NeoPixel.
-- GPIO 21 (BTN3) does not touch I2C, so screen 4 (calibration) works as on V1.
+- GPIO 9 (BTN4, screen 4 = calibration) and GPIO 21 (BTN3) do not touch I2C, so all four buttons work as on V1.
 
 Each frame (40 fps) reads the 6 accelerometer bytes and the DMP FIFO packets (42 bytes, 50 Hz); on overflow or misalignment the FIFO
 is cleared (`mpu6050.h`). The DMP firmware (1929 bytes) is written at every start and read back to verify it. Resetting the ESP32 does not

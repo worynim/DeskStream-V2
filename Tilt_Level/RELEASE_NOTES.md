@@ -1,5 +1,11 @@
 # Release Notes - DeskStream Tilt Level
 
+## [v0.3.1] - 2026-12-06
+### 🐛 화면 4(BTN4) 짧게 누름에 반응 추가 (실기 피드백)
+- 실기에서 "BTN4가 동작하지 않는다": 핀·I2C 문제는 아니었다. BTN4는 길게(1초 넘게) = 보정 시작만 있고 짧게 누름은 버려져서
+  아무 반응이 없었다 (V1도 같다). 이제 짧게 누르면 삐 소리와 함께 화면 4에 `Hold 1 sec / to calibrate`를 1.5초 보여 준다.
+- 주석·README의 "BTN3 = 화면 4 보정"을 "BTN4(GPIO 9) = 화면 4 보정"으로 바로잡았다.
+
 ## [v0.3.0] - 2026-12-06
 ### ✨ DMP로 기울기 읽기 (V1 0.2.0 반영)
 - V2: DMP 코드를 이 앱이 만든 HW I2C 버스(SDA GPIO 8 / SCL GPIO 20) 위에 올렸다. V1의 `display.waitIdle()` 대기는 뺐다(V2 화면은 BitBang).
