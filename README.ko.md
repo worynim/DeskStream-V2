@@ -27,7 +27,7 @@ DeskStream(V1) 저장소의 구조(공통 라이브러리 + 프로젝트별 스�
 | [ENG_Clock](./ENG_Clock/) — 고화질 폰트 영어 시계 | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Chinese_Clock](./Chinese_Clock/) — 고화질 폰트 중국어 시계 | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [World_Clock](./World_Clock/) — 세계 4곳 시계 | v0.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Smart_Info_Station](./Smart_Info_Station/) — 스마트 정보 스테이션 | v2.12.0 | DeskStreamV2Core 사용 · V1 2.14.1 반영, 실기 확인 대기 (2.11.0은 2026-11-17 확인) |
+| [Smart_Info_Station](./Smart_Info_Station/) — 스마트 정보 스테이션 | v2.14.1 | DeskStreamV2Core 사용 · V1 2.14.1 반영, 실기 확인 대기 (2.11.0은 2026-11-17 확인) |
 | [Stats_Monitor](./Stats_Monitor/) — PC 시스템 상태 모니터 (BLE) | 펌웨어 v1.7.0 · PC v2.5.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Screen_To_OLEDs](./Screen_To_OLEDs/) — 실시간 화면 스트리머 (WiFi UDP) | 펌웨어 v2.4.0 · PC v2.4.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Agent_Monitor](./Agent_Monitor/) — AI 개발 에이전트 모니터 (USB·BLE) | 펌웨어 v0.8.1 · PC v0.8.6 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |

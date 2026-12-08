@@ -23,11 +23,11 @@ bash scripts/v1-sync.sh
 1. V1 앱의 `RELEASE_NOTES.md`에서 무엇이 바뀌었는지 읽는다. 필요하면 `bash scripts/v1-sync.sh diff <앱>`.
 2. `bash scripts/v1-sync.sh apply <앱>` — 결과는 인덱스에 올라간다.
 3. 충돌(`<<<<<<<`)을 푼다. 대부분 V2에서 따로 고친 README·RELEASE_NOTES·버전 문자열이다.
-   - V2 쪽 내용(V2 버전, 핀, 하드웨어 설명)을 지키고 V1의 새 기능 설명만 가져온다.
+   - V2 쪽 내용(핀, 하드웨어 설명)을 지키고 V1의 새 기능 설명만 가져온다.
 4. 적용된 코드에서 V2와 다른 점을 확인한다 — 핀·ADC·UART 직접 사용, `#include <DeskStreamCore.h>`,
    V1 핀 번호가 적힌 주석 (`AI_GUIDE.md` §1 9·10번 규칙).
-5. **V2 앱 버전을 올린다** (V2 자체 체계 — 기능 추가면 minor). `config.h` 등 버전 문자열과 앱 `RELEASE_NOTES.md`에
-   "V1 x.y.z 반영"을 쓴다.
+5. **V2 앱 버전을 V1과 같은 번호로 맞춘다** (2026-12-09부터 양쪽 같은 번호). `config.h` 등 버전 문자열과 앱 `RELEASE_NOTES.md`에
+   "V1 x.y.z 반영"을 쓴다. V2에 V2 전용 수정이 더 있으면 다음 번호로 올리고 V1에도 같은 번호를 맞춘다.
 6. 검증: 앱에 `test/`가 있으면 호스트 테스트, 파이썬이면 그 테스트, 펌웨어는 저장소 밖 임시 폴더로 컴파일
    (V1과 같은 PartitionScheme — `AI_GUIDE.md` §2).
 7. 펌웨어가 바뀌었으면 업로드 여부를 사용자에게 묻고, 업로드 후 **사용자 실기 확인을 기다린다.**

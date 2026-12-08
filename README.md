@@ -27,7 +27,7 @@ and moves the projects to the V2 hardware one by one.
 | [ENG_Clock](./ENG_Clock/) — English word clock with high-quality fonts | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Chinese_Clock](./Chinese_Clock/) — Chinese word clock with high-quality fonts | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [World_Clock](./World_Clock/) — four-city world clock | v0.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [Smart_Info_Station](./Smart_Info_Station/) — smart info station | v2.12.0 | Uses DeskStreamV2Core · V1 2.14.1 applied, hardware check pending (2.11.0 checked 2026-11-17) |
+| [Smart_Info_Station](./Smart_Info_Station/) — smart info station | v2.14.1 | Uses DeskStreamV2Core · V1 2.14.1 applied, hardware check pending (2.11.0 checked 2026-11-17) |
 | [Stats_Monitor](./Stats_Monitor/) — PC system stats monitor (BLE) | firmware v1.7.0 · PC v2.5.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Screen_To_OLEDs](./Screen_To_OLEDs/) — live screen streamer (WiFi UDP) | firmware v2.4.0 · PC v2.4.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [Agent_Monitor](./Agent_Monitor/) — AI coding agent monitor (USB·BLE) | firmware v0.8.1 · PC v0.8.6 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
