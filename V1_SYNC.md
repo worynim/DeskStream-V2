@@ -7,7 +7,7 @@ DeskStream(V1, `../DeskStream`)의 변경을 V2에 맞춰 반영할 때 쓰는 �
 ## 스크립트 설정
 
 ```sync
-base: b497d50
+base: 81ab0ec
 exclude: firmware .github Chiptune_Buzzer I2C_Scanner
 hold: GPS_DASH
 ```
@@ -75,4 +75,4 @@ V2 각 앱이 V1의 어느 버전에서 이식·동기화됐는지 기록한다.
 | 2026-12-07 | V1 작업 트리(미커밋) Morse_Trainer 0.3.1 | 빗금 0 표시(V2 0.4.1): 화면 코드 그대로 적용. V1 커밋 전이라 기준 커밋은 `4b87b17` 그대로 — V1 커밋 뒤 동기화에서 Morse_Trainer는 이미 반영됨 |
 | 2026-12-09 | V2 → V1 역반영 (V1 v4.68.0) | Tilt_Level 0.3.1 화면 4 짧게 누름 안내 → V1 0.2.1, Agent_Monitor 펌웨어 0.8.1 서명 키 없음 안내 → V1 펌웨어 0.7.2. 핀 변경 없음, V2 전용(MPU 배선·V2Core 화면 수정·Tilt_Fluid 핀)은 제외. 기준 커밋은 그대로 |
 | 2026-12-09 | `4b87b17`..`b497d50` (v4.68.0) | 점검: 이 범위는 모두 V2에서 온 변경(Air_Mouse 0.3.0 `f18b6d3`, Tilt_Level 0.2.1·Agent_Monitor 펌웨어 0.7.2 `b497d50`)이거나 이미 반영된 것(Morse_Trainer 0.3.1 `a56d92c`). 앱 코드 차이는 V2 하드웨어 부분(include, MPU 버스, `waitIdle`, 키 핀 상수)뿐. 소스 변경 없이 기준 커밋을 `b497d50`으로 올림 |
-| 2026-12-09 | 버전 번호 통일 (V1 v4.69.0 · V2 v0.27.0) | 양쪽 같은 앱에 같은 버전 번호를 쓰기로 함. 앱마다 높은 쪽 번호로 맞춤: V1 19개 앱을 V2 번호로 올리고(코드 변경 없음), V2 Smart_Info_Station 2.12.0 → 2.14.1. GPS_DASH는 V1에만 있어 그대로. 라이브러리(DeskStreamCore / DeskStreamV2Core)·웹 플래셔·런처는 대상 아님 |
+| 2026-12-09 | `b497d50`..`81ab0ec` 버전 번호 통일 (V1 v4.69.0 · V2 v0.27.0) | 양쪽 같은 앱에 같은 버전 번호를 쓰기로 함. 앱마다 높은 쪽 번호로 맞춤: V1 19개 앱을 V2 번호로 올리고(코드 변경 없음), V2 Smart_Info_Station 2.12.0 → 2.14.1. GPS_DASH는 V1에만 있어 그대로. 라이브러리(DeskStreamCore / DeskStreamV2Core)·웹 플래셔·런처는 대상 아님. V1 펌웨어 9개 다시 빌드. 기준 커밋을 `81ab0ec`로 올림 |
