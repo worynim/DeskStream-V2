@@ -35,7 +35,7 @@ DeskStream(V1) 저장소의 구조(공통 라이브러리 + 프로젝트별 스�
 | [Sound_Visualizer_4_OLEDs](./Sound_Visualizer_4_OLEDs/) — 오디오 스펙트럼 비주얼라이저 (MIC) | v3.7.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Wireless_Analyzer](./Wireless_Analyzer/) — 2.4GHz 무선 환경 분석기 | v0.6.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Page_Turner](./Page_Turner/) — BLE 페이지 터너 (웹소설·웹툰·쇼츠 넘기기) | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-20) |
-| [Air_Mouse](./Air_Mouse/) — 에어 마우스: 흔들어 커서 이동, BLE HID (MPU-6050, SDA 8 / SCL 20) | v0.5.0 | DeskStreamV2Core 사용 · 실기 테스트 중 (위아래 방향 반대 → 0.2.1 수정, 세로 글자 0.3.0 확인, 듀얼 모니터·위치 추정 0.5.0 확인 대기) |
+| [Air_Mouse](./Air_Mouse/) — 에어 마우스: 흔들어 커서 이동, BLE HID (MPU-6050, SDA 8 / SCL 20) | v0.6.0 | DeskStreamV2Core 사용 · 실기 테스트 중 (위아래 방향 반대 → 0.2.1 수정, 세로 글자 0.3.0 확인, 모니터 해상도·배치 설정 0.6.0 확인 대기) |
 | [Tune_Tempo](./Tune_Tempo/) — 튜너 & 메트로놈 (MIC) | v0.2.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
 | [Desk_Runner](./Desk_Runner/) — 원버튼 러너 게임 (칩튠) | v0.6.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
 | [Tilt_Fluid](./Tilt_Fluid/) — 기울기 알갱이 유체 (MPU-6050, SDA 8 / SCL 20) | v0.2.1 | DeskStreamV2Core 사용 · 실기 확인 대기 |
