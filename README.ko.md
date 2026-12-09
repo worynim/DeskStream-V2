@@ -30,7 +30,7 @@ DeskStream(V1) 저장소의 구조(공통 라이브러리 + 프로젝트별 스�
 | [Smart_Info_Station](./Smart_Info_Station/) — 스마트 정보 스테이션 | v2.14.1 | DeskStreamV2Core 사용 · V1 2.14.1 반영, 실기 확인 대기 (2.11.0은 2026-11-17 확인) |
 | [Stats_Monitor](./Stats_Monitor/) — PC 시스템 상태 모니터 (BLE) | 펌웨어 v1.7.0 · PC v2.5.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Screen_To_OLEDs](./Screen_To_OLEDs/) — 실시간 화면 스트리머 (WiFi UDP) | 펌웨어 v2.4.0 · PC v2.4.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Agent_Monitor](./Agent_Monitor/) — AI 개발 에이전트 모니터 (USB·BLE) | 펌웨어 v0.8.2 · PC v0.8.7 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
+| [Agent_Monitor](./Agent_Monitor/) — AI 개발 에이전트 모니터 (USB·BLE) | 펌웨어 v0.8.2 · PC v0.8.8 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [DS_DECK](./DS_DECK/) — 프로그래머블 매크로 패드 (BLE HID) | v1.7.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Sound_Visualizer_4_OLEDs](./Sound_Visualizer_4_OLEDs/) — 오디오 스펙트럼 비주얼라이저 (MIC) | v3.7.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [Wireless_Analyzer](./Wireless_Analyzer/) — 2.4GHz 무선 환경 분석기 | v0.6.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
