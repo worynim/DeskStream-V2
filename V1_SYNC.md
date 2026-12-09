@@ -7,7 +7,7 @@ DeskStream(V1, `../DeskStream`)의 변경을 V2에 맞춰 반영할 때 쓰는 �
 ## 스크립트 설정
 
 ```sync
-base: 5658f1d
+base: 6ee70f0
 exclude: firmware .github Chiptune_Buzzer I2C_Scanner
 hold: GPS_DASH
 ```
@@ -37,7 +37,7 @@ V2 각 앱이 V1의 어느 버전에서 이식·동기화됐는지 기록한다.
 | Smart_Info_Station | 2.14.1 | 2.14.1 |
 | Stats_Monitor 펌웨어 / PC 클라이언트 | 1.7.0 / 2.5.0 | 1.7.0 / 2.5.0 |
 | Screen_To_OLEDs 펌웨어 / PC 스트리머 | 2.4.0 / 2.4.0 | 2.4.0 / 2.4.0 |
-| Agent_Monitor 펌웨어 / PC 데몬 | 0.8.1 / 0.8.6 | 0.8.1 / 0.8.6 |
+| Agent_Monitor 펌웨어 / PC 데몬 | 0.8.2 / 0.8.7 | 0.8.2 / 0.8.7 |
 | DS_DECK | 1.7.0 | 1.7.0 |
 | Sound_Visualizer_4_OLEDs | 3.7.0 | 3.7.0 |
 | Wireless_Analyzer | 0.6.0 | 0.6.0 |
@@ -79,3 +79,4 @@ V2 각 앱이 V1의 어느 버전에서 이식·동기화됐는지 기록한다.
 | 2026-12-09 | `81ab0ec`..`64914b6` (v4.70.0) | Air_Mouse 0.4.0 가상 커서(V2 0.4.0): 앱 코드 그대로 적용, 충돌은 README.md·RELEASE_NOTES만. 핀 변경 없음. 웹 플래셔·런처 14번 배포본 다시 빌드. 기준 커밋을 `64914b6`으로 올림 |
 | 2026-12-09 | `64914b6`..`e345907` (v4.71.0) | Air_Mouse 0.5.0 듀얼 모니터·위치 추정(V2 0.5.0): 앱 코드 그대로 적용, 충돌은 config.h(V2 핀 주석 옆 상수 블록)·README·RELEASE_NOTES만. 핀 변경 없음. 웹 플래셔·런처 14번 배포본 다시 빌드. 기준 커밋을 `e345907`로 올림 |
 | 2026-12-09 | `e345907`..`5658f1d` (v4.72.0) | Air_Mouse 0.6.0 모니터 해상도·배치 설정(V2 0.6.0): 앱 코드 그대로 적용, 충돌은 config.h 상수 블록·README만. 핀 변경 없음. 웹 플래셔·런처 14번 배포본 다시 빌드. 기준 커밋을 `5658f1d`로 올림 |
+| 2026-12-09 | `5658f1d`..`6ee70f0` (v4.73.0) | Agent_Monitor 펌웨어 0.8.2 · PC 데몬 0.8.7 화면 자동 꺼짐(V2 v0.31.0): 앱 코드 그대로 적용, 충돌은 agent_state.h 주석·RELEASE_NOTES만. 핀 변경 없음. 웹 플래셔·런처 배포본·clients.json 갱신 |
