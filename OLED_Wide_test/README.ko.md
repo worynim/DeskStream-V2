@@ -1,6 +1,6 @@
 [English](README.md) | **한국어**
 
-# ESP32-C3 Ultra-Wide OLED (512x64) Matrix - v1.4.1 (DeskStream V2)
+# ESP32-C3 Ultra-Wide OLED (512x64) Matrix - v1.4.2 (DeskStream V2)
 
 OLED 4개를 가로로 이어 하나의 **512x64 초광폭 화면**으로 쓰는 그래픽 데모·테스트입니다.
 

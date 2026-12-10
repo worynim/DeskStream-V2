@@ -20,27 +20,27 @@ and moves the projects to the V2 hardware one by one.
 ## 📁 Projects
 | Project | Version | Status |
 |:--|:--|:--|
-| [OLED_Wide_test](./OLED_Wide_test/) — 512x64 ultra-wide display test | v1.4.1 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [Game_Of_Life](./Game_Of_Life/) — 512x64 Game of Life | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [Universal_Timer](./Universal_Timer/) — 4-OLED universal timer | v1.4.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-19) |
-| [Hangeul_Clock](./Hangeul_Clock/) — Korean word clock with high-quality fonts | v2.12.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [ENG_Clock](./ENG_Clock/) — English word clock with high-quality fonts | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [Chinese_Clock](./Chinese_Clock/) — Chinese word clock with high-quality fonts | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [World_Clock](./World_Clock/) — four-city world clock | v0.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [Smart_Info_Station](./Smart_Info_Station/) — smart info station | v2.14.1 | Uses DeskStreamV2Core · V1 2.14.1 applied, hardware check pending (2.11.0 checked 2026-11-17) |
-| [Stats_Monitor](./Stats_Monitor/) — PC system stats monitor (BLE) | firmware v1.7.0 · PC v2.5.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [Screen_To_OLEDs](./Screen_To_OLEDs/) — live screen streamer (WiFi UDP) | firmware v2.4.0 · PC v2.4.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [Agent_Monitor](./Agent_Monitor/) — AI coding agent monitor (USB·BLE) | firmware v0.8.2 · PC v0.8.8 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [OLED_Wide_test](./OLED_Wide_test/) — 512x64 ultra-wide display test | v1.4.2 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Game_Of_Life](./Game_Of_Life/) — 512x64 Game of Life | v1.3.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Universal_Timer](./Universal_Timer/) — 4-OLED universal timer | v1.5.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-19) |
+| [Hangeul_Clock](./Hangeul_Clock/) — Korean word clock with high-quality fonts | v2.12.1 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [ENG_Clock](./ENG_Clock/) — English word clock with high-quality fonts | v1.2.1 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Chinese_Clock](./Chinese_Clock/) — Chinese word clock with high-quality fonts | v1.2.1 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [World_Clock](./World_Clock/) — four-city world clock | v0.2.2 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Smart_Info_Station](./Smart_Info_Station/) — smart info station | v2.14.2 | Uses DeskStreamV2Core · V1 2.14.1 applied, hardware check pending (2.11.0 checked 2026-11-17) |
+| [Stats_Monitor](./Stats_Monitor/) — PC system stats monitor (BLE) | firmware v1.8.0 · PC v2.5.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Screen_To_OLEDs](./Screen_To_OLEDs/) — live screen streamer (WiFi UDP) | firmware v2.5.0 · PC v2.4.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Agent_Monitor](./Agent_Monitor/) — AI coding agent monitor (USB·BLE) | firmware v0.8.3 · PC v0.8.9 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
 | [DS_DECK](./DS_DECK/) — programmable macro pad (BLE HID) | v1.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [Sound_Visualizer_4_OLEDs](./Sound_Visualizer_4_OLEDs/) — audio spectrum visualizer (MIC) | v3.7.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [Wireless_Analyzer](./Wireless_Analyzer/) — 2.4GHz wireless environment analyzer | v0.6.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
-| [Page_Turner](./Page_Turner/) — BLE page turner (web novels, webtoons, Shorts) | v1.2.0 | Uses DeskStreamV2Core · checked on hardware (2026-11-20) |
-| [Air_Mouse](./Air_Mouse/) — air mouse: wave the board to move the cursor, BLE HID (MPU-6050, SDA 8 / SCL 20) | v0.6.0 | Uses DeskStreamV2Core · hardware testing (vertical direction fixed in 0.2.1; monitor resolution/layout settings in 0.6.0 pending) |
-| [Tune_Tempo](./Tune_Tempo/) — tuner & metronome (MIC) | v0.2.0 | Uses DeskStreamV2Core · hardware check pending |
-| [Desk_Runner](./Desk_Runner/) — one-button runner game (chiptune) | v0.6.0 | Uses DeskStreamV2Core · hardware check pending |
-| [Tilt_Fluid](./Tilt_Fluid/) — tilt-driven particle fluid (MPU-6050, SDA 8 / SCL 20) | v0.2.1 | Uses DeskStreamV2Core · hardware check pending |
-| [Tilt_Level](./Tilt_Level/) — spirit level: bar vial standing up, round bubble lying flat, DMP (MPU-6050, SDA 8 / SCL 20) | v0.3.1 | Uses DeskStreamV2Core · hardware testing (BTN4 short press did nothing → hint added in 0.3.1, 2026-12-06) |
-| [Morse_Trainer](./Morse_Trainer/) — Morse code practice key: letters and words (5 levels) | v0.4.1 | Uses DeskStreamV2Core · hardware check pending |
+| [Sound_Visualizer_4_OLEDs](./Sound_Visualizer_4_OLEDs/) — audio spectrum visualizer (MIC) | v3.7.1 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Wireless_Analyzer](./Wireless_Analyzer/) — 2.4GHz wireless environment analyzer | v0.6.2 | Uses DeskStreamV2Core · checked on hardware (2026-11-17) |
+| [Page_Turner](./Page_Turner/) — BLE page turner (web novels, webtoons, Shorts) | v1.2.1 | Uses DeskStreamV2Core · checked on hardware (2026-11-20) |
+| [Air_Mouse](./Air_Mouse/) — air mouse: wave the board to move the cursor, BLE HID (MPU-6050, SDA 8 / SCL 20) | v0.6.2 | Uses DeskStreamV2Core · hardware testing (vertical direction fixed in 0.2.1; monitor resolution/layout settings in 0.6.0 pending) |
+| [Tune_Tempo](./Tune_Tempo/) — tuner & metronome (MIC) | v0.2.1 | Uses DeskStreamV2Core · hardware check pending |
+| [Desk_Runner](./Desk_Runner/) — one-button runner game (chiptune) | v0.6.1 | Uses DeskStreamV2Core · hardware check pending |
+| [Tilt_Fluid](./Tilt_Fluid/) — tilt-driven particle fluid (MPU-6050, SDA 8 / SCL 20) | v0.3.0 | Uses DeskStreamV2Core · hardware check pending |
+| [Tilt_Level](./Tilt_Level/) — spirit level: bar vial standing up, round bubble lying flat, DMP (MPU-6050, SDA 8 / SCL 20) | v0.4.0 | Uses DeskStreamV2Core · hardware testing (BTN4 short press did nothing → hint added in 0.3.1, 2026-12-06) |
+| [Morse_Trainer](./Morse_Trainer/) — Morse code practice key: letters and words (5 levels) | v0.5.0 | Uses DeskStreamV2Core · hardware check pending |
 
 "Hardware check pending" will be checked once the V2 PCB arrives. Builds and host tests pass.
 
@@ -79,7 +79,7 @@ A launcher that lets you switch projects on the board without a PC. The launcher
 
 - In the launcher's list screens (Firmware, etc.) the four buttons are **Prev · Next · Select · Back**. Holding Prev or Next keeps scrolling after 0.4 s and speeds up (launcher 0.4.1). The main menu has one item per panel; press the button below it to enter.
 - If you flash another project with the web flasher onto a board that has the launcher, it installs **only the app** into ota_0 and **keeps the launcher**. To remove the launcher, flash with **Erase all** turned on.
-- Step 4 above is the only way into the launcher. Apps do not go to the launcher from a button (DeskStreamV2Core's `ds::returnToLauncher()` is not wired to buttons).
+- Step 4 above is the only way into the launcher. Apps do not go to the launcher from a button (DeskStreamV2Core 0.11.0 removed `ds::returnToLauncher()`).
 - The launcher source is in the separate `esp-launcher` repository (V2 board ID `deskstream_v2_c3`). The release is a bundle exported with `tools/mkbundle.py deskstream_v2_c3 <DeskStream_V2>/firmware/Launcher`.
 
 ### Related files
@@ -114,7 +114,7 @@ A launcher that lets you switch projects on the board without a PC. The launcher
 - First time only: set the repository's **Settings → Pages → Source** to **GitHub Actions**.
 
 ## 📚 Shared Library
-- [libraries/DeskStreamV2Core](./libraries/DeskStreamV2Core/) (v0.10.1) — display engine (simultaneous 4-bus BitBang), buttons, buzzer, WiFi, NTP, settings storage.
+- [libraries/DeskStreamV2Core](./libraries/DeskStreamV2Core/) (v0.11.0) — display engine (simultaneous 4-bus BitBang), buttons, buzzer, WiFi, NTP, settings storage.
   Same API as V1 `DeskStreamCore` (`namespace ds`); only the board definition and display transfer layer are for V2.
   Its name differs, so it can sit in the sketchbook next to the V1 and V3 libraries — sketches use `#include <DeskStreamV2Core.h>`.
 - Before creating a new project or moving a V1 project, read [AI_GUIDE.md](./AI_GUIDE.md) first (Korean).

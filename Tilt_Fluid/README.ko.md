@@ -9,7 +9,7 @@ DeskStream의 화면 4개를 긴 수조 하나로 쓰고, MPU-6050으로 보드 
 - 모드 3가지: **WATER**(FLIP 압력 계산으로 한 덩어리로 출렁임) · **SAND**(경사진 더미로 쌓임) · **HONEY**(느리고 끈적함).
 - 정수(Q8 고정소수) 연산만 쓴다 — ESP32-C3에는 FPU가 없다. 40fps 목표, 프레임마다 물리 4단계(물은 2단계).
 - 물은 FLIP/PIC 방식(Matthias Müller의 Ten Minute Physics): 알갱이 속도를 4px 격자로 모아 압력을 풀고 다시 돌려준다.
-- OLED 밝기는 대비 10으로 낮게 둔다 (번인 감소).
+- OLED 밝기는 대비 10으로 낮게 둔다 (번인 감소). 버튼이나 기울기 변화가 5분 동안 없으면 화면을 끈다 — 꺼진 화면은 기울이거나 누르면 켜진다 (깨우는 누름은 깨우기만).
 
 ## 조작 (화면을 눌러 버튼을 누른다)
 
@@ -28,14 +28,13 @@ DeskStream의 화면 4개를 긴 수조 하나로 쓰고, MPU-6050으로 보드 
 
 V2 보드는 빈 GPIO가 없어 MPU-6050(주소 0x68)을 HW I2C 400kHz(`kMpuI2cHz`)로 **NeoPixel 선 + GPS 포트 RX 선**에 붙인다.
 MPU SDA → **GPIO 8**(NeoPixel 데이터 선), MPU SCL → **GPIO 20**(GPS 포트 GPS TX → ESP RX 선), VCC 3.3V, GND로 잇는다. GPS 모듈은 뺀다.
-핀은 `config.h`의 `kMpuSdaPin`/`kMpuSclPin`.
+핀은 `config.h`의 `kMpuSdaPin`/`kMpuSclPin`. 드라이버는 DeskStreamV2Core `ds::Mpu6050`.
 
 - GPIO 8은 스트래핑 핀(부팅 때 High여야 함)이다. MPU 모듈(GY-521)의 풀업이 High로 잡아 주므로 문제없다.
 - NeoPixel이 SDA 선에 그대로 붙어 있으면 I2C 신호를 색 데이터로 받아 **엉뚱한 색으로 깜빡일 수 있다**. 이 앱은 NeoPixel을 쓰지 않는다.
 - GPIO 21(BTN3)은 I2C와 무관해져 화면 3 버튼을 다시 쓴다 (흔들기).
 
-부팅 때 MPU를 400k/800k/1M/1.1MHz로 200번씩 읽어 실패 수를 시리얼(115200)로 보고하고,
-실행 중에는 5초마다 fps·물리/그리기 시간·센서 원시값·읽기 실패 수를 출력한다.
+실행 중에는 5초마다 fps·물리/그리기 시간·센서 원시값·읽기 실패 수를 시리얼(115200)로 출력한다.
 센서 축과 수조 방향이 맞지 않으면 `config.h`의 `kWorldXAxis/Sign`, `kWorldYAxis/Sign`을 고친다.
 
 ## 파일
@@ -45,7 +44,6 @@ MPU SDA → **GPIO 8**(NeoPixel 데이터 선), MPU SCL → **GPIO 20**(GPS 포�
 | `Tilt_Fluid.ino` | 센서·입력·그리기·저장 |
 | `fluid.h/.cpp` | 시뮬레이션 (순수 C++, Arduino 의존 없음) |
 | `flip.h/.cpp` | 물 모드 압력 격자 (FLIP) |
-| `mpu6050.h/.cpp` | MPU-6050 가속도 읽기 (HW I2C, SDA 8 / SCL 20) |
 | `config.h` | 수조 크기·알갱이 수·모드별 물리·센서 상수 |
 | `test/` | 호스트 테스트 (`bash test/run_all.sh`) |
 

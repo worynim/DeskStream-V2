@@ -291,13 +291,22 @@ server.begin();
 - 테이블 밖 키는 `ds::jsonGetInt/jsonGetBool/jsonGetString(body, "key", …)`로 읽는다 (중국어 시계 `presentation`).
 - 응답 JSON에 사용자 문자열을 넣을 때는 `ds::jsonEscape()`.
 
-### 5.8 런처 복귀 — `ds::returnToLauncher()`
+### 5.8 런처 진입
 
-- 런처(esp-launcher)는 factory 파티션에, 앱은 `ota_0`에 설치된다. `ds::returnToLauncher()`는 다음 부팅을 factory로 정하고
-  재시작한다 (돌아오지 않음). 런처가 없거나 부팅 파티션을 못 바꾸면 `false`를 돌려주고 아무것도 바꾸지 않는다.
+- 런처(esp-launcher)는 factory 파티션에, 앱은 `ota_0`에 설치된다.
 - **런처 진입은 USB를 뺐다가 BTN1을 누른 채 연결하거나 리셋하고, BTN1을 2초 더 누르고 있기뿐이다** (모든 프로젝트 공통 규칙). 부트로더가 처리하므로 앱 코드와 상관없다.
-- 앱에서 버튼(길게 누르기 등)으로 `ds::returnToLauncher()`를 부르지 않는다. 라이브러리 함수는 남아 있지만 새 프로젝트에서 버튼에 연결하지 않는다
-  (V1 v4.60.2 규칙).
+- 앱 안에서 런처로 가는 기능(버튼 길게 누르기·메뉴 등)을 넣지 않는다. 그래서 DeskStreamV2Core 0.11.0에서 `ds::returnToLauncher()`를 지웠다 (V1 DeskStreamCore 0.9.0과 같음).
+
+### 5.8.1 화면 자동 꺼짐 — `ds::ScreenSleep` (0.11.0~)
+
+- 활동마다 `if (sleep.touch(now)) { display.setPower(true); /* 이 입력은 버린다 */ }`, `loop()`마다 `if (sleep.tick(now, keepOn)) display.setPower(false);`.
+  기본 5분, 꺼진 화면을 깨우는 첫 누름은 깨우기만 한다. 예: Tilt_Level·Tilt_Fluid·Morse_Trainer·Universal_Timer.
+
+### 5.8.2 MPU-6050 — `ds::Mpu6050` (0.11.0~)
+
+- `mpu.begin(kMpuSdaPin, kMpuSclPin, 0x68, 400000, &who)`가 센서 전용 HW I2C 버스(I2C_NUM_0)를 만들고 장치를 한 번 붙여 둔다
+  (V2 배선 SDA GPIO 8 / SCL GPIO 20). 범위·필터는 `writeReg()`, 읽기 `readAccel()`·`readAccelGyro()`, 자이로 맞추기 `calibrateGyro()`,
+  DMP `dmpBegin()`·`dmpRead()`. V2 화면은 BitBang이라 `display.waitIdle()`이 필요 없다.
 
 ### 5.9 기타
 

@@ -42,6 +42,7 @@ The project follows a design modularized by function for high-performance stream
 - **Fast UDP reception**: Receives each frame split into 1024-byte chunks and rebuilds the 4096-byte 1-bit bitmap.
 - **Dirty-tile rendering**: Sends only changed tiles over the 4 BitBang I2C buses at the same time — DeskStreamV2Core `ds::DisplayCore::pushCanvas()`.
 - **WiFi setup portal**: If no router is saved, it opens a setup AP (`ESP_SCREEN_OLED`) to receive the SSID and password from your phone (built into DeskStreamV2Core).
+- **WiFi loss**: It does not reboot; it shows `WiFi lost / Reconnecting...` and retries every 10 seconds, then returns to the IP screen (v2.5.0+).
 - **Non-blocking buzzer**: Indicates the operating state with gentle sounds.
 
 ## 🛠 Installation and Usage

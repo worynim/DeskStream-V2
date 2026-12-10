@@ -57,8 +57,9 @@ The linker drops the code of modules you don't use.
 | File | Contents | Origin |
 |:--|:--|:--|
 | `src/ds_board.h` | V2 pin map (buttons, buzzer, microphone, SCL, per-bus SDA, screen↔bus), OLED address, screen size | root `HARDWARE.md` |
-| `src/display/ds_display.*` | **DisplayCore** — 4× U8G2 SH1106 (1KB buffer each), shadow diff, simultaneous 4-bus transfer (sequential fallback on failure), brightness/invert/flip, FPS benchmark | V2 display_manager + V1 |
+| `src/display/ds_display.*` | **DisplayCore** — 4× U8G2 SH1106 (1KB buffer each), shadow diff, simultaneous 4-bus transfer (sequential fallback on failure), brightness (default 10)/invert/flip, panel power (`setPower`), FPS benchmark | V2 display_manager + V1 |
 | `src/display/ds_panel_type.*` | OLED type (SH1106 / SSD1306) — saved in NVS `ds_board`/`oled`, detects the 2-second BTN2+RESET switch. Handled by `DisplayCore::begin()` | new |
+| `src/display/ds_screen_sleep.h` | `ds::ScreenSleep` — turn the screens off after N minutes (default 5) without activity; the first input after that only wakes them (use with `DisplayCore::setPower()`) | V1 DeskStreamCore 0.9.0 |
 | `src/display/ds_display_config.h` | Display engine settings (rotation, column offset, half period, SCL wait, self-recovery limits) + measurement notes | V2 config.h |
 | `src/display/ds_i2c_platform.*` | Shadow buffers, capture then replay, boot bus scan, bus self-recovery | V2 i2c_platform |
 | `src/display/ds_bitbang_i2c.*` | Simultaneous 4-bus BitBang driver (direct registers, calibrated NOPs, nibble table) | V2 bitbang_i2c |
@@ -67,15 +68,16 @@ The linker drops the code of modules you don't use.
 | `src/display/ds_canvas.*` | Transposes a 512x64 1bpp canvas into per-screen page buffers (pure) — `DisplayCore::pushCanvas()` | V1 ds_canvas |
 | `src/input/ds_buttons.*` | 4-button polling — callbacks (short/long/press/repeat) or event queries | Hangeul_Clock + Universal_Timer |
 | `src/input/ds_button_fsm.h` | Button state machine — auto-repeat and stable debounce options (pure) | Hangeul, Universal_Timer, Game_Of_Life |
-| `src/sound/ds_buzzer.*` | Non-blocking beeps, melodies, repeating alarm (FreeRTOS timer) | Hangeul_Clock (Universal_Timer v1.2.0+ uses its own `BellBuzzer` for duty decay) |
-| `src/net/ds_wifi.*` | Non-blocking connect to the saved AP → **built-in setup portal** (open AP, captive DNS, SSID list) → reconnect on drop | Hangeul_Clock v2.10.0 + own portal |
+| `src/sound/ds_buzzer.*` | Non-blocking beeps, melodies, repeating alarm (FreeRTOS timer, callable from any task) | Hangeul_Clock (Universal_Timer v1.2.0+ uses its own `BellBuzzer` for duty decay) |
+| `src/net/ds_wifi.*` | Non-blocking connect to the saved AP (retries, then offline) → **built-in setup portal** when no AP is saved (open AP, captive DNS, SSID list) → reconnect on drop | Hangeul_Clock v2.10.0 + own portal |
 | `src/net/ds_wifi_portal_util.*` | Portal input validation (SSID and password length), HTML escaping (pure) | new |
 | `src/net/ds_time_sync.*` | NTP resync supervision, drift logging (replaces `sntp_sync_time`) | Hangeul_Clock v2.10.0 |
 | `src/net/ds_time_sync_policy.h` | NTP resync timing and 1-second render trigger rules (pure) | Hangeul_Clock v2.10.0 |
 | `src/net/ds_tz_util.*` | POSIX TZ string whitelist validation (pure) | Hangeul_Clock v2.10.0 |
 | `src/net/ds_web_config.*` | Field-table based `GET/POST /api/config` + `jsonEscape` | Hangeul and Chinese_Clock web_manager |
 | `src/store/ds_config.*` | Field-table based NVS load, validation, deferred save, migration hook | Hangeul_Clock config_manager |
-| `src/sys/ds_launcher.*` | `ds::returnToLauncher()` — restart into the launcher (esp-launcher, factory partition) | V1 DeskStreamCore v0.7.0 |
+| `src/sensor/ds_mpu6050.*` | `ds::Mpu6050` — shared MPU-6050 driver (creates the sensor's own HW I2C bus and attaches the device once), gyro calibration, DMP | V1 DeskStreamCore 0.9.0 (V2 bus) |
+| `src/sys/ds_ble_bonds.*`, `ds_ble_bond_policy.h` | `ds::selectBleBondStore()` — per-app NimBLE bond store (other apps' bonds backed up in NVS), `ds::bleStaticRandomAddr()` per-app static random address | V1 DeskStreamCore 0.8.0 |
 | `src/util/ds_json_lite.*` | Flat JSON key-value parser (pure) | new (replaces parseVal) |
 | `src/util/ds_logger.*` | Boot log (serial + 4 lines on one OLED) | Hangeul_Clock v2.10.0 |
 | `src/util/ds_utf8.h` | UTF-8 leading byte length (pure) | Hangeul_Clock v2.10.0 |
@@ -96,7 +98,9 @@ bash libraries/DeskStreamV2Core/test/run_all.sh
 | `test/test_utf8_len.cpp` | UTF-8 leading byte detection (4-byte misdetection regression, including Hangul and Hanzi) |
 | `test/test_time_sync_policy.cpp` | NTP resync policy, 1-second render trigger, millis wraparound |
 | `test/test_json_lite.cpp` | JSON key-value parser (key offset bug regression, keys inside strings, rejecting escapes and truncation) |
-| `test/test_wifi_portal.cpp` | Portal SSID and password validation, SSID HTML escaping (prevents script injection) |
+| `test/test_ble_bond.cpp` | Bond store swap decision (owner mark, interrupted swap, older boards), static random address rules |
+| `test/test_screen_sleep.cpp` | Screen auto-off timing, first input after off only wakes, keepOn, millis wraparound |
+| `test/test_wifi_portal.cpp` | Boot connection step (offline instead of the portal when an AP is saved), portal SSID and password validation, SSID HTML escaping (prevents script injection) |
 | `test/test_canvas.cpp` | 512x64 canvas transposition coordinates, screen boundaries, full-pixel round trip of random patterns |
 | `test/test_bitbang_core.cpp` | BitBang bit order (MSB first), nibble table, ACK polarity, union of column ranges (V2) |
 | `test/test_frame_diff.cpp` | Page tile diff ranges, shadow update matches a byte loop (V2) |

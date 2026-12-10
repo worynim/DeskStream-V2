@@ -69,6 +69,12 @@ public:
     void setInversion(bool invert);   ///< 0xA7(반전) / 0xA6(정상)
 
     /**
+     * @brief 4화면 패널을 켜거나 끈다 (setPowerSave — 버퍼·화면 내용은 그대로 남는다)
+     * @details 진행 중인 HW 전송이 끝난 뒤 보낸다. 자동 꺼짐 규칙은 ds_screen_sleep.h(ScreenSleep).
+     */
+    void setPower(bool on);
+
+    /**
      * @brief 하드웨어 flip 명령 (setFlipMode)
      * @details false = 0xA1/0xC8, true = 0xA0/0xC0 (U8g2 SH1106 드라이버).
      *          V1과 같다: 기본 회전 U8G2_R2에서는 **false가 정방향**, true면 180° 뒤집힌다.

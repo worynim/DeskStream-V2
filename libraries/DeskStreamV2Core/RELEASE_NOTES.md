@@ -2,6 +2,18 @@
 
 > v0.6.1 이하는 DeskStream(V1) 저장소 `DeskStreamCore`의 이력이다.
 
+## [v0.11.0] - 2026-12-11
+### V1 DeskStreamCore 0.8.0·0.9.0 반영
+- **기본 밝기 10**: `DisplayConfig::brightness`(기본 10)를 `begin()` 끝에서 건다. 밝기를 정하지 않던 앱이 U8g2 초기값(0xCF, 매우 밝음)으로 켜지지 않는다.
+- **`ds::Buzzer` 스레드 안전**: 다른 태스크(모스 키 태스크 사이드톤, Tune_Tempo 메트로놈)에서 불러도 뮤텍스로 보호하고, 오래된 타이머 만료가 새 소리를 끊지 않는다.
+- **`ds::WifiService`**: 저장된 WiFi가 있으면 접속에 실패해도 포털을 열지 않고 10초씩 3번 시도한 뒤 오프라인으로 시작해 1분마다 재접속한다. 포털은 저장된 WiFi가 없을 때만.
+- **`ds::selectBleBondStore()`·`ds::bleStaticRandomAddr()`**: 앱별 NimBLE 본딩 저장소와 고정 랜덤 주소 (Page_Turner·Air_Mouse).
+- **화면 자동 꺼짐** `ds::ScreenSleep` + `DisplayCore::setPower()`.
+- **MPU-6050 공용 드라이버** `ds::Mpu6050`: Tilt_Level·Air_Mouse·Tilt_Fluid의 드라이버를 합쳤다. V2는 화면이 BitBang이라 `begin(sda, scl, …)`이
+  센서 전용 HW I2C 버스(I2C_NUM_0)를 만들고 장치를 **한 번** 붙여 둔다 (예전엔 읽을 때마다 붙였다 뗐다). 전송 실패 때 버스를 리셋하는 것은 예전과 같다.
+- `ds::returnToLauncher()` 삭제 — 쓰는 앱이 없었고 런처 진입은 BTN1을 누른 채 리셋할 때만이다.
+- 호스트 테스트 `test_ble_bond`·`test_screen_sleep` 추가.
+
 ## [v0.10.1] - 2026-12-04
 ### 🐛 RESET 뒤 정적인 화면(OLED4 버튼 화면)이 빈 채로 남는 문제
 - 증상: Morse_Trainer·Desk_Runner를 RESET 버튼으로 다시 켜면 OLED4(KEY/JUMP 버튼 화면)가 비어 있다. 런처에서 실행하면 정상.

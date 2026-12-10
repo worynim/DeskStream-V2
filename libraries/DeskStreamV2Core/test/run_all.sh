@@ -25,6 +25,8 @@ TESTS=(
   "test_frame_diff|"
   "test_wifi_portal|net/ds_wifi_portal_util.cpp"
   "test_panel_type|"
+  "test_ble_bond|"
+  "test_screen_sleep|"
 )
 
 fail=0

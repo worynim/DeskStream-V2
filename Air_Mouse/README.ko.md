@@ -9,6 +9,7 @@
   누르기 직전 손가락 힘이 들어가며 생긴 흔들림과 누른 뒤 흔들림이 둘 다 커서에 안 들어간다.
 - **흘러감 방지**: 켤 때 약 1초 가만히 두면 자이로를 맞춘다(`Hold still`). 느린 떨림(1°/s 아래)은 데드존으로 뺀다.
   책상에 내려놓으면(0.8초 가만히) 커서가 멈추고 자이로 바이어스를 다시 맞춘다.
+  켤 때 흔들려 제대로 못 맞추면 화면 4에 5초 동안 `MOVED`를 띄운다 — 책상에 내려놓으면 다시 맞춘다.
 - 화면 글자는 세로로 나온다(손에 쥐었을 때 화면 1 쪽이 위).
 - 버튼을 1분 안 누르면 화면을 끈다(번인 방지). 버튼은 화면을 켜면서 그대로 동작한다. OLED 밝기는 대비 10.
 
@@ -54,13 +55,15 @@ FHD = 1920×1080, 2K = 2560×1440, 4K = 3840×2160, `V`는 세로로 세운 모�
 ## 페어링
 
 PC·폰 블루투스에서 **DS Air Mouse**를 연결한다 (Just Works, 본딩). 끊기면 다시 광고해 자동으로 다시 붙는다.
+페이지 터너와 다른 BLE 주소(앱 전용 고정 랜덤 주소)와 따로 된 본딩 저장소를 써서, 같은 보드로 두 앱을 같은 PC에 페어링해도 섞이지 않는다.
+**0.6.0 이하에서 올렸다면** PC·폰에서 예전 DS Air Mouse를 지우고 다시 페어링한다 (0.6.1에서 주소·보고서 맵이 바뀜).
 
 ## 배선
 
 [Tilt_Fluid](../Tilt_Fluid/README.ko.md)·[Tilt_Level](../Tilt_Level/README.ko.md)과 같은 배선이다. V2 보드는 빈 GPIO가 없어
 MPU-6050(0x68, 호환 칩 WHO_AM_I 0x70)을 HW I2C 400kHz로 **NeoPixel 선 + GPS 포트 RX 선**에 붙인다.
 MPU SDA → **GPIO 8**(NeoPixel 데이터 선), MPU SCL → **GPIO 20**(GPS 포트 GPS TX → ESP RX 선), VCC 3.3V, GND로 잇는다.
-GPS 모듈은 뺀다. 핀은 `config.h`의 `kMpuSdaPin`/`kMpuSclPin`.
+GPS 모듈은 뺀다. 핀은 `config.h`의 `kMpuSdaPin`/`kMpuSclPin`. 드라이버는 DeskStreamV2Core `ds::Mpu6050`.
 
 - GPIO 8은 스트래핑 핀(부팅 때 High여야 함)이다. MPU 모듈(GY-521)의 풀업이 High로 잡아 주므로 문제없다.
 - NeoPixel이 SDA 선에 그대로 붙어 있으면 I2C 신호를 색 데이터로 받아 **엉뚱한 색으로 깜빡일 수 있다**. 이 앱은 NeoPixel을 쓰지 않는다.
@@ -79,7 +82,6 @@ GPS 모듈은 뺀다. 핀은 `config.h`의 `kMpuSdaPin`/`kMpuSclPin`.
 | `Air_Mouse.ino` | 센서·버튼·BLE·그리기·설정 |
 | `air_math.h/.cpp` | 중력 추적, 요·피치, 속도·가속·데드존, 쉼·바이어스, 지연 버퍼·클릭 멈춤, 커서 위치 추정(두 모니터) (순수 C++) |
 | `hid_mouse.h/.cpp` | NimBLE HID 마우스 (상대 리포트 1로 이동·버튼, 절대 리포트 2는 가운데로만) |
-| `mpu6050.h/.cpp` | MPU-6050 읽기·자이로 보정 (HW I2C, SDA 8 / SCL 20) |
 | `config.h` | 상수 |
 | `test/` | 호스트 테스트 `bash test/run_all.sh` |
 

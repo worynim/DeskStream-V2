@@ -1,5 +1,15 @@
 # Release Notes - DeskStream Tilt Fluid
 
+## [v0.3.0] - 2026-12-11
+- 버튼이나 기울기 변화가 5분 동안 없으면 화면을 끈다 (OLED 번인 감소). 꺼진 화면을 깨우는 첫 누름은 깨우기만 한다 (DeskStreamV2Core `ds::ScreenSleep`).
+- 부팅 때 USB 시리얼 2초 대기, MPU 속도 시험(400k~1.1MHz), 물리 속도 측정을 뺐다 — 켜지는 시간이 짧아졌다.
+- MPU-6050을 DeskStreamV2Core 공용 드라이버(`ds::Mpu6050`)로 읽는다. 센서 전용 HW I2C 버스(SDA 8 / SCL 20, 그대로)에 장치를 읽을 때마다 붙였다 떼지 않고 한 번 붙여 둔다. 센서 설정 값은 그대로.
+- DeskStreamV2Core 0.11.0으로 다시 빌드.
+
+## [v0.2.2] - 2026-12-10
+- DeskStreamV2Core 0.11.0으로 다시 빌드.
+- 부저를 다른 태스크에서 불러도 안전해졌다 (라이브러리 수정).
+
 ## [v0.2.1] - 2026-12-04
 ### 🔌 MPU-6050 핀 변경: SDA GPIO 8 / SCL GPIO 20
 - MPU-6050을 SDA = **GPIO 8**(NeoPixel 데이터 선), SCL = **GPIO 20**(GPS 포트 GPS TX → ESP RX 선)으로 옮겼다 (이전: SDA 20 / SCL 21). `config.h` `kMpuSdaPin`/`kMpuSclPin`.

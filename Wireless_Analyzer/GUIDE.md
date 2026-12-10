@@ -79,6 +79,7 @@ At power-on the boot screen (`Wireless` `Analyzer` …, version) is shown for 1.
 | `ui.cpp/.h` | Screen mode renderers |
 | `u8g2_font_galmuri7_kr.h` | Galmuri7 Korean font (same as Agent_Monitor, SIL OFL 1.1) |
 | `test/test_analysis.cpp` | Host unit tests for `analysis` · `traffic` · `ble_table` |
+| `test/run_all.sh` | Runs all host tests |
 | `p0_spike/` | Temporary sketches and results for verifying the measurement features (measured on the V1 board) |
 
 ## Build
@@ -93,5 +94,5 @@ arduino-cli compile --fqbn "esp32:esp32:nologo_esp32c3_super_mini:PartitionSchem
 Host tests (from the repository root):
 
 ```bash
-g++ -std=c++17 -IWireless_Analyzer Wireless_Analyzer/test/test_analysis.cpp Wireless_Analyzer/analysis.cpp Wireless_Analyzer/traffic.cpp Wireless_Analyzer/ble_table.cpp -o /tmp/test_analysis && /tmp/test_analysis
+bash Wireless_Analyzer/test/run_all.sh
 ```

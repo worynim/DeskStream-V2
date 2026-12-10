@@ -20,27 +20,27 @@ DeskStream(V1) 저장소의 구조(공통 라이브러리 + 프로젝트별 스�
 ## 📁 프로젝트
 | 프로젝트 | 버전 | 상태 |
 |:--|:--|:--|
-| [OLED_Wide_test](./OLED_Wide_test/) — 512x64 초광폭 디스플레이 테스트 | v1.4.1 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Game_Of_Life](./Game_Of_Life/) — 512x64 생명 게임 | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Universal_Timer](./Universal_Timer/) — 4-OLED 범용 타이머 | v1.4.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-19) |
-| [Hangeul_Clock](./Hangeul_Clock/) — 고화질 폰트 한글 시계 | v2.12.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [ENG_Clock](./ENG_Clock/) — 고화질 폰트 영어 시계 | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Chinese_Clock](./Chinese_Clock/) — 고화질 폰트 중국어 시계 | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [World_Clock](./World_Clock/) — 세계 4곳 시계 | v0.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Smart_Info_Station](./Smart_Info_Station/) — 스마트 정보 스테이션 | v2.14.1 | DeskStreamV2Core 사용 · V1 2.14.1 반영, 실기 확인 대기 (2.11.0은 2026-11-17 확인) |
-| [Stats_Monitor](./Stats_Monitor/) — PC 시스템 상태 모니터 (BLE) | 펌웨어 v1.7.0 · PC v2.5.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Screen_To_OLEDs](./Screen_To_OLEDs/) — 실시간 화면 스트리머 (WiFi UDP) | 펌웨어 v2.4.0 · PC v2.4.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Agent_Monitor](./Agent_Monitor/) — AI 개발 에이전트 모니터 (USB·BLE) | 펌웨어 v0.8.2 · PC v0.8.8 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
+| [OLED_Wide_test](./OLED_Wide_test/) — 512x64 초광폭 디스플레이 테스트 | v1.4.2 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
+| [Game_Of_Life](./Game_Of_Life/) — 512x64 생명 게임 | v1.3.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
+| [Universal_Timer](./Universal_Timer/) — 4-OLED 범용 타이머 | v1.5.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-19) |
+| [Hangeul_Clock](./Hangeul_Clock/) — 고화질 폰트 한글 시계 | v2.12.1 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
+| [ENG_Clock](./ENG_Clock/) — 고화질 폰트 영어 시계 | v1.2.1 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
+| [Chinese_Clock](./Chinese_Clock/) — 고화질 폰트 중국어 시계 | v1.2.1 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
+| [World_Clock](./World_Clock/) — 세계 4곳 시계 | v0.2.2 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
+| [Smart_Info_Station](./Smart_Info_Station/) — 스마트 정보 스테이션 | v2.14.2 | DeskStreamV2Core 사용 · V1 2.14.1 반영, 실기 확인 대기 (2.11.0은 2026-11-17 확인) |
+| [Stats_Monitor](./Stats_Monitor/) — PC 시스템 상태 모니터 (BLE) | 펌웨어 v1.8.0 · PC v2.5.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
+| [Screen_To_OLEDs](./Screen_To_OLEDs/) — 실시간 화면 스트리머 (WiFi UDP) | 펌웨어 v2.5.0 · PC v2.4.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
+| [Agent_Monitor](./Agent_Monitor/) — AI 개발 에이전트 모니터 (USB·BLE) | 펌웨어 v0.8.3 · PC v0.8.9 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
 | [DS_DECK](./DS_DECK/) — 프로그래머블 매크로 패드 (BLE HID) | v1.7.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Sound_Visualizer_4_OLEDs](./Sound_Visualizer_4_OLEDs/) — 오디오 스펙트럼 비주얼라이저 (MIC) | v3.7.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Wireless_Analyzer](./Wireless_Analyzer/) — 2.4GHz 무선 환경 분석기 | v0.6.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
-| [Page_Turner](./Page_Turner/) — BLE 페이지 터너 (웹소설·웹툰·쇼츠 넘기기) | v1.2.0 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-20) |
-| [Air_Mouse](./Air_Mouse/) — 에어 마우스: 흔들어 커서 이동, BLE HID (MPU-6050, SDA 8 / SCL 20) | v0.6.0 | DeskStreamV2Core 사용 · 실기 테스트 중 (위아래 방향 반대 → 0.2.1 수정, 세로 글자 0.3.0 확인, 모니터 해상도·배치 설정 0.6.0 확인 대기) |
-| [Tune_Tempo](./Tune_Tempo/) — 튜너 & 메트로놈 (MIC) | v0.2.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
-| [Desk_Runner](./Desk_Runner/) — 원버튼 러너 게임 (칩튠) | v0.6.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
-| [Tilt_Fluid](./Tilt_Fluid/) — 기울기 알갱이 유체 (MPU-6050, SDA 8 / SCL 20) | v0.2.1 | DeskStreamV2Core 사용 · 실기 확인 대기 |
-| [Tilt_Level](./Tilt_Level/) — 수평계: 세우면 막대, 눕히면 원형 기포, DMP (MPU-6050, SDA 8 / SCL 20) | v0.3.1 | DeskStreamV2Core 사용 · 실기 테스트 중 (BTN4 짧게 무반응 → 0.3.1 안내 추가, 2026-12-06) |
-| [Morse_Trainer](./Morse_Trainer/) — 모스 부호 연습기: 글자·단어(5단계) 맞추기 | v0.4.1 | DeskStreamV2Core 사용 · 실기 확인 대기 |
+| [Sound_Visualizer_4_OLEDs](./Sound_Visualizer_4_OLEDs/) — 오디오 스펙트럼 비주얼라이저 (MIC) | v3.7.1 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
+| [Wireless_Analyzer](./Wireless_Analyzer/) — 2.4GHz 무선 환경 분석기 | v0.6.2 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-17) |
+| [Page_Turner](./Page_Turner/) — BLE 페이지 터너 (웹소설·웹툰·쇼츠 넘기기) | v1.2.1 | DeskStreamV2Core 사용 · 실기 확인 (2026-11-20) |
+| [Air_Mouse](./Air_Mouse/) — 에어 마우스: 흔들어 커서 이동, BLE HID (MPU-6050, SDA 8 / SCL 20) | v0.6.2 | DeskStreamV2Core 사용 · 실기 테스트 중 (위아래 방향 반대 → 0.2.1 수정, 세로 글자 0.3.0 확인, 모니터 해상도·배치 설정 0.6.0 확인 대기) |
+| [Tune_Tempo](./Tune_Tempo/) — 튜너 & 메트로놈 (MIC) | v0.2.1 | DeskStreamV2Core 사용 · 실기 확인 대기 |
+| [Desk_Runner](./Desk_Runner/) — 원버튼 러너 게임 (칩튠) | v0.6.1 | DeskStreamV2Core 사용 · 실기 확인 대기 |
+| [Tilt_Fluid](./Tilt_Fluid/) — 기울기 알갱이 유체 (MPU-6050, SDA 8 / SCL 20) | v0.3.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
+| [Tilt_Level](./Tilt_Level/) — 수평계: 세우면 막대, 눕히면 원형 기포, DMP (MPU-6050, SDA 8 / SCL 20) | v0.4.0 | DeskStreamV2Core 사용 · 실기 테스트 중 (BTN4 짧게 무반응 → 0.3.1 안내 추가, 2026-12-06) |
+| [Morse_Trainer](./Morse_Trainer/) — 모스 부호 연습기: 글자·단어(5단계) 맞추기 | v0.5.0 | DeskStreamV2Core 사용 · 실기 확인 대기 |
 
 "실기 확인 대기"는 V2 PCB가 도착한 뒤 확인합니다. 빌드·호스트 테스트까지 확인했습니다.
 
@@ -79,7 +79,7 @@ PC 없이 보드에서 프로젝트를 바꿀 수 있게 해 주는 런처입니
 
 - 런처의 목록 화면(Firmware 등)에서 네 버튼은 **Prev · Next · Select · Back** 입니다. Prev·Next를 누르고 있으면 0.4초 뒤부터 계속 넘어가며 점점 빨라집니다 (런처 0.4.1). 메인 메뉴는 패널마다 메뉴 하나이고 그 아래 버튼으로 들어갑니다.
 - 런처가 설치된 보드에 웹 플래셔로 다른 프로젝트를 구우면 **런처는 남기고 앱만** ota_0에 설치합니다. 런처를 없애려면 **전체 지우기**를 켜고 굽습니다.
-- 런처로 가는 길은 위 4번뿐입니다. 앱 안에서 버튼으로 런처로 가지 않습니다 (DeskStreamV2Core의 `ds::returnToLauncher()`는 버튼에 연결하지 않습니다).
+- 런처로 가는 길은 위 4번뿐입니다. 앱 안에서 버튼으로 런처로 가지 않습니다 (DeskStreamV2Core 0.11.0에서 `ds::returnToLauncher()`를 지웠습니다).
 - 런처 소스는 별도 저장소 `esp-launcher`(V2 보드 ID `deskstream_v2_c3`)에 있습니다. 배포본은 `tools/mkbundle.py deskstream_v2_c3 <DeskStream_V2>/firmware/Launcher` 로 내보낸 번들입니다.
 
 ### 관련 파일
@@ -113,7 +113,7 @@ PC 없이 보드에서 프로젝트를 바꿀 수 있게 해 주는 런처입니
 - 최초 1회: 저장소 **Settings → Pages → Source**를 **GitHub Actions**로 지정합니다.
 
 ## 📚 공통 라이브러리
-- [libraries/DeskStreamV2Core](./libraries/DeskStreamV2Core/) (v0.10.1) — 화면 엔진(4버스 동시 BitBang)·버튼·부저·WiFi·NTP·설정 저장.
+- [libraries/DeskStreamV2Core](./libraries/DeskStreamV2Core/) (v0.11.0) — 화면 엔진(4버스 동시 BitBang)·버튼·부저·WiFi·NTP·설정 저장.
   V1 `DeskStreamCore`와 API가 같고(`namespace ds`), 보드 정의와 화면 전송 계층만 V2용입니다.
   이름이 달라 V1·V3 라이브러리와 스케치북에 함께 둘 수 있습니다 — 스케치는 `#include <DeskStreamV2Core.h>`.
 - 새 프로젝트를 만들거나 V1 프로젝트를 옮길 때는 [AI_GUIDE.md](./AI_GUIDE.md)를 먼저 봅니다 (한국어).

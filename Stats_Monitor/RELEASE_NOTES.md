@@ -1,5 +1,14 @@
 # 📝 Release Notes - Stats_Monitor
 
+## [펌웨어 1.8.0] - 2026-12-11
+- BLE 스택을 Bluedroid에서 NimBLE-Arduino(2.x)로 바꿨다. 서비스·특성 UUID와 장치 이름(`DeskStream_Stats`)이 그대로라 PC 클라이언트는 바꿀 필요가 없다. 펌웨어가 약 42KB 작아졌다.
+- BLE 콜백이 받은 값과 메인 루프가 그리는 값 사이에 잠금을 넣었다 (그리는 도중 값이 바뀌어 화면끼리 어긋나지 않게).
+- DeskStreamV2Core 0.11.0으로 다시 빌드.
+
+## [펌웨어 1.7.1] - 2026-12-10
+- DeskStreamV2Core 0.11.0으로 다시 빌드.
+- 부저를 다른 태스크에서 불러도 안전해졌다 (라이브러리 수정).
+
 ## [PC 클라이언트 2.5.0] - 2026-12-05
 ### 🔄 PC 앱 자동 업데이트 (펌웨어 변경 없음 — V2 펌웨어는 1.7.0)
 - 켤 때(5초 뒤)와 하루에 한 번 웹 플래셔의 `firmware/clients.json` 에서 최신 버전을 읽어, 더 높으면 GitHub Release(`Stats_Monitor-client-v<버전>`) 실행 파일을 받아 SHA-256 을 대조하고 앱을 바꾼 뒤 다시 시작한다. Agent Monitor 와 같은 `updater.py` 를 복사해 쓴다.

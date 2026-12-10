@@ -1,5 +1,8 @@
 # Release Notes - DeskStream Desk Runner
 
+## [v0.6.1] - 2026-12-10
+- DeskStreamV2Core 0.11.0으로 다시 빌드.
+
 ## [v0.6.0] - 2026-12-02
 ### 🖥️ DeskStream V2 보드로 이식 (SH1106 128x64 × 4)
 - DeskStream(V1) 저장소의 v0.5.0을 가져왔다. 게임 로직·배경·음악·신디사이저(`game`·`background`·`bgm`·`synth`)는 그대로이고 호스트 테스트도 그대로 통과한다.

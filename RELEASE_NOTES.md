@@ -1,5 +1,21 @@
 # DeskStream V2 Release Notes
 
+## [v0.33.0] - 2026-12-11
+### 🛠️ 코드 리뷰 반영 1·2차 (V1 v4.75.0·v4.76.0 반영) — DeskStreamV2Core 0.11.0, 화면 자동 꺼짐, MPU-6050 공용 드라이버
+- **DeskStreamV2Core 0.11.0** (V1 DeskStreamCore 0.8.0·0.9.0): 기본 밝기 10, 부저 스레드 안전, 저장된 WiFi 실패 시 포털 대신 오프라인 시작·1분마다 재접속,
+  앱별 BLE 본딩 저장소·고정 랜덤 주소, 화면 자동 꺼짐 `ds::ScreenSleep` + `DisplayCore::setPower()`, MPU-6050 공용 드라이버 `ds::Mpu6050`,
+  `returnToLauncher()` 삭제. V2의 `Mpu6050::begin(sda, scl, …)`은 센서 전용 HW I2C 버스(SDA 8 / SCL 20)를 만들고 장치를 한 번 붙여 둔다
+  (V1의 화면 버스 공유 부분은 V2에 해당 없음). 호스트 테스트 12종 통과.
+- **화면 자동 꺼짐 5분**: Tilt_Level 0.4.0(기울기도 활동, REL 자세 바뀌면 자동 해제), Tilt_Fluid 0.3.0(기울기도 활동, 부팅 디버그 제거),
+  Morse_Trainer 0.5.0(키 입력도 활동), Universal_Timer 1.5.0(카운트다운·알람 중 유지, 알람 시점·일시정지 잔여 시간 수정, TimerLogic 테스트).
+- **Game_Of_Life 1.3.0** 멈춘 패턴 3분 뒤 화면 끔·메모리 검사, **Air_Mouse 0.6.2** MOVED 안내·쥐는 방향 코드 정리,
+  **Screen_To_OLEDs 펌웨어 2.5.0** WiFi 끊김 시 재부팅 대신 재접속·청크 검사, **Stats_Monitor 펌웨어 1.8.0** NimBLE·잠금,
+  **World_Clock 0.2.2·Wireless_Analyzer 0.6.2** 기본 밝기 10, **Page_Turner 1.2.1·Air_Mouse** 앱별 BLE 본딩(에어 마우스는 다시 페어링 필요),
+  **Agent_Monitor** 펌웨어 0.8.3·PC 앱 0.8.9(확인된 장치만 열기, `clients.json`).
+- 나머지 앱(시계 3종·Smart_Info_Station·Sound_Visualizer·Tune_Tempo·Desk_Runner·OLED_Wide_test)은 V2Core 0.11.0으로 다시 빌드하고 V1과 같은 번호로 올렸다.
+- V1 `d215a37` 반영. 핀 변경 없음 — MPU 세 앱은 V2 핀(`kMpuSdaPin`/`kMpuSclPin`)을 그대로 쓰고 V1의 `waitIdle()`은 뺐다. GPS_DASH(보류)·DS_DECK 제외.
+- 웹 플래셔·런처 배포본 20종 다시 빌드, `--check` 통과. 실기 확인 대기.
+
 ## [v0.32.0] - 2026-12-09
 ### 🖱️ AI 에이전트 모니터 PC 앱 0.8.8 — 트레이 메뉴에서 화면 자동 꺼짐 시간 고르기 (V1 0.8.8 반영)
 - **Agent_Monitor** PC 데몬 0.8.8: 트레이 메뉴 **화면 자동 꺼짐**(끄지 않음·5·10·30·60분)으로 설정 파일 `[device] screen_off`를 고쳐 쓰고 장치에 바로 반영한다. 펌웨어는 0.8.2 그대로.

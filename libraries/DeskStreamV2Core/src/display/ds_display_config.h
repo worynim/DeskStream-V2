@@ -18,6 +18,13 @@ struct DisplayConfig {
     const u8g2_cb_t* rotation = U8G2_R2;
 
     /**
+     * begin()이 4화면에 거는 밝기(대비, 0~255).
+     * @details OLED 번인을 줄이려고 낮게 둔다. 밝기를 직접 정하는 앱은 begin() 뒤 setBrightness()로 덮어쓴다.
+     *          (U8g2 초기값은 0xCF로 매우 밝다)
+     */
+    uint8_t brightness = 10;
+
+    /**
      * 열 주소 보정값. -1 = 보드에 저장된 OLED 종류를 따른다 (SH1106 = 2, SSD1306 = 0 — ds_panel_type.h).
      * @details SH1106은 132열 RAM이라 가시 영역이 2열부터 시작한다. SSD1306/SSD1315 모듈(V1 0.96" 포함)은 0이다.
      *          종류는 BTN2를 누른 채 리셋해 2초 유지하면 바뀌어 저장된다. 0 이상을 주면 저장된 종류와 상관없이 이 값을 쓴다.
