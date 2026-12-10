@@ -1,5 +1,11 @@
 # DeskStream V2 Release Notes
 
+## [v0.34.0] - 2026-12-11
+### 🔑 AI 에이전트 모니터 PC 앱 0.9.0 · 펌웨어 0.8.4 (V1 v4.77.0 반영)
+- Claude Code 로그인이 끝나 사용량을 조회할 수 없으면 트레이 상태에 `사용량: Claude 로그인 필요`, 장치 사용량 화면에 `LOGIN NEEDED` 를 띄운다. 다시 로그인하면 저절로 사라진다.
+- 트레이 메뉴 **Claude 로그인**: 새 터미널 창에서 `claude auth login` 을 실행한다 (로그인은 브라우저에서).
+- 웹 플래셔: Agent_Monitor 펌웨어 0.8.4, PC 앱 0.9.0 (`clients.json`).
+
 ## [v0.33.0] - 2026-12-11
 ### 🛠️ 코드 리뷰 반영 1·2차 (V1 v4.75.0·v4.76.0 반영) — DeskStreamV2Core 0.11.0, 화면 자동 꺼짐, MPU-6050 공용 드라이버
 - **DeskStreamV2Core 0.11.0** (V1 DeskStreamCore 0.8.0·0.9.0): 기본 밝기 10, 부저 스레드 안전, 저장된 WiFi 실패 시 포털 대신 오프라인 시작·1분마다 재접속,
