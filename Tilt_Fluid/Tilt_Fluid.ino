@@ -15,6 +15,7 @@
  *          이 파일은 센서·입력·그리기·저장만 한다. 화면·버튼·부저·설정 저장은 DeskStreamV2Core를 쓴다.
  *          MPU-6050(0x68)은 SDA GPIO 8(NeoPixel 선) / SCL GPIO 20(GPS 포트 RX 선)에 HW I2C 400kHz로 붙는다 (DeskStreamV2Core ds::Mpu6050).
  *          BTN3(GPIO 21)는 I2C와 무관해 V1처럼 화면 3 = 흔들기다 (0.2.0의 화면 2 길게도 그대로 둔다).
+ *          MPU-6050이 없으면 데모로 동작한다: 가상 중력을 x·y 모든 방향으로 무작위로 바꿔 물이 출렁인다.
  *          버튼이나 기울기 변화가 5분 동안 없으면 화면을 끈다. 꺼진 화면을 깨우는 첫 누름은 깨우기만 한다.
  */
 #include <Arduino.h>
@@ -119,8 +120,31 @@ static int32_t axisQ8(int i) {
 
 static uint32_t mpuFails = 0;   // 실행 중 읽기 실패 수 (5초마다 시리얼)
 
-static void readAccel() {
-    if (!mpuOk) return;
+/** 0~1 무작위 실수 */
+static float randomUnit() { return (float)(esp_random() & 0xFFFF) / 0xFFFF; }
+
+/** 데모: 가상 중력을 x·y 모든 방향으로 무작위로 바꾼다 (화면 깨우기는 하지 않는다) */
+static void demoAccel(uint32_t now) {
+    static float g[2] = {0.0f, 256.0f}, target[2] = {0.0f, 256.0f};   // Q8 g
+    static uint32_t nextChange = 0;
+    if ((int32_t)(now - nextChange) >= 0) {
+        const float dir = 2.0f * PI * randomUnit();
+        const float mag = 256.0f * (kDemoMinG + (1.0f - kDemoMinG) * randomUnit());
+        target[0] = mag * sinf(dir);
+        target[1] = mag * cosf(dir);
+        nextChange = now + kDemoHoldMinMs + (uint32_t)(randomUnit() * (kDemoHoldMaxMs - kDemoHoldMinMs));
+    }
+    for (int i = 0; i < 2; i++) {
+        g[i] += (target[i] - g[i]) * kDemoFollow;
+        accelQ8[i] = (int32_t)lroundf(g[i]);
+    }
+}
+
+static void readAccel(uint32_t now) {
+    if (!mpuOk) {
+        demoAccel(now);
+        return;
+    }
     if (!mpu.readAccel(lastRaw)) {
         mpuFails++;
         return;
@@ -294,7 +318,7 @@ void setup() {
     mpuOk = mpu.begin(kMpuSdaPin, kMpuSclPin, kMpuAddr, kMpuI2cHz, &who, false) &&
             mpu.writeReg(ds::Mpu6050::kRegConfig, 0x03) && mpu.writeReg(ds::Mpu6050::kRegAccelConfig, 0x00);
     Serial.printf("[MPU] %s (WHO_AM_I 0x%02X)\n", mpuOk ? "OK" : "NOT FOUND", who);
-    if (!mpuOk) showLabel(0, "NO MPU-6050");
+    if (!mpuOk) showLabel(0, "DEMO (NO MPU)");
     screenSleep.touch(millis());
 
     fluid.seed(esp_random());
@@ -314,7 +338,7 @@ void loop() {
     lastFrame = ((uint32_t)(now - lastFrame) > 3 * kFrameMs) ? now : lastFrame + kFrameMs;
 
     handleInput();
-    readAccel();
+    readAccel(now);
     if (screenSleep.tick(now)) display.setPower(false);
 
     const uint32_t t0 = micros();

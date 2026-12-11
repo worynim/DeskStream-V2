@@ -34,6 +34,9 @@ Pins are `kMpuSdaPin`/`kMpuSclPin` in `config.h`. The driver is DeskStreamV2Core
 - If the NeoPixel stays on the SDA line it reads I2C traffic as color data and **may flicker in random colors**. This app does not use the NeoPixel.
 - GPIO 21 (BTN3) no longer touches I2C, so screen 3 is used again (shake).
 
+Without an MPU-6050 it runs as a demo: screen 1 shows `DEMO (NO MPU)` at boot, and a virtual gravity turns
+in random x/y directions (a new direction and 0.5–1 g strength every 1–5 s) so the water sloshes (`kDemoMinG`, `kDemoHoldMinMs/MaxMs`, `kDemoFollow` in `config.h`). Buttons work as usual.
+
 While running, fps, physics/draw time, raw sensor values and read failures are printed to serial (115200) every 5 seconds.
 If the sensor axes don't match the tank, change `kWorldXAxis/Sign` and `kWorldYAxis/Sign` in `config.h`.
 

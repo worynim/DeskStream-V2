@@ -7,7 +7,7 @@ DeskStream(V1, `../DeskStream`)의 변경을 V2에 맞춰 반영할 때 쓰는 �
 ## 스크립트 설정
 
 ```sync
-base: e02a094
+base: 2265242
 exclude: firmware .github Chiptune_Buzzer I2C_Scanner
 hold: GPS_DASH
 ```
@@ -45,7 +45,7 @@ V2 각 앱이 V1의 어느 버전에서 이식·동기화됐는지 기록한다.
 | Desk_Runner | 0.6.1 | 0.6.1 |
 | Morse_Trainer | 0.5.0 | 0.5.0 |
 | Tune_Tempo | 0.2.1 | 0.2.1 |
-| Tilt_Fluid | 0.3.0 | 0.3.0 |
+| Tilt_Fluid | 0.4.0 | 0.4.0 |
 | Tilt_Level | 0.4.0 | 0.4.0 |
 | Air_Mouse | 0.6.2 | 0.6.2 |
 | 웹 플래셔 (`web/`) | 1.10.0 | 1.11.0 |
@@ -83,3 +83,4 @@ V2 각 앱이 V1의 어느 버전에서 이식·동기화됐는지 기록한다.
 | 2026-12-09 | `6ee70f0`..`7a19a68` (v4.74.0) | Agent_Monitor PC 데몬 0.8.8 트레이 메뉴 화면 자동 꺼짐(V2 v0.32.0): 충돌 없이 적용, clients.json 갱신. 펌웨어 그대로 |
 | 2026-12-11 | `7a19a68`..`d215a37` (v4.75.0·v4.76.0 코드 리뷰 반영 1·2차) | DeskStreamCore 0.8.0·0.9.0 → **DeskStreamV2Core 0.11.0**: 기본 밝기 10, 부저 스레드 안전, WiFi 오프라인 시작, 앱별 BLE 본딩, `ScreenSleep`·`setPower`, `Mpu6050`(V2는 `begin(sda, scl, …)`이 센서 전용 HW I2C 버스를 만들고 장치를 한 번 붙여 둠 — V1의 화면 버스 공유·`addExtraDevice`는 가져오지 않음), `returnToLauncher` 삭제. 앱 20종 V1과 같은 번호로 올림(Tilt_Level 0.4.0·Tilt_Fluid 0.3.0·Morse_Trainer 0.5.0·Universal_Timer 1.5.0·Game_Of_Life 1.3.0·Air_Mouse 0.6.2·Screen_To_OLEDs 2.5.0·Stats_Monitor 1.8.0 등). 충돌은 README·RELEASE_NOTES·버전 문자열, MPU 세 앱의 버스 부분(V2 핀 `kMpuSdaPin`/`kMpuSclPin` 유지, `waitIdle()` 제외), Morse 키 핀(ds_board 상수 유지). GPS_DASH(보류)·DS_DECK 제외. 웹 플래셔·런처 배포본 20종 다시 빌드, `clients.json` PC 앱 0.8.9 |
 | 2026-12-11 | `d215a37`..`e02a094` (v4.77.0) | Agent_Monitor PC 0.9.0 · 펌웨어 0.8.4 — 사용량 "로그인 필요" 안내(LOGIN NEEDED)·트레이 메뉴 "Claude 로그인". 파이썬 코드 V1과 동일, 펌웨어 코드 변경 V1과 동일(핀 무관). 기준 커밋을 `e02a094`로 올림 |
+| 2026-12-11 | `e02a094`..`2265242` (v4.78.0) | Tilt_Fluid 0.4.0: MPU-6050이 없으면 무작위 가상 중력 데모. V2는 센서 전용 버스라 `display.waitIdle()` 없이 반영 (V2 v0.35.0) |
