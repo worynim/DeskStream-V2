@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T00:35:33.847Z",
+  "generatedAt": "2026-12-12T01:12:15.824Z",
   "chip": "ESP32-C3",
   "board": "DeskStream V2 (ESP32-C3 SuperMini · 4× 1.3\" OLED)",
   "flashDefaults": {
@@ -877,7 +877,7 @@
     {
       "id": "Tilt_Fluid",
       "name": "기울기 유체",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "icon": "💧",
       "order": 19,
       "description": "MPU-6050으로 기울기를 읽어 화면 4개를 긴 수조처럼 쓰는 알갱이 유체 시뮬레이션. 물(FLIP 압력 계산으로 출렁임)·모래·꿀 세 가지 모드",
@@ -892,9 +892,9 @@
         "freq": "80m",
         "size": "4MB"
       },
-      "exportedAt": "2026-12-11T00:35:24.419Z",
+      "exportedAt": "2026-12-12T01:12:14.449Z",
       "sourcePath": "Tilt_Fluid",
-      "sourceCommit": "cbc6268c5151a55dbfc07bef37f8c77fef5658da",
+      "sourceCommit": "0c6e0967d44389cf60891d3fb5a35d5ff04c0ac8",
       "images": [
         {
           "offset": "0x0",
@@ -917,8 +917,8 @@
         {
           "offset": "0x10000",
           "path": "firmware/Tilt_Fluid/Tilt_Fluid.ino.bin",
-          "size": 459968,
-          "sha256": "daf1c948d09ee05215e3b31a9a582ce0c086df320a71c795f1482afff8289e26"
+          "size": 459920,
+          "sha256": "a7911947dc08a9e3da3c5c0888ec7e0fb555e54abbb82e8136961ad7dbbffb27"
         }
       ]
     },

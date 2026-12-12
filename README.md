@@ -38,7 +38,7 @@ and moves the projects to the V2 hardware one by one.
 | [Air_Mouse](./Air_Mouse/) — air mouse: wave the board to move the cursor, BLE HID (MPU-6050, SDA 8 / SCL 20) | v0.6.2 | Uses DeskStreamV2Core · hardware testing (vertical direction fixed in 0.2.1; monitor resolution/layout settings in 0.6.0 pending) |
 | [Tune_Tempo](./Tune_Tempo/) — tuner & metronome (MIC) | v0.2.1 | Uses DeskStreamV2Core · hardware check pending |
 | [Desk_Runner](./Desk_Runner/) — one-button runner game (chiptune) | v0.6.1 | Uses DeskStreamV2Core · hardware check pending |
-| [Tilt_Fluid](./Tilt_Fluid/) — tilt-driven particle fluid (MPU-6050, SDA 8 / SCL 20) | v0.4.0 | Uses DeskStreamV2Core · hardware check pending |
+| [Tilt_Fluid](./Tilt_Fluid/) — tilt-driven particle fluid (MPU-6050, SDA 8 / SCL 20) | v0.4.1 | Uses DeskStreamV2Core · hardware check pending |
 | [Tilt_Level](./Tilt_Level/) — spirit level: bar vial standing up, round bubble lying flat, DMP (MPU-6050, SDA 8 / SCL 20) | v0.4.0 | Uses DeskStreamV2Core · hardware testing (BTN4 short press did nothing → hint added in 0.3.1, 2026-12-06) |
 | [Morse_Trainer](./Morse_Trainer/) — Morse code practice key: letters and words (5 levels) | v0.5.0 | Uses DeskStreamV2Core · hardware check pending |
 

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-11",
+  "updated": "2026-12-12",
   "firmwares": [
     {
       "id": "Hangeul_Clock",
@@ -244,13 +244,13 @@
       "id": "Tilt_Fluid",
       "name": "19 기울기 유체",
       "nameEn": "19 Tilt Fluid",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "chip": "esp32c3",
       "board": "deskstream_v2_c3",
       "layout": "ds4m-v1",
       "url": "https://worynim.github.io/DeskStream-V2/firmware/Tilt_Fluid/Tilt_Fluid.ino.bin",
-      "size": 459968,
-      "sha256": "daf1c948d09ee05215e3b31a9a582ce0c086df320a71c795f1482afff8289e26",
+      "size": 459920,
+      "sha256": "a7911947dc08a9e3da3c5c0888ec7e0fb555e54abbb82e8136961ad7dbbffb27",
       "desc": "MPU-6050으로 기울기를 읽어 화면 4개를 긴 수조처럼 쓰는 알갱이 유체 시뮬레이션. 물(FLIP 압력 계산으로 출렁임)·모래·꿀 세 가지 모드",
       "descEn": "Particle fluid simulation that reads tilt from an MPU-6050 and uses the four screens as one long tank. Three modes: water (sloshes with a FLIP pressure solve), sand and honey"
     },
