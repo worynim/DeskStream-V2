@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "updated": "2026-12-12",
+  "updated": "2026-12-14",
   "firmwares": [
     {
       "id": "Hangeul_Clock",
@@ -174,15 +174,15 @@
       "id": "Air_Mouse",
       "name": "14 에어 마우스",
       "nameEn": "14 Air Mouse",
-      "version": "0.6.2",
+      "version": "0.7.1",
       "chip": "esp32c3",
       "board": "deskstream_v2_c3",
       "layout": "ds4m-v1",
       "url": "https://worynim.github.io/DeskStream-V2/firmware/Air_Mouse/Air_Mouse.ino.bin",
-      "size": 740384,
-      "sha256": "51a79d122d9ff718e2818d3ff12970a66f1c56b5328c2b66a3c0b04e427a18a3",
-      "desc": "보드를 손에 쥐고 흔들어 PC 커서를 움직이는 블루투스 마우스. MPU-6050 자이로로 손 회전을 읽고, 중력을 추적해 비틀어 쥐어도 좌우가 수평. 클릭할 때 커서가 흔들리지 않게 막고, 내려놓으면 멈춘다",
-      "descEn": "A Bluetooth mouse you wave in the air: an MPU-6050 gyro reads your hand's rotation, gravity tracking keeps left-right level even when you hold it twisted, clicks don't jiggle the cursor, and it stops when you put it down"
+      "size": 746400,
+      "sha256": "3f3c7961cd73fef9b4ca810e02e8bccb63fcf04b68d30924e4898508c486a085",
+      "desc": "보드를 손에 쥐고 가리키는 곳으로 PC 커서를 옮기는 블루투스 마우스. MPU-6050으로 앞쪽이 가리키는 방향(요·피치)을 읽어 커서 위치를 바로 정하므로 오차가 쌓이지 않는다. 비틀어 쥐어도 좌우가 수평, 클릭할 때 흔들림을 막고, 내려놓으면 멈춘다",
+      "descEn": "A Bluetooth mouse you point with: an MPU-6050 reads where the front of the board points (yaw and pitch) and puts the cursor there, so errors do not add up. Left-right stays level even when you hold it twisted, clicks don't jiggle the cursor, and it stops when you put it down"
     },
     {
       "id": "Sound_Visualizer_4_OLEDs",
